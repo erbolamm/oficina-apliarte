@@ -4894,6 +4894,58 @@ html[data-theme="dark"] .creditos-badge-herramienta {
   color: var(--cyan);
   border-color: rgba(89, 212, 253, 0.34);
 }
+.creditos-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  background: linear-gradient(135deg, var(--subtle), var(--surface-elevated));
+  box-shadow: var(--shadow-sm);
+}
+html[data-theme="dark"] .creditos-featured {
+  border-left-color: var(--cyan);
+}
+.creditos-featured h3 {
+  margin: 0.1rem 0 0;
+  font-size: 1.18rem;
+  color: var(--ink);
+}
+.creditos-featured p {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.creditos-badge-destacado {
+  background: var(--blue);
+  color: #ffffff;
+  border: 1px solid var(--blue);
+}
+html[data-theme="dark"] .creditos-badge-destacado {
+  background: var(--cyan);
+  color: #0b1116;
+  border-color: var(--cyan);
+}
+.creditos-card-comunidad {
+  border-top: 3px solid var(--navy);
+}
+html[data-theme="dark"] .creditos-card-comunidad {
+  border-top-color: var(--glow);
+}
+.creditos-badge-comunidad {
+  background: rgba(0, 70, 123, 0.10);
+  color: var(--navy);
+  border: 1px solid rgba(0, 70, 123, 0.26);
+}
+html[data-theme="dark"] .creditos-badge-comunidad {
+  background: rgba(143, 213, 250, 0.14);
+  color: var(--glow);
+  border-color: rgba(143, 213, 250, 0.34);
+}
 .creditos-card h4 {
   margin: 0.1rem 0 0;
   font-size: 1rem;

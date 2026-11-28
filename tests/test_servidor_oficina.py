@@ -864,6 +864,20 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("Inspiración conceptual (no clonado · desarrollo propio desde cero)", seccion)
         self.assertIn("Herramientas y código abierto integrados", seccion)
         self.assertIn("Herramienta y código abierto integrado", seccion)
+        self.assertIn("Alberto Hidalgo (AndroidZen)", seccion)
+        self.assertIn("https://fastlane.tools", seccion)
+        self.assertIn("Comunidad y apoyo desde siempre", seccion)
+        for nombre in ("MoneteLab", "Gordon", "UnmaxDev"):
+            self.assertIn(nombre, seccion)
+        # Alberto Hidalgo (#1) aparece antes de Comunidad y de Inspiracion conceptual
+        self.assertLess(
+            seccion.index("Alberto Hidalgo (AndroidZen)"),
+            seccion.index("Comunidad y apoyo desde siempre"),
+        )
+        self.assertLess(
+            seccion.index("Comunidad y apoyo desde siempre"),
+            seccion.index("Inspiración conceptual (no clonado · desarrollo propio desde cero)"),
+        )
         for url in (
             "https://manz.dev",
             "https://github.com/ManzDev",
