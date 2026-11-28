@@ -4701,3 +4701,279 @@ html[data-sidebar="icons"] .office-sidebar .nav-card.nav-card-talent {
     scroll-margin-top: 7.5rem;
   }
 }
+
+/* ── Créditos y agradecimientos (#creditos) ───────────────────────────────── */
+.creditos-panel {
+  margin-top: 0.5rem;
+  scroll-margin-top: 4.5rem;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--blue);
+  background: var(--surface);
+  color: var(--ink);
+}
+.creditos-panel[hidden] {
+  display: none !important;
+}
+.creditos-wrap {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+}
+.creditos-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.creditos-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+html[data-theme="dark"] .creditos-kicker {
+  color: var(--cyan);
+}
+.creditos-hero h2 {
+  margin: 0.55rem 0 0.3rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.creditos-sub {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.creditos-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.creditos-filter-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+.creditos-filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+.creditos-filter-btn.is-active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+html[data-theme="dark"] .creditos-filter-btn.is-active {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #0b1116;
+}
+.creditos-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.creditos-legend-item {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+.creditos-legend-inspiracion {
+  border-left: 3px solid var(--brown);
+}
+.creditos-legend-herramienta {
+  border-left: 3px solid var(--blue);
+}
+html[data-theme="dark"] .creditos-legend-inspiracion {
+  border-left-color: var(--warm);
+}
+html[data-theme="dark"] .creditos-legend-herramienta {
+  border-left-color: var(--cyan);
+}
+.creditos-legend-item p {
+  margin: 0.5rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.creditos-group[hidden] {
+  display: none !important;
+}
+.creditos-group-head {
+  margin-bottom: 0.75rem;
+}
+.creditos-group-head h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.creditos-group-head p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+.creditos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.9rem;
+}
+.creditos-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  transition: transform 0.16s var(--ease-out), border-color 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
+}
+.creditos-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.creditos-card-inspiracion {
+  border-top: 3px solid var(--brown);
+}
+.creditos-card-herramienta {
+  border-top: 3px solid var(--blue);
+}
+html[data-theme="dark"] .creditos-card-inspiracion {
+  border-top-color: var(--warm);
+}
+html[data-theme="dark"] .creditos-card-herramienta {
+  border-top-color: var(--cyan);
+}
+.creditos-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.creditos-badge-inspiracion {
+  background: rgba(180, 103, 52, 0.12);
+  color: var(--brown);
+  border: 1px solid rgba(180, 103, 52, 0.32);
+}
+html[data-theme="dark"] .creditos-badge-inspiracion {
+  background: rgba(232, 149, 94, 0.14);
+  color: var(--warm);
+  border-color: rgba(232, 149, 94, 0.36);
+}
+.creditos-badge-herramienta {
+  background: rgba(0, 97, 170, 0.10);
+  color: var(--blue);
+  border: 1px solid rgba(0, 97, 170, 0.28);
+}
+html[data-theme="dark"] .creditos-badge-herramienta {
+  background: rgba(89, 212, 253, 0.12);
+  color: var(--cyan);
+  border-color: rgba(89, 212, 253, 0.34);
+}
+.creditos-card h4 {
+  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.creditos-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  flex: 1 1 auto;
+}
+.creditos-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+.creditos-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
+}
+html[data-theme="dark"] .creditos-links a {
+  color: var(--cyan);
+}
+.creditos-links a:hover {
+  border-color: var(--blue);
+  background: var(--subtle);
+}
+html[data-theme="dark"] .creditos-links a:hover {
+  border-color: var(--cyan);
+}
+.creditos-filter-btn:focus-visible,
+.creditos-links a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.creditos-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+}
+.creditos-footer a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+html[data-theme="dark"] .creditos-footer a {
+  color: var(--cyan);
+}
+@media (max-width: 900px) {
+  .creditos-panel {
+    scroll-margin-top: 7.5rem;
+  }
+  .creditos-legend {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creditos-card,
+  .creditos-filter-btn,
+  .creditos-links a {
+    transition: none;
+  }
+  .creditos-card:hover {
+    transform: none;
+  }
+}

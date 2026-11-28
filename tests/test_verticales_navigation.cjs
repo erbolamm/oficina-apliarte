@@ -112,3 +112,47 @@ test("embedded focus is instant and does not repeat for the same card", () => {
   assert.deepEqual(calls, ["instant", true]);
   assert.equal(highlighted, false);
 });
+
+for (const base of ["", "/oficina-apliarte"]) {
+  test(`resolves and activates #agradecimientos native tab (${base || "/"})`, () => {
+    const shell = read("panel-shell.js");
+    const location = new URL("https://office.test" + base + "/#agradecimientos");
+    const window = Object.assign(new EventTarget(), { location });
+    const pushes = [];
+    window.history = { pushState: (_, title, url) => { pushes.push(url); location.href = url; } };
+    const nav = new Element();
+    const frameWrites = [];
+    const frame = new Element();
+    frame.contentWindow = { location: { replace: (url) => frameWrites.push(url) } };
+    Object.defineProperty(frame, "src", { set: (url) => frameWrites.push(url) });
+    const ids = { "office-iframe": frame, "office-frame-view": new Element(), "office-native-view": new Element() };
+    const activated = [];
+    window.activatePanelTab = (tab, persist) => activated.push({ tab, persist });
+    const document = {
+      querySelector: (selector) => selector.endsWith(".side-nav") ? nav : null,
+      querySelectorAll: () => nav.children,
+      createElement: () => new Element(),
+      getElementById: (id) => ids[id],
+    };
+    const context = {
+      Event, CustomEvent: Event, URLSearchParams, window, document, OFICINA_BASE: base,
+      isStaticMode: Boolean(base), esModoLimpio: false, readHiddenNav: () => [],
+      sideNavItems: [
+        { href: "/", label: "Oficina" },
+        { href: "#agradecimientos", label: "Créditos y agradecimientos", id: "nav-agradecimientos", nativeTab: "agradecimientos" },
+      ],
+      isMobileView: () => false, closeDrawer() {}, syncBloggerNavBadge() {},
+    };
+    vm.runInNewContext(
+      shell.slice(shell.indexOf("  const STATIC_VISTAS_CON_FICHA"), shell.indexOf("  const fallbackAgents")) +
+      shell.slice(shell.indexOf("  // The shell owns session history"), shell.indexOf("  // ─── Aviso de propuesta")) +
+      "\nsyncCanonicalSideNav();\nvar resolved = resolveHashRoute('#agradecimientos');\nvar resolvedAlias = resolveHashRoute('#creditos');",
+      context,
+    );
+    assert.deepEqual(JSON.parse(JSON.stringify(context.resolved)), { native: "agradecimientos", hash: "#agradecimientos" });
+    assert.deepEqual(JSON.parse(JSON.stringify(context.resolvedAlias)), { native: "agradecimientos", hash: "#agradecimientos" });
+    nav.children[1].dispatchEvent(new Event("click", { cancelable: true }));
+    assert.deepEqual(JSON.parse(JSON.stringify(activated)), [{ tab: "agradecimientos", persist: false }]);
+    assert.deepEqual(pushes, [base + "/#agradecimientos"]);
+  });
+}

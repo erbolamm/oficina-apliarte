@@ -140,6 +140,10 @@
           <span class="nav-icon" aria-hidden="true">?</span>
           <span class="nav-copy"><strong>Cómo funciona</strong><small>Guía de la Oficina</small></span>
         </a>
+        <a class="nav-card" href="#agradecimientos" id="nav-agradecimientos" data-native-tab="agradecimientos">
+          <span class="nav-icon" aria-hidden="true">♥</span>
+          <span class="nav-copy"><strong>Créditos y agradecimientos</strong><small>Inspiración y código abierto</small></span>
+        </a>
         <a class="nav-card" href="/vista/herdr">
           <span class="nav-icon" aria-hidden="true">⚡</span>
           <span class="nav-copy"><strong>Herdr</strong><small>Consola móvil</small></span>
@@ -549,6 +553,219 @@
               <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z"/></svg>
               Estrella en GitHub
             </a>
+          </footer>
+        </div>
+      </section>
+
+      <!-- Sección Créditos y agradecimientos -->
+      <section class="panel creditos-panel" id="agradecimientos" aria-labelledby="creditos-title" hidden>
+        <div class="creditos-wrap">
+          <header class="creditos-hero">
+            <div class="creditos-hero-copy">
+              <span class="creditos-kicker">Transparencia · Código abierto e inspiración</span>
+              <h2 id="creditos-title">Créditos y agradecimientos</h2>
+              <p class="creditos-sub">Reconocimiento sincero a los creadores que inspiraron ideas y a las herramientas de código abierto integradas en el ecosistema ApliArte y ErBolamm.</p>
+            </div>
+            <div class="creditos-filters" role="group" aria-label="Filtrar créditos por categoría">
+              <button type="button" class="creditos-filter-btn is-active" data-creditos-filter="all" aria-pressed="true">Todo (16)</button>
+              <button type="button" class="creditos-filter-btn" data-creditos-filter="inspiracion" aria-pressed="false">Inspiración conceptual (3)</button>
+              <button type="button" class="creditos-filter-btn" data-creditos-filter="herramientas" aria-pressed="false">Herramientas y código abierto (13)</button>
+            </div>
+          </header>
+
+          <div class="creditos-legend" aria-label="Distinción de categorías">
+            <div class="creditos-legend-item creditos-legend-inspiracion">
+              <span class="creditos-badge creditos-badge-inspiracion">Inspiración conceptual (no clonado · desarrollo propio desde cero)</span>
+              <p>Ideas, enfoques de flujo y principios de diseño que sirvieron de referencia conceptual, implementados íntegramente desde cero con arquitectura propia.</p>
+            </div>
+            <div class="creditos-legend-item creditos-legend-herramienta">
+              <span class="creditos-badge creditos-badge-herramienta">Herramientas y código abierto integrados</span>
+              <p>Proyectos, lenguajes, motores y runtimes de código abierto instalados o utilizados directamente como dependencias reales del ecosistema.</p>
+            </div>
+          </div>
+
+          <section class="creditos-group" id="creditos-inspiracion" data-creditos-group="inspiracion" aria-labelledby="creditos-inspiracion-heading">
+            <div class="creditos-group-head">
+              <h3 id="creditos-inspiracion-heading">Inspiración conceptual (no clonado · desarrollo propio desde cero)</h3>
+              <p>Creadores y proyectos cuyas ideas o principios inspiraron soluciones propias sin copiar ni clonar su código.</p>
+            </div>
+            <div class="creditos-grid">
+              <article class="creditos-card creditos-card-inspiracion">
+                <span class="creditos-badge creditos-badge-inspiracion">Inspiración conceptual (no clonado · desarrollo propio desde cero)</span>
+                <h4>ManzDev (José Román Hernández)</h4>
+                <p>Inspiración en la dinámica de la «conga» comunitaria para directos y en sus guías prácticas de configuración y enrutado de modelos locales con llama.cpp.</p>
+                <div class="creditos-links">
+                  <a href="https://manz.dev" target="_blank" rel="noopener noreferrer">Sitio oficial (manz.dev)</a>
+                  <a href="https://github.com/ManzDev" target="_blank" rel="noopener noreferrer">GitHub (@ManzDev)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-inspiracion">
+                <span class="creditos-badge creditos-badge-inspiracion">Inspiración conceptual (no clonado · desarrollo propio desde cero)</span>
+                <h4>Gentleman Programming (Gentle AI / Gentle Shell)</h4>
+                <p>Inspiración en flujos de trabajo con agentes en terminal, disciplina contra la sobreingeniería y el concepto de memoria persistente estructurada (ecosistema creador de Engram).</p>
+                <div class="creditos-links">
+                  <a href="https://github.com/Gentleman-Programming/gentle-ai" target="_blank" rel="noopener noreferrer">Repositorio oficial (gentle-ai)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-inspiracion">
+                <span class="creditos-badge creditos-badge-inspiracion">Inspiración conceptual (no clonado · desarrollo propio desde cero)</span>
+                <h4>Emil Kowalski</h4>
+                <p>Referencia en ingeniería de diseño, microinteracciones cuidadas, curvas de aceleración naturales y pulido visual de interfaces web.</p>
+                <div class="creditos-links">
+                  <a href="https://emilkowal.ski" target="_blank" rel="noopener noreferrer">Sitio oficial (emilkowal.ski)</a>
+                  <a href="https://animations.dev" target="_blank" rel="noopener noreferrer">animations.dev</a>
+                  <a href="https://github.com/emilkowalski" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="creditos-group" id="creditos-herramientas" data-creditos-group="herramientas" aria-labelledby="creditos-herramientas-heading">
+            <div class="creditos-group-head">
+              <h3 id="creditos-herramientas-heading">Herramientas y código abierto integrados</h3>
+              <p>Software libre, lenguajes, motores y utilidades instalados o integrados como piezas reales en local y en servidor.</p>
+            </div>
+            <div class="creditos-grid">
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>Engram</h4>
+                <p>Memoria persistente estructurada con SQLite y FTS5 vía servidor MCP para recordar decisiones, hallazgos y contexto entre sesiones.</p>
+                <div class="creditos-links">
+                  <a href="https://github.com/Gentleman-Programming/engram" target="_blank" rel="noopener noreferrer">GitHub (Gentleman-Programming/engram)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>Herdr</h4>
+                <p>Orquestador de sesiones y terminales persistentes sobre tmux para operar agentes de forma desacoplada.</p>
+                <div class="creditos-links">
+                  <a href="https://herdr.dev" target="_blank" rel="noopener noreferrer">herdr.dev</a>
+                  <a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener noreferrer">GitHub (herdrdev/herdr)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>Flutter</h4>
+                <p>Framework multiplataforma para construir las aplicaciones móviles y de escritorio del ecosistema.</p>
+                <div class="creditos-links">
+                  <a href="https://flutter.dev" target="_blank" rel="noopener noreferrer">flutter.dev</a>
+                  <a href="https://github.com/flutter/flutter" target="_blank" rel="noopener noreferrer">GitHub (flutter/flutter)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>Dart</h4>
+                <p>Lenguaje tipado que sustenta la lógica de negocio en Flutter y las herramientas de línea de comandos del proyecto.</p>
+                <div class="creditos-links">
+                  <a href="https://dart.dev" target="_blank" rel="noopener noreferrer">dart.dev</a>
+                  <a href="https://github.com/dart-lang/sdk" target="_blank" rel="noopener noreferrer">GitHub (dart-lang/sdk)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>OpenCode</h4>
+                <p>Entorno ágil y accesible de ejecución y asistencia de código directamente en terminal.</p>
+                <div class="creditos-links">
+                  <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer">opencode.ai</a>
+                  <a href="https://github.com/anomalyco/opencode" target="_blank" rel="noopener noreferrer">GitHub (anomalyco/opencode)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>Pi (pi-mono)</h4>
+                <p>Kit minimalista y composable de herramientas para agentes de código y automatización en terminal.</p>
+                <div class="creditos-links">
+                  <a href="https://pi.dev" target="_blank" rel="noopener noreferrer">pi.dev</a>
+                  <a href="https://github.com/badlogic/pi-mono" target="_blank" rel="noopener noreferrer">GitHub (badlogic/pi-mono)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>OpenClaw</h4>
+                <p>Base de agente autónomo y pasarela operativa para bots de guardia y automatización en servidor.</p>
+                <div class="creditos-links">
+                  <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">GitHub (openclaw/openclaw)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>llama.cpp</h4>
+                <p>Motor de inferencia local en C/C++ para ejecutar modelos de pesos abiertos en hardware propio con aceleración Metal.</p>
+                <div class="creditos-links">
+                  <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">GitHub (ggml-org/llama.cpp)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>Ollama</h4>
+                <p>Runtime accesible para descargar, gestionar y servir modelos de lenguaje en entorno local.</p>
+                <div class="creditos-links">
+                  <a href="https://ollama.com" target="_blank" rel="noopener noreferrer">ollama.com</a>
+                  <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener noreferrer">GitHub (ollama/ollama)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>HyperFrames</h4>
+                <p>Framework declarativo en HTML, CSS y JavaScript para componer y renderizar vídeo programático determinista.</p>
+                <div class="creditos-links">
+                  <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer">GitHub (heygen-com/hyperframes)</a>
+                  <a href="https://hyperframes.heygen.com" target="_blank" rel="noopener noreferrer">Studio</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>Strudel</h4>
+                <p>Entorno de live coding y síntesis musical algorítmica en navegador para generar pistas procedurales.</p>
+                <div class="creditos-links">
+                  <a href="https://strudel.cc" target="_blank" rel="noopener noreferrer">strudel.cc</a>
+                  <a href="https://codeberg.org/uzu/strudel" target="_blank" rel="noopener noreferrer">Codeberg (uzu/strudel)</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>mlx-whisper, Kokoro y Piper</h4>
+                <p>Transcripción de voz optimizada para Apple Silicon y síntesis neuronal de voz en local sin nube externa.</p>
+                <div class="creditos-links">
+                  <a href="https://github.com/ml-explore/mlx-examples" target="_blank" rel="noopener noreferrer">mlx-examples</a>
+                  <a href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener noreferrer">Kokoro</a>
+                  <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener noreferrer">Piper</a>
+                </div>
+              </article>
+
+              <article class="creditos-card creditos-card-herramienta">
+                <span class="creditos-badge creditos-badge-herramienta">Herramienta y código abierto integrado</span>
+                <h4>Python, Git, Tailscale, Docker, n8n, Playwright y FFmpeg</h4>
+                <p>Infraestructura base de servidor local, control de versiones, red privada mallada, contenedores, flujos automatizados, pruebas de navegador y procesado audiovisual.</p>
+                <div class="creditos-links">
+                  <a href="https://www.python.org" target="_blank" rel="noopener noreferrer">Python</a>
+                  <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Git</a>
+                  <a href="https://tailscale.com" target="_blank" rel="noopener noreferrer">Tailscale</a>
+                  <a href="https://www.docker.com" target="_blank" rel="noopener noreferrer">Docker</a>
+                  <a href="https://n8n.io" target="_blank" rel="noopener noreferrer">n8n</a>
+                  <a href="https://playwright.dev" target="_blank" rel="noopener noreferrer">Playwright</a>
+                  <a href="https://ffmpeg.org" target="_blank" rel="noopener noreferrer">FFmpeg</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <footer class="creditos-footer">
+            <span>Oficina ApliArte · Reconocimiento abierto y verificable</span>
+            <a href="https://github.com/erbolamm/oficina-apliarte" target="_blank" rel="noopener noreferrer">Repositorio oficial en GitHub</a>
           </footer>
         </div>
       </section>

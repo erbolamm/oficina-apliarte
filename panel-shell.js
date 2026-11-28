@@ -2069,6 +2069,7 @@
     { href: "/vista/verticales", label: "Verticales", desc: "Módulos de negocio", icon: "▦" },
     { href: "/vista/propuestas", label: "Propuestas", desc: "Bandeja de Orquestadores", icon: "💡" },
     { href: "/vista/como-funciona", label: "Cómo funciona", desc: "Guía de la Oficina", icon: "?" },
+    { href: "#agradecimientos", label: "Créditos y agradecimientos", desc: "Inspiración y código abierto", icon: "♥", id: "nav-agradecimientos", nativeTab: "agradecimientos" },
     { href: "/vista/agentes", label: "Agentes", desc: "Fichas de agentes", icon: "🤖" },
     { href: "/vista/herdr", label: "Herdr", desc: "Consola móvil", icon: "⚡" },
     { href: "/vista/seo", label: "Espacio SEO", desc: "Auditoría y posicionamiento", icon: "🔍", id: "nav-seo" },
@@ -2101,7 +2102,7 @@
   // La Oficina y la propia vista de Plugins no se pueden ocultar, para que
   // siempre haya un camino de vuelta.
   const HIDDEN_NAV_KEY = "erbolamm-panel-hidden-nav";
-  const LOCKED_NAV = Object.freeze(["/", "/vista/seo", "/vista/plugins", "#talent-land", "#recurrentes"]);
+  const LOCKED_NAV = Object.freeze(["/", "/vista/seo", "/vista/plugins", "#talent-land", "#recurrentes", "#agradecimientos"]);
 
   function readHiddenNav() {
     try {
@@ -2161,9 +2162,9 @@
       const nativeTab = item.nativeTab || (item.talentLand ? "talent-land" : "");
       let isCurrent = false;
       if (nativeTab) {
-        isCurrent = currentHash === nativeTab;
+        isCurrent = currentHash === nativeTab || (nativeTab === "agradecimientos" && (currentHash === "creditos" || currentHash === "creditos-y-agradecimientos"));
       } else if (item.href === "/" && (currentPath === "/" || currentPath === "" || currentPath === "/index.html")) {
-        isCurrent = currentHash !== "talent-land" && currentHash !== "recurrentes";
+        isCurrent = currentHash !== "talent-land" && currentHash !== "recurrentes" && currentHash !== "agradecimientos" && currentHash !== "creditos" && currentHash !== "creditos-y-agradecimientos";
       } else if (item.href !== "/" && (currentPath === item.href || currentPath.startsWith(item.href + "/") || currentPath === item.href + ".html")) {
         isCurrent = true;
       }
@@ -2338,6 +2339,9 @@
     }
     if (clean === "recurrentes" || clean === "recurrentes-panel") {
       return { native: "recurrentes", hash: "#recurrentes" };
+    }
+    if (clean === "agradecimientos" || clean === "creditos" || clean === "creditos-y-agradecimientos") {
+      return { native: "agradecimientos", hash: "#agradecimientos" };
     }
     if (clean === "aplicaciones" || clean === "aplicaciones-panel") {
       return { native: "aplicaciones", hash: "#aplicaciones" };
@@ -2545,6 +2549,17 @@
         icon: "🔁",
         id: "nav-recurrentes",
         nativeTab: "recurrentes",
+      });
+    }
+    if (!items.some((it) => it.href === "#agradecimientos")) {
+      const idx = items.findIndex((it) => it.href === "/vista/como-funciona");
+      items.splice(idx >= 0 ? idx + 1 : items.length, 0, {
+        href: "#agradecimientos",
+        label: "Créditos y agradecimientos",
+        desc: "Inspiración y código abierto",
+        icon: "♥",
+        id: "nav-agradecimientos",
+        nativeTab: "agradecimientos",
       });
     }
     sideNavItems = items;
@@ -4244,6 +4259,7 @@
       buzon: $("#office-tools-buzon"),
       agentes: $("#agentes-panel") || $("#office-tools-agentes"),
       "talent-land": $("#talent-land"),
+      agradecimientos: $("#agradecimientos"),
     };
     if (!Object.values(sections).some(Boolean)) return;
 
@@ -4279,12 +4295,13 @@
       const titleEl = document.querySelector("#tablero-topbar h1");
       if (titleEl) {
         if (targetId === "talent-land") titleEl.textContent = "Oficina · Talent Land 2026";
+        else if (targetId === "agradecimientos") titleEl.textContent = "Oficina · Créditos y agradecimientos";
         else if (targetId === "recurrentes") titleEl.textContent = "Oficina · Tareas recurrentes";
         else if (targetId === "aplicaciones") titleEl.textContent = "Oficina · Aplicaciones";
         else if (targetId === "tablero") titleEl.textContent = "Oficina · Tablero de tareas";
       }
 
-      const nativeNavTabs = new Set(["talent-land", "recurrentes"]);
+      const nativeNavTabs = new Set(["talent-land", "recurrentes", "agradecimientos"]);
       document.querySelectorAll(".office-sidebar .nav-card").forEach((x) => {
         const itemNative = x.dataset.nativeTab || (x.id === "nav-talent-land" || x.dataset.talentLand === "true" ? "talent-land" : "");
         if (nativeNavTabs.has(targetId)) {
@@ -4342,6 +4359,8 @@
       initialTab = "agentes";
     } else if (hash === "talent-land" || hash === "talent-land-panel" || hash === "talent") {
       initialTab = "talent-land";
+    } else if (hash === "agradecimientos" || hash === "creditos" || hash === "creditos-y-agradecimientos") {
+      initialTab = "agradecimientos";
     } else if (hash === "tablero") {
       initialTab = "tablero";
     } else {
@@ -4362,8 +4381,29 @@
       else if (h === "buzon" || h === "inbox") activateTab("buzon", false);
       else if (h === "agentes") activateTab("agentes", false);
       else if (h === "talent-land" || h === "talent-land-panel" || h === "talent") activateTab("talent-land", false);
+      else if (h === "agradecimientos" || h === "creditos" || h === "creditos-y-agradecimientos") activateTab("agradecimientos", false);
       else if (h === "tablero") activateTab("tablero", false);
     });
+
+    const creditosPanel = sections.agradecimientos;
+    if (creditosPanel) {
+      const filterBtns = creditosPanel.querySelectorAll("[data-creditos-filter]");
+      const groups = creditosPanel.querySelectorAll("[data-creditos-group]");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.creditosFilter || "all";
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+          groups.forEach((g) => {
+            const groupKey = g.dataset.creditosGroup || "";
+            g.hidden = mode !== "all" && groupKey !== mode;
+          });
+        });
+      });
+    }
 
     window.activatePanelTab = activateTab;
   }

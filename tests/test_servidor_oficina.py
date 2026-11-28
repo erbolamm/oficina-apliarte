@@ -852,6 +852,51 @@ class TestServidorOficina(unittest.TestCase):
             self.assertIn(".heart-compare-container", css)
             self.assertIn(".demo-sandbox", css)
 
+    def test_pestana_creditos_y_agradecimientos(self):
+        with urllib.request.urlopen(f"{self.base_url}/index.html") as resp:
+            html = resp.read().decode("utf-8")
+        self.assertIn('id="nav-agradecimientos"', html)
+        self.assertIn('href="#agradecimientos"', html)
+        self.assertIn('data-native-tab="agradecimientos"', html)
+        self.assertIn('id="agradecimientos"', html)
+        self.assertIn("creditos-panel", html)
+        seccion = html.split('id="agradecimientos"', 1)[1].split("      </section>\n\n      <p class=\"public-note\"", 1)[0]
+        self.assertIn("Inspiración conceptual (no clonado · desarrollo propio desde cero)", seccion)
+        self.assertIn("Herramientas y código abierto integrados", seccion)
+        self.assertIn("Herramienta y código abierto integrado", seccion)
+        for url in (
+            "https://manz.dev",
+            "https://github.com/ManzDev",
+            "https://github.com/Gentleman-Programming/gentle-ai",
+            "https://emilkowal.ski",
+            "https://animations.dev",
+            "https://github.com/Gentleman-Programming/engram",
+            "https://herdr.dev",
+            "https://github.com/herdrdev/herdr",
+            "https://flutter.dev",
+            "https://dart.dev",
+            "https://opencode.ai",
+            "https://pi.dev",
+            "https://github.com/openclaw/openclaw",
+            "https://github.com/ggml-org/llama.cpp",
+            "https://ollama.com",
+            "https://github.com/heygen-com/hyperframes",
+            "https://strudel.cc",
+            "https://codeberg.org/uzu/strudel",
+        ):
+            self.assertIn(url, seccion)
+        self.assertNotIn("/Users/", seccion)
+        self.assertNotIn("@gmail.com", seccion)
+        self.assertNotIn("apliarte.com/correos", seccion)
+
+    def test_pestana_creditos_en_js(self):
+        with urllib.request.urlopen(f"{self.base_url}/panel-shell.js") as resp:
+            js_code = resp.read().decode("utf-8")
+        self.assertIn("Créditos y agradecimientos", js_code)
+        self.assertIn('"#agradecimientos"', js_code)
+        self.assertIn('nativeTab: "agradecimientos"', js_code)
+        self.assertIn('clean === "agradecimientos"', js_code)
+
 
 if __name__ == "__main__":
     unittest.main()
