@@ -867,8 +867,9 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("Alberto Hidalgo (AndroidZen)", seccion)
         self.assertIn("https://fastlane.tools", seccion)
         self.assertIn("Comunidad y apoyo desde siempre", seccion)
-        for nombre in ("MoneteLab", "Gordon", "UnmaxDev"):
+        for nombre in ("MoneteLab", "Gordon", "UnMasDev"):
             self.assertIn(nombre, seccion)
+        self.assertNotIn("UnmaxDev", seccion)
         # Alberto Hidalgo (#1) aparece antes de Comunidad y de Inspiracion conceptual
         self.assertLess(
             seccion.index("Alberto Hidalgo (AndroidZen)"),
