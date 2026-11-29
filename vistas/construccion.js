@@ -29,7 +29,7 @@
         "Motor ApliArte: Núcleo determinista de cálculo numérico al céntimo, catálogo de skills e inferencia desacoplada.",
         "Orquestador ApliArte: Agente local de repositorio para desarrollo guiado por resultados (ODD) y control estricto de Git."
       ],
-      automatizaciones: "Gobernanza ADR-0013: Ninguna descarga se habilita hasta verificar el aislamiento estricto de datos privados y el funcionamiento autónomo en máquina limpia."
+      automatizaciones: "Los instaladores se publicarán solo después de comprobar que no contienen datos privados y que funcionan en una máquina limpia."
     },
     "seo": {
       titulo: "Espacio SEO (Auditoría, posicionamiento y metadatos)",
@@ -336,14 +336,23 @@
   const container = $('#showcase-container');
   if (!container) return;
 
-  // Si es la sección de Descargas: único bloque marcado «En preparación»
+  // La plantilla del tablero está disponible por separado de los instaladores.
   if (slug === 'descargas') {
     if (badgeEstado) {
       badgeEstado.className = 'badge-preparacion';
-      badgeEstado.textContent = 'En preparación · Lista blanca de salida';
+      badgeEstado.textContent = 'Plantilla disponible · Componentes en preparación';
     }
 
     container.innerHTML = `
+      <section class="demo-sandbox" aria-labelledby="task-template-title">
+        <div class="demo-sandbox-header">
+          <h2 class="demo-sandbox-title" id="task-template-title">Plantilla del repositorio compartido de tareas</h2>
+        </div>
+        <p>El repositorio compartido de tareas es imprescindible para que Asistente ApliArte, Orquestador ApliArte y Motor ApliArte trabajen de forma coordinada. Los tres consultan el mismo tablero y comparten el estado de cada tarea.</p>
+        <p>La plantilla incluye cuatro carpetas vacías y una guía para empezar. No contiene tarjetas de ejemplo ni instala los componentes.</p>
+        <a class="back" href="${assetBase}/assets/descargas/plantilla-tareas.zip" download>Descargar la plantilla de tareas (ZIP)</a>
+      </section>
+
       <div class="showcase-grid">
         <div class="showcase-info-card">
           <h3><span>📦</span> Distribución Soberana</h3>
@@ -358,7 +367,7 @@
       <div class="demo-sandbox">
         <div class="demo-sandbox-header">
           <h2 class="demo-sandbox-title"><span>⬇</span> Componentes Soberanos en Preparación</h2>
-          <span class="badge-preparacion">En preparación</span>
+          <span class="badge-preparacion">En preparación · Lista blanca de salida</span>
         </div>
         <p style="margin:0 0 16px; font-size:14px; color:var(--ink-muted); line-height:1.5;">
           Cada componente se entrega en empaquetado autónomo para macOS, Linux y Windows, con instalación limpia sin telemetría ni suscripciones forzosas.

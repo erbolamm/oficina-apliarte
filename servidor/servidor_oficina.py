@@ -307,6 +307,8 @@ class ManejadorOficina(BaseHTTPRequestHandler):
                 ".svg": "image/svg+xml",
             }
             tipo_asset = tipos_assets.get(archivo_asset.suffix.lower())
+            if ruta == "/assets/descargas/plantilla-tareas.zip":
+                tipo_asset = "application/zip"
             if (
                 tipo_asset
                 and archivo_asset.is_relative_to(raiz_assets)

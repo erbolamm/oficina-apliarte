@@ -4,6 +4,7 @@ test_servidor_oficina.py — Pruebas unitarias del servidor de Oficina ApliArte.
 """
 
 import json
+from io import BytesIO
 import re
 import threading
 import unittest
@@ -12,6 +13,7 @@ import urllib.error
 from http.server import HTTPServer
 from pathlib import Path
 import sys
+from zipfile import ZipFile
 
 DIR_REPOSITORIO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(DIR_REPOSITORIO / "servidor"))
@@ -785,6 +787,29 @@ class TestServidorOficina(unittest.TestCase):
             pj = resp.read().decode("utf-8")
             self.assertNotIn("erbolamm y javier", pj)
             self.assertNotIn("erbolamm@gmail.com", pj)
+
+    def test_descarga_plantilla_tareas_allowlist(self):
+        ruta = "/assets/descargas/plantilla-tareas.zip"
+        with urllib.request.urlopen(self.base_url + ruta) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers.get_content_type(), "application/zip")
+            self.assertEqual(resp.headers["X-Modo-Oficina"], "solo_lectura")
+            contenido = resp.read()
+        self.assertEqual(contenido, (DIR_REPOSITORIO / ruta[1:]).read_bytes())
+        base = "plantilla-tareas/"
+        carpetas = ["por-hacer/", "haciendo/", "hecho/", "propuestas/"]
+        with ZipFile(BytesIO(contenido)) as paquete:
+            self.assertIsNone(paquete.testzip())
+            self.assertCountEqual(paquete.namelist(), [base + x for x in carpetas + ["README.md"]])
+            self.assertEqual(paquete.comment, b"")
+            for entrada in paquete.infolist():
+                self.assertEqual(entrada.extra, b"")
+                self.assertEqual(entrada.comment, b"")
+                if entrada.filename.endswith("/"):
+                    self.assertTrue(entrada.is_dir())
+                    self.assertEqual(paquete.read(entrada), b"")
+            guia = (DIR_REPOSITORIO / "plantillas/tareas/README.md").read_bytes()
+            self.assertEqual(paquete.read(base + "README.md"), guia)
 
     def test_19_escaparates_visuales_y_descargas(self):
         slugs = [
