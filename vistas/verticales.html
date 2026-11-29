@@ -102,6 +102,7 @@
     .catalog-card.vertical-focused {
       border-color: var(--navy, #005fa9);
       box-shadow: 0 0 0 3px rgba(0, 95, 169, 0.22), 0 8px 24px rgba(0, 95, 169, 0.12);
+      transform: none;
       transition: none;
     }
     html[data-theme="dark"] .catalog-card.vertical-focused {
@@ -267,6 +268,7 @@
   <script src="../panel-shell.js?v=20261123_1"></script>
   <script>
     (function () {
+      const embedded = window.top !== window;
       const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const ANCHOR_BY_ID = {
         "ejemplo-autonomo": "verticales-autonomos",
@@ -334,13 +336,15 @@
 
           const iconSpan = m.icono ? '<span style="font-size:1.3rem; margin-right:0.5rem; display:inline-block; vertical-align:middle;">' + esc(m.icono) + '</span>' : '';
           const anchorId = m.ancla || ANCHOR_BY_ID[m.id] || ("verticales-" + m.id);
+          // In a frame the fragment is route state, not a native scroll target.
+          const anchorAttrs = embedded ? "" : ' id="' + esc(anchorId) + '" tabindex="-1"';
           const activacion = m.activacion || ('dart run bin/trabajo.dart modulo activar ' + m.id);
           const issueUrl = 'https://github.com/erbolamm/oficina-apliarte/issues/new?title=' +
             encodeURIComponent('[Propuesta] ' + m.nombre + ': ') +
             '&body=' + encodeURIComponent('### Contexto del apartado\n- **Módulo**: ' + m.nombre + '\n- **Categoría**: ' + (m.categoria || '') + '\n- **Estado**: ' + (m.estado || 'Disponible') + '\n\n### ¿Qué te gustaría comentar, proponer o mejorar?\n');
 
           return (
-            '<article class="catalog-card" id="' + esc(anchorId) + '" data-vertical-id="' + esc(m.id) + '" tabindex="-1">' +
+            '<article class="catalog-card"' + anchorAttrs + ' data-vertical-id="' + esc(m.id) + '">' +
               '<div class="catalog-card-top">' +
                 '<div style="display:flex; align-items:center;">' +
                   iconSpan +
@@ -467,8 +471,15 @@
         targetCard.classList.add("vertical-focused");
         targetCard.setAttribute("data-focused-vertical", "true");
         const rect = targetCard.getBoundingClientRect();
+        const offset = rect.top - (window.innerHeight - rect.height) / 2;
+        if (embedded) {
+          // Keep positioning in the child; focusing can also move the embedder.
+          const scroller = document.scrollingElement;
+          if (scroller) scroller.scrollTop += offset;
+          return true;
+        }
         window.scrollTo({
-          top: window.scrollY + rect.top - (window.innerHeight - rect.height) / 2,
+          top: window.scrollY + offset,
           behavior: "instant",
         });
         targetCard.focus({ preventScroll: true });

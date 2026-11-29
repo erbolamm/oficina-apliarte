@@ -81,9 +81,10 @@ for (const base of ["", "/oficina-apliarte"]) {
   });
 }
 
-test("embedded focus is instant and does not repeat for the same card", () => {
-  const view = read("vistas/verticales.html");
+async function runVerticalesView(embedded) {
+  const view = read("vistas/verticales.html").split("<script>").at(-1).split("</script>")[0];
   const calls = [];
+  const grid = { innerHTML: "", querySelectorAll: () => [] };
   let highlighted = false;
   const card = {
     classList: {
@@ -93,24 +94,50 @@ test("embedded focus is instant and does not repeat for the same card", () => {
     setAttribute() {},
     removeAttribute() {},
     getBoundingClientRect: () => ({ top: 900, height: 100 }),
-    scrollIntoView: (options) => calls.push(options.behavior),
-    focus: (options) => calls.push(options.preventScroll),
+    focus: (options) => calls.push(["focus", options.preventScroll]),
   };
-  const window = {
-    location: { hash: autonomos }, parent: {}, scrollY: 0, innerHeight: 800,
-    scrollTo: (options) => calls.push(options.behavior),
-  };
+  const location = new URL("https://office.test/vista/verticales" + autonomos);
+  const window = Object.assign(new EventTarget(), {
+    location, scrollY: 0, innerHeight: 800,
+    scrollTo: ({ top, behavior }) => calls.push(["window-scroll", top, behavior]),
+  });
+  window.top = embedded ? {} : window;
   const document = {
-    querySelectorAll: () => [card],
+    getElementById: (id) => id === "verticales-grid" ? grid : null,
+    querySelectorAll: () => [],
     querySelector: () => card,
+    scrollingElement: {
+      get scrollTop() { return 0; },
+      set scrollTop(value) { calls.push(["child-scroll", value]); },
+    },
   };
-  vm.runInNewContext(
-    view.slice(view.indexOf("      let focusedCard = null;"), view.indexOf('      window.addEventListener("hashchange"')) +
-    "\nfocusVerticalFromHash(); focusVerticalFromHash(); window.location.hash = ''; focusVerticalFromHash();",
-    { window, document, ID_BY_HASH: { "verticales-autonomos": "ejemplo-autonomo" }, activeCat: "Todas", query: "" },
-  );
-  assert.deepEqual(calls, ["instant", true]);
+  vm.runInNewContext(view, {
+    window, document, location,
+    fetch: async (url) => ({
+      ok: true,
+      json: async () => url === "/api/verticales" ? [{ id: "ejemplo-autonomo" }] : [],
+    }),
+  });
+  await new Promise(setImmediate);
+  assert.equal(highlighted, true);
+  window.dispatchEvent(new Event("hashchange"));
+  location.hash = "";
+  window.dispatchEvent(new Event("hashchange"));
   assert.equal(highlighted, false);
+  return { calls, html: grid.innerHTML };
+}
+
+test("embedded hash positions the child once without a native anchor or DOM focus", async () => {
+  const { calls, html } = await runVerticalesView(true);
+  assert.match(html, /data-vertical-id="ejemplo-autonomo"/);
+  assert.doesNotMatch(html, /\sid="verticales-autonomos"/);
+  assert.deepEqual(calls, [["child-scroll", 550]]);
+});
+
+test("standalone hash keeps the native anchor and keyboard focus", async () => {
+  const { calls, html } = await runVerticalesView(false);
+  assert.match(html, /\sid="verticales-autonomos"/);
+  assert.deepEqual(calls, [["window-scroll", 550, "instant"], ["focus", true]]);
 });
 
 for (const base of ["", "/oficina-apliarte"]) {
