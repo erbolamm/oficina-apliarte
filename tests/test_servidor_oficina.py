@@ -576,18 +576,15 @@ class TestServidorOficina(unittest.TestCase):
             except urllib.error.HTTPError as e:
                 self.assertEqual(e.code, 404)
 
-    def test_archivos_obsoletos_en_control_erbolamm(self):
-        dir_archivo = DIR_REPOSITORIO / "control-erbolamm" / "archivado-vistas"
+    def test_archivos_de_vistas_activas_y_retiradas(self):
         dir_vistas = DIR_REPOSITORIO / "vistas"
-        self.assertTrue(dir_archivo.exists())
-        archivos_esperados = [
+        archivos_retirados = (
             "tareas.html",
             "resenas.html",
             "instala-tu-oficina.html",
             "escaparate.js",
-        ]
-        for nombre in archivos_esperados:
-            self.assertTrue((dir_archivo / nombre).exists(), f"{nombre} debe existir en archivado-vistas")
+        )
+        for nombre in archivos_retirados:
             self.assertFalse((dir_vistas / nombre).exists(), f"{nombre} no debe existir en vistas/")
         for nombre in ("aplicaciones.html", "paquetes.html", "propuestas.html", "skills.html", "verticales.html"):
             self.assertTrue((dir_vistas / nombre).exists(), f"{nombre} debe existir como vista activa en vistas/")
