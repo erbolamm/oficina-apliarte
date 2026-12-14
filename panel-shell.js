@@ -2067,7 +2067,7 @@
     { href: "/vista/paquetes", label: "Paquetes", desc: "Librerías Flutter", icon: "📦" },
     { href: "/vista/skills", label: "Skills", desc: "Botonera y catálogo", icon: "⌘" },
     { href: "/vista/verticales", label: "Verticales", desc: "Módulos de negocio", icon: "▦" },
-    { href: "/vista/propuestas", label: "Propuestas", desc: "Bandeja de Orquestadores", icon: "💡" },
+    { href: "/vista/propuestas", label: "Propuestas", desc: "Comunidad y mejoras", icon: "💡" },
     { href: "/vista/como-funciona", label: "Cómo funciona", desc: "Guía de la Oficina", icon: "?" },
     { href: "#agradecimientos", label: "Créditos y agradecimientos", desc: "Inspiración y código abierto", icon: "♥", id: "nav-agradecimientos", nativeTab: "agradecimientos" },
     { href: "/vista/agentes", label: "Agentes", desc: "Fichas de agentes", icon: "🤖" },

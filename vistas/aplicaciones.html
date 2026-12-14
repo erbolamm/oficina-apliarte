@@ -49,11 +49,14 @@
         grid.innerHTML = filtered.map((a) => {
           const stores = Array.isArray(a.tiendas) ? a.tiendas : [];
           const links = [];
+          const seenUrls = new Set();
           if (a.enlace_principal && a.enlace_principal.url) {
+            seenUrls.add(a.enlace_principal.url);
             links.push('<a class="catalog-btn primary" href="' + esc(a.enlace_principal.url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.enlace_principal.texto || "Web oficial") + '</a>');
           }
           for (const t of stores) {
-            if (t && t.url) {
+            if (t && t.url && !seenUrls.has(t.url)) {
+              seenUrls.add(t.url);
               links.push('<a class="catalog-btn" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.tienda || t.plataforma || "Tienda") + '</a>');
             }
           }
@@ -63,7 +66,7 @@
             : '';
           const shotsHtml = shots.length
             ? '<div class="catalog-shots">' + shots.map((s, i) => '<a class="catalog-shot" href="' + esc(s.replace("=w526-h296-rw", "=w1280")) + '" target="_blank" rel="noopener noreferrer" title="Ampliar captura ' + (i + 1) + '"><img src="' + esc(s) + '" alt="Captura ' + (i + 1) + ' de ' + esc(a.nombre) + '" loading="lazy" referrerpolicy="no-referrer"></a>').join("") + '</div>'
-            : '';
+            : '<p style="font-size:0.8rem; color:var(--ink-muted, #64748b); margin:0.25rem 0 0.65rem;">Sin capturas públicas — herramienta y escaparate técnico.</p>';
           const issueUrl = 'https://github.com/erbolamm/oficina-apliarte/issues/new?title=' +
             encodeURIComponent('[Propuesta] ' + a.nombre + ': ') +
             '&body=' + encodeURIComponent('### Contexto del apartado\n- **Aplicación**: ' + a.nombre + '\n- **Categoría**: ' + (a.categoria || '') + '\n- **Estado**: ' + (a.estado || 'Disponible') + '\n\n### ¿Qué te gustaría comentar, proponer o mejorar?\n');

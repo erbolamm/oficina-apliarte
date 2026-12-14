@@ -2,19 +2,37 @@
   {
     "id": "tarea-lectura-voz",
     "titulo": "Auditoría de Lectura Fluida por Voz y Accesibilidad Text-to-Speech",
-    "descripcion": "Revisión integral de las descripciones, etiquetas semánticas y ritmo de pronunciación en todos los módulos de la oficina para garantizar una locución natural y sin interrupciones mediante sintetizadores de voz.",
+    "descripcion": "Revisión integral de las descripciones, etiquetas semánticas y ritmo de pronunciación en los módulos de demostración para garantizar una locución natural.",
     "categoria": "Accesibilidad",
     "estado": "En Curso",
-    "autor": "Oficina ApliArte",
-    "fecha": "2026-11-08"
+    "autor": "Oficina ApliArte (Demo)",
+    "fecha": "2026-12-14"
+  },
+  {
+    "id": "tarea-escaparate-verticales",
+    "titulo": "Ejemplos Técnicos de Arquitectura Modular en Verticales",
+    "descripcion": "Revisión del escaparate técnico con casos ilustrativos de confirmación humana y cálculo determinista en local, sin ofertas comerciales.",
+    "categoria": "Arquitectura",
+    "estado": "Hecho",
+    "autor": "Oficina ApliArte (Demo)",
+    "fecha": "2026-12-14"
+  },
+  {
+    "id": "tarea-catalogo-aplicaciones",
+    "titulo": "Depuración de Fichas y Categorías en Aplicaciones",
+    "descripcion": "Unificación de enlaces de tienda sin duplicados, corrección de categorías musicales y avisos de independencia en guías públicas.",
+    "categoria": "Catálogo",
+    "estado": "Hecho",
+    "autor": "Oficina ApliArte (Demo)",
+    "fecha": "2026-12-14"
   },
   {
     "id": "tarea-instalador-linux",
     "titulo": "Instalador Automatizado en Servidores Linux y Contenedores",
-    "descripcion": "Creación de un guion de despliegue desatendido para servidores Debian y Ubuntu que configure el entorno de Python, dependencias del sistema y demonios de servicio con permisos restringidos.",
+    "descripcion": "Preparación de scripts de comprobación en entorno limpio para ejecutar la demostración estática de forma autónoma.",
     "categoria": "Infraestructura",
     "estado": "Por Hacer",
-    "autor": "Oficina ApliArte",
-    "fecha": "2026-11-08"
+    "autor": "Oficina ApliArte (Demo)",
+    "fecha": "2026-12-14"
   }
 ]

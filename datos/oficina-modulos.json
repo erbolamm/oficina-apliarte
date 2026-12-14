@@ -1,7 +1,7 @@
 {
   "version": "1.7.0",
   "actualizado": "2026-11-20",
-  "descripcion": "Catálogo maestro y arquitectura modular desacoplada de Oficina ApliArte. La Oficina opera como la capa visual independiente desde la que cualquier usuario o cliente descarga y activa en local únicamente los módulos contratados sobre motor-apliarte, reutilizando habilidades compartidas del motor con libertad de terminal (incluidos planes gratuitos de Antigravity, Codex o Grok, modelos locales o suscripciones como Claude Pro). Fuente canónica para /api/como-funciona y /api/verticales.",
+  "descripcion": "Catálogo estático de demostración de la arquitectura modular desacoplada de Oficina ApliArte. La Oficina opera como una capa visual independiente con ejemplos técnicos de módulos sobre motor-apliarte y libertad de terminal. Fuente estática para /api/como-funciona y /api/verticales.",
   "modulos_principales": [
     {
       "id": "oficina",
@@ -74,7 +74,7 @@
       "icono": "⚡",
       "ruta": "/vista/herdr",
       "sidebar": true,
-      "resumen": "Consola táctil optimizada para gestionar Herdr desde el móvil por Tailscale.",
+      "resumen": "Consola táctil de demostración optimizada para gestionar sesiones desde el móvil.",
       "para_que_sirve": "Centro de control completo de Herdr diseñado específicamente para smartphones y tablets. Permite inspeccionar workspaces y paneles, ver el estado en tiempo real de cada agente, leer logs con auto-scroll ergonómico y enviar instrucciones o comandos rápidos con el pulgar.",
       "que_puedes_hacer": [
         "Ver workspaces activos y alternar entre paneles táctilmente.",
@@ -145,7 +145,7 @@
         "Cambiar de escena en OBS (Plano de trabajo, cámara principal, pantalla completa).",
         "Escribir o mandar avisos simultáneos a los chats de Twitch, YouTube y Kick.",
         "Monitorear el chat unificado multi-plataforma mediante Botrix sin pestañas adicionales.",
-        "Comprobar si el servidor local de directos y overlays (:8790) está transmitiendo bien."
+        "Comprobar el estado de ejemplo del panel de directos y overlays."
       ],
       "automatizaciones": "Conexión local instantánea por WebSockets con OBS Studio y retransmisión multi-destino mediante Botrix y relay local sin intermediarios de pago."
     },
@@ -158,7 +158,7 @@
       "resumen": "Convierte un vídeo largo (por ejemplo un directo de una o dos horas) en un resumen acelerado de 60 segundos.",
       "para_que_sirve": "Lista los vídeos de una carpeta local de entrada, lee su duración con ffprobe, calcula el factor (duración / 60) y genera con ffmpeg un vídeo acelerado de 60 segundos en una carpeta de salida. Antes de ejecutar muestra la duración, el factor, la resolución y el comando exacto, y pide confirmación. El original nunca se modifica, mueve ni borra. No usa Google Drive ni instala nada: si falta ffmpeg, lo dice.",
       "que_puedes_hacer": [
-        "Elegir el vídeo de la carpeta de entrada (por defecto ~/Movies/Shorts/entrada).",
+        "Elegir el vídeo de la carpeta de entrada configurada en el entorno local.",
         "Cortar un tramo (inicio y fin) antes de acelerar: el factor se calcula sobre el tramo.",
         "Ver el plan completo y el comando de ffmpeg antes de ejecutar nada.",
         "Elegir el formato: original, vertical 9:16 con recorte central, o giro (1080x1920, empieza girado a la izquierda y se endereza a horizontal; solo vídeos horizontales). El modo activo se marca claramente.",
@@ -265,7 +265,7 @@
       "ruta": "/vista/inicio-dia",
       "sidebar": true,
       "resumen": "Radar de arranque matutino: estado de puertos locales, radar VPS y servicios.",
-      "para_que_sirve": "Permite auditar el estado general de tu ecosistema cada mañana antes de empezar la jornada. Comprueba los puertos locales (:8790, :8791), la memoria RAM, los contenedores Docker en tu VPS remote-72 y te permite encender o parar servicios de forma ordenada.",
+      "para_que_sirve": "Vista de demostración para revisar el estado general del entorno de trabajo al iniciar la jornada y comprobar servicios de forma ordenada.",
       "que_puedes_hacer": [
         "Ver de un vistazo si la Oficina, el Directo o los servicios locales están encendidos o parados.",
         "Comprobar los recursos libres en tu servidor VPS (RAM libre, contenedores activos).",
@@ -279,8 +279,8 @@
       "icono": "💬",
       "ruta": "/vista/aplichat",
       "sidebar": true,
-      "resumen": "Canal de chat accesible y limpio entre Javier y el Intérprete.",
-      "para_que_sirve": "Canal de comunicación directo, cómodo y libre de tecnicismos entre Javier y el Intérprete en ApliChat. Presenta una interfaz de mensajería limpia tipo chat con fuentes ampliables (Normal, Grande, Gigante), lectura por voz (TTS) a varias velocidades, cita rápida de respuestas, conformidad ('✓ Leído y de acuerdo') y adjuntos con galería y portapapeles.",
+      "resumen": "Herramienta personal y escaparate técnico de mensajería accesible con lectura por voz.",
+      "para_que_sirve": "Herramienta personal y escaparate técnico de comunicación accesible. Presenta una interfaz de mensajería limpia tipo chat con fuentes ampliables (Normal, Grande, Gigante), lectura por voz (TTS) a varias velocidades, cita rápida de respuestas, conformidad ('✓ Leído y de acuerdo') y adjuntos con galería y portapapeles.",
       "que_puedes_hacer": [
         "Conversar con el Intérprete sin ver comandos de terminal ni ruido técnico.",
         "Cambiar el tamaño de letra con el botón 'A' para leer sin fatiga visual.",
@@ -291,7 +291,7 @@
         "Capturar los paneles de Herdr con el botón de cámara de la cabecera (lectura puntual, secretos enmascarados).",
         "Copiar al portapapeles el texto de los paneles con agente para pegarlo donde haga falta; en ApliChat Pro, copiar solo la terminal elegida."
       ],
-      "automatizaciones": "Se comunica directamente con el almacén local /api/chat sin servicios de terceros ni fugas de privacidad, compatible con Tailscale móvil."
+      "automatizaciones": "Se comunica con el almacén local /api/chat sin servicios de terceros ni fugas de privacidad."
     },
     {
       "id": "skills",
@@ -450,7 +450,7 @@
       "ruta": "/vista/voicestudio",
       "sidebar": true,
       "resumen": "Clonación zero-shot inmediata y síntesis de voz acelerada por Apple Silicon con Voces ApliArte.",
-      "para_que_sirve": "Permite clonar la voz de Javier Mateo a partir de una muestra de calibración de 3 segundos y generar voz en alta fidelidad en tiempo récord sobre la GPU del Mac mini M2 Pro, sin suscripciones a ElevenLabs ni consumo de cuotas en la nube.",
+      "para_que_sirve": "Permite realizar síntesis de voz en local a partir de una muestra de calibración breve, sin depender de servicios externos ni cuotas en la nube.",
       "que_puedes_hacer": [
         "Sintetizar textos en español e idiomas secundarios con la voz clonada de Javier Mateo.",
         "Ajustar pasos de difusión (16 ultrarrápido ~0.025 RTF o 32 estándar) y velocidad de reproducción.",
@@ -480,13 +480,13 @@
       "icono": "▦",
       "ruta": "/vista/verticales",
       "sidebar": true,
-      "resumen": "Catálogo modular de productos y verticales comerciales activables sobre motor-apliarte.",
-      "para_que_sirve": "Permite a cualquier cliente o negocio activar únicamente los módulos que necesita con privacidad local (sin alquiler de servidores en la nube ni ataduras a un único proveedor de IA), cálculos numéricos deterministas verificados al céntimo y confirmación humana obligatoria en trámites críticos. Se pueden descargar y usar gratis en local por cuenta propia, o solicitar implantación llave en mano con presupuesto a medida y sin compromiso.",
+      "resumen": "Escaparate técnico con ejemplos ilustrativos de arquitectura modular sobre motor-apliarte.",
+      "para_que_sirve": "Muestra ejemplos técnicos de arquitectura modular con privacidad local, cálculos numéricos deterministas verificados y confirmación humana obligatoria en trámites críticos. Todo el catálogo público se ofrece únicamente como demostración técnica de código abierto, sin venta ni contratación comercial.",
       "que_puedes_hacer": [
         "Comprender por qué elegir ApliArte: privacidad en disco local, coste cero en nube y libertad total de proveedor de IA.",
         "Verificar para qué sirve: módulos a la medida sobre motor único con cálculos exactos y aprobación humana en operaciones críticas.",
-        "Evaluar con qué fin contratarlo: ahorro real de horas semanales en administración usando terminales gratuitas, con opción de acompañamiento profesional mediante presupuesto a medida y sin tarifas fijas.",
-        "Explorar módulos verticales comerciales disponibles y sus capacidades operativas.",
+        "Evaluar con qué fin se diseña esta arquitectura: organización de flujos locales con cálculos verificables y sin dependencia de nube.",
+        "Explorar ejemplos técnicos de módulos verticales y sus capacidades ilustrativas.",
         "Consultar qué habilidades compartidas de motor-apliarte reutiliza cada vertical.",
         "Copiar el comando de activación local para desplegar el módulo en tu máquina sin dependencias forzadas."
       ],
@@ -713,44 +713,7 @@
       "automatizaciones": "Composición determinista y reproductor HTML ligero sin red externa."
     }
   ],
-  "comandos_terminal": [
-    {
-      "comando": "erbolamm blogger [abrir|estado]",
-      "para_que_sirve": "Abre la vista de difusión o revisa si el monitor de blogs está activo."
-    },
-    {
-      "comando": "dart run bin/trabajo.dart explore <proyecto>",
-      "para_que_sirve": "Compara al instante el estado de un proyecto entre tu Mac local, la copia en iCloud y GitHub."
-    },
-    {
-      "comando": "herdr agent list",
-      "para_que_sirve": "Lista todos los agentes de inteligencia artificial que tienes abiertos en las consolas y su estado (libre o trabajando)."
-    },
-    {
-      "comando": "erbolamm ayuda [modulo]",
-      "para_que_sirve": "Muestra la ayuda general o detallada de cualquier módulo con puertos, servicios y flujos."
-    },
-    {
-      "comando": "erbolamm investigacion-competencia <app_o_idea>",
-      "para_que_sirve": "Genera un informe conciso de competencia y alternativas de mercado en trabajo/ sin costes."
-    },
-    {
-      "comando": "dart run bin/trabajo.dart tareas rutinas [listar|<id>]",
-      "para_que_sirve": "Ejecuta rutinas operativas en consola (cierre-limpio, auditar-hecho, repaso-tablero) sin interfaz web."
-    },
-    {
-      "comando": "dart run bin/trabajo.dart tareas recurrentes [listar|ejecutar]",
-      "para_que_sirve": "Gestiona y ejecuta tareas periódicas programadas en tareas/recurrentes/ según día de la semana y hora fijada."
-    },
-    {
-      "comando": "python3 scripts/transcribir_nota.py <audio>",
-      "para_que_sirve": "Transcribe una nota de voz con el modelo local mlx-whisper (solo lectura, sin red). El texto es aproximado."
-    },
-    {
-      "comando": "dart run bin/trabajo.dart herramientas buscar \"<intención>\"",
-      "para_que_sirve": "Busca por intención entre skills, endpoints y comandos de la Oficina. Con `herramientas skill [--check]` regenera la skill de texto desde el mismo JSON."
-    }
-  ],
+  "comandos_terminal": [],
   "vistasNoIA": {
     "regla": "AGENTS.md §3.1.bis",
     "auditadoEn": "2026-10-01",
@@ -806,7 +769,7 @@
       {
         "ruta": "tareas/vista/inicio-dia.html",
         "veredicto": "cumple",
-        "detalle": "Lee 127.0.0.1:8790/api/estado (loopback directo) y /api/* del panel.",
+        "detalle": "Consulta el estado de demostración del panel.",
         "redesExternas": false
       },
       {
@@ -984,7 +947,7 @@
       "fecha": "2026-11-20",
       "estado": "hecho",
       "titulo": "Arquitectura modular desacoplada, catálogo de verticales y libertad de terminal",
-      "detalle": "Oficina ApliArte se alinea como la capa visual desacoplada desde la que cualquier cliente activa en local solo los módulos contratados sobre el motor. Se prepara el catálogo de supuestos de uso modulares escalables (hostelería, gestoría, autónomos, alojamientos) reutilizando habilidades compartidas del motor y garantizando funcionamiento agnóstico con cualquier terminal, incluidos planes gratuitos de Antigravity, Codex o Grok, modelos locales o suscripciones como Claude Pro."
+      "detalle": "Oficina ApliArte se alinea como una capa visual desacoplada de demostración técnica sobre el motor modular. Se presenta el catálogo ilustrativo de supuestos de uso (hostelería, gestoría, autónomos, alojamientos) reutilizando habilidades compartidas y compatibilidad con distintas terminales."
     }
   ],
   "modulos_verticales": [

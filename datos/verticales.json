@@ -23,7 +23,7 @@
       "Pi y OpenCode (Modelos Locales Gratuitos)"
     ],
     "terminales_libres": true,
-    "requisitos": "motor en local + terminal cliente elegida",
+    "requisitos": "entorno local + terminal elegida",
     "activacion": "dart run bin/trabajo.dart modulo activar ejemplo-hosteleria"
   },
   {
@@ -49,7 +49,7 @@
       "Pi y OpenCode (Modelos Locales Gratuitos)"
     ],
     "terminales_libres": true,
-    "requisitos": "motor en local + terminal cliente elegida",
+    "requisitos": "entorno local + terminal elegida",
     "activacion": "dart run bin/trabajo.dart modulo activar ejemplo-gestoria"
   },
   {
@@ -57,7 +57,7 @@
     "ancla": "verticales-autonomos",
     "nombre": "Ejemplo: Profesional autonomo",
     "subtitulo": "Facturacion con retencion, conciliacion bancaria y modelos tributarios",
-    "descripcion": "Supuesto de uso generico e ilustrativo para profesionales autonomos y pequenas actividades: 100% gratuito y de codigo abierto para montar tu propia oficina en tu ordenador (macOS, Windows o Linux). Permite estructurar ingresos y gastos, conciliar extractos bancarios y preparar borradores de autoliquidaciones trimestrales, con asistencia profesional opcional bajo presupuesto a medida y sin compromiso.",
+    "descripcion": "Supuesto de uso generico e ilustrativo para profesionales autonomos y pequenas actividades: 100% gratuito y de codigo abierto para montar tu propia oficina en tu ordenador (macOS, Windows o Linux). Permite estructurar ingresos y gastos, conciliar extractos bancarios y preparar borradores de autoliquidaciones trimestrales como ejemplo tecnico de referencia.",
     "categoria": "Fiscalidad y Finanzas",
     "estado": "Caso de uso ilustrativo",
     "version": "0.1.0",
@@ -76,7 +76,7 @@
       "Pi y OpenCode (Modelos Locales Gratuitos)"
     ],
     "terminales_libres": true,
-    "requisitos": "motor en local + terminal cliente elegida",
+    "requisitos": "entorno local + terminal elegida",
     "activacion": "dart run bin/trabajo.dart modulo activar ejemplo-autonomo"
   },
   {
@@ -102,7 +102,7 @@
       "Pi y OpenCode (Modelos Locales Gratuitos)"
     ],
     "terminales_libres": true,
-    "requisitos": "motor en local + terminal cliente elegida",
+    "requisitos": "entorno local + terminal elegida",
     "activacion": "dart run bin/trabajo.dart modulo activar ejemplo-alojamiento"
   }
 ]

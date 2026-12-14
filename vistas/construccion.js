@@ -47,21 +47,21 @@
     },
     "inicio-dia": {
       titulo: "Inicio de Día (Radar de servicios)",
-      subtitulo: "Radar de arranque matutino: estado de puertos locales, radar VPS y servicios",
-      resumen: "Comprobación matutina unificada del estado del ecosistema, puertos y recursos en VPS.",
-      para_que_sirve: "Permite auditar el estado general de tu ecosistema cada mañana antes de empezar la jornada. Comprueba los puertos locales (:8790, :8791), la memoria RAM, los contenedores Docker en tu VPS remote-72 y te permite encender o parar servicios de forma ordenada.",
+      subtitulo: "Radar de arranque matutino: estado de demostración del entorno",
+      resumen: "Comprobación matutina ilustrativa del estado del ecosistema.",
+      para_que_sirve: "Muestra de demostración para revisar el estado general del entorno de trabajo al iniciar la jornada y comprobar servicios de forma ordenada.",
       que_puedes_hacer: [
-        "Ver de un vistazo si la Oficina, el Directo o los servicios locales están encendidos o parados.",
-        "Comprobar los recursos libres en tu servidor VPS (RAM libre, contenedores activos).",
-        "Arrancar los servicios necesarios con un solo clic según el plan del día."
+        "Ver de un vistazo el estado simulado de los servicios de la Oficina.",
+        "Revisar métricas ilustrativas de recursos disponibles.",
+        "Probar el checklist matutino de demostración."
       ],
-      automatizaciones: "Se comunica con el script radar-ecosistema y el endpoint /api/vps/estado con caché inteligente para no saturar conexiones."
+      automatizaciones: "Vista estática de demostración sin consultas a servidores internos."
     },
     "aplichat": {
       titulo: "ApliChat (Chat accesible)",
-      subtitulo: "Canal de chat accesible y limpio entre Javier y el Intérprete",
-      resumen: "Mensajería accesible con tamaño de letra regulable, síntesis de voz (TTS) y confirmación formal.",
-      para_que_sirve: "Canal de comunicación directo, cómodo y libre de tecnicismos entre Javier y el Intérprete en ApliChat. Presenta una interfaz de mensajería limpia tipo chat con fuentes ampliables (Normal, Grande, Gigante), lectura por voz (TTS) a varias velocidades, cita rápida de respuestas, conformidad ('✓ Leído y de acuerdo') y adjuntos con galería y portapapeles.",
+      subtitulo: "Herramienta personal y escaparate técnico de comunicación accesible",
+      resumen: "Mensajería accesible con tamaño de letra regulable, síntesis de voz (TTS) y privacidad local.",
+      para_que_sirve: "Herramienta personal y escaparate técnico de comunicación accesible. Presenta una interfaz de mensajería limpia tipo chat con fuentes ampliables (Normal, Grande, Gigante), lectura por voz (TTS) a varias velocidades, cita rápida de respuestas, conformidad ('✓ Leído y de acuerdo') y adjuntos con galería y portapapeles.",
       que_puedes_hacer: [
         "Conversar con el Intérprete sin ver comandos de terminal ni ruido técnico.",
         "Cambiar el tamaño de letra con el botón 'A' para leer sin fatiga visual.",
@@ -128,7 +128,7 @@
       titulo: "Tiendas y ASO (Auditoría y metadatos)",
       subtitulo: "Optimización de fichas de App Store y Google Play bajo directrices oficiales",
       resumen: "Auditoría de metadatos, límites de caracteres y notas de versión multilingües.",
-      para_que_sirve: "Ayuda a preparar y validar las fichas de tienda para App Store y Google Play. Audita el límite estricto de 100 caracteres en palabras clave de Apple, comprueba el cumplimiento de la Guideline 2.3.3 y redacta notas de versión en 24 idiomas.",
+      para_que_sirve: "Ayuda a preparar y validar las fichas de tienda para App Store y Google Play. Audita el límite estricto de 100 caracteres en palabras clave de Apple, comprueba el cumplimiento de la Guideline 2.3.3 y redacta notas de versión en 4 idiomas de demostración (español, inglés, alemán y francés).",
       que_puedes_hacer: [
         "Verificar que el campo de keywords de iOS no supere 100 caracteres sin espacios.",
         "Comprobar la longitud y claridad de descripciones cortas en Google Play.",
@@ -195,10 +195,10 @@
       resumen: "Lanzador y monitor visual de servicios locales (Oficina, Directo, Herdr, Motor).",
       para_que_sirve: "Ofrece un cuadro de mandos para supervisar los procesos de soporte de la Oficina ApliArte, comprobar qué puertos están escuchando y ejecutar diagnósticos rápidos sin necesidad de abrir múltiples pestañas de terminal.",
       que_puedes_hacer: [
-        "Verificar el estado y PID de cada servidor local del ecosistema.",
-        "Comprobar si los puertos :8790 y :8791 están respondiendo.",
-        "Lanzar scripts de sincronización (bin/sync.py) con un clic.",
-        "Inspeccionar registros de actividad recientes sin ensuciar la consola."
+        "Verificar el estado simulado de cada servicio del ecosistema.",
+        "Comprobar la disponibilidad ilustrativa de los módulos principales.",
+        "Probar diagnósticos rápidos en la vista de demostración.",
+        "Inspeccionar registros de ejemplo sin ensuciar la consola."
       ],
       automatizaciones: "Lectura de procesos en segundo plano con protección contra reinicios accidentales."
     },
@@ -219,7 +219,7 @@
       titulo: "Bitácora (Proyectos y enlaces)",
       subtitulo: "Directorio soberano de repositorios, documentación y enlaces canónicos",
       resumen: "Índice navegable de proyectos del ecosistema organizado por categorías.",
-      para_que_sirve: "Centraliza los enlaces a todos los repositorios de ErBolamm y ApliArte (aplicaciones móviles, webapps, bots, paquetes y módulos de apoyo), permitiendo consultar de un vistazo su estado de Git, ficha técnica y documentación viva.",
+      para_que_sirve: "Centraliza los enlaces públicos a los repositorios de ErBolamm y ApliArte (aplicaciones móviles, webapps, bots, paquetes y módulos de apoyo), permitiendo consultar de un vistazo su ficha técnica y documentación de referencia.",
       que_puedes_hacer: [
         "Filtrar proyectos por categoría (App móvil, Webapp, Paquete, Bot).",
         "Acceder rápidamente a los repositorios de GitHub y a su documentación.",
@@ -517,16 +517,16 @@
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0;">
               <div style="background:var(--surface); padding:14px; border:1px solid var(--light); border-radius:var(--radius-sm);">
-                <strong>Puerto :8791 (Oficina)</strong>
+                <strong>Panel Oficina (Demo)</strong>
                 <p style="margin:4px 0 0; color:#059669; font-size:13px;">● Activo (Escaparate web)</p>
               </div>
               <div style="background:var(--surface); padding:14px; border:1px solid var(--light); border-radius:var(--radius-sm);">
-                <strong>Puerto :8790 (Directo)</strong>
-                <p style="margin:4px 0 0; color:var(--ink-muted); font-size:13px;">○ En reposo (Listo para streaming)</p>
+                <strong>Centro de Directo (Demo)</strong>
+                <p style="margin:4px 0 0; color:var(--ink-muted); font-size:13px;">○ En reposo (Simulación)</p>
               </div>
               <div style="background:var(--surface); padding:14px; border:1px solid var(--light); border-radius:var(--radius-sm);">
-                <strong>VPS remote-72</strong>
-                <p style="margin:4px 0 0; color:#059669; font-size:13px;">● RAM 38% libre · 28 contenedores</p>
+                <strong>Entorno Servidor (Demo)</strong>
+                <p style="margin:4px 0 0; color:#059669; font-size:13px;">● Estado nominal (Muestra estática)</p>
               </div>
             </div>
             <div class="demo-control-row">
@@ -750,12 +750,12 @@ s("bd ~ sd ~").fast(2)
               <span class="demo-live-badge">4 procesos monitorizados</span>
             </div>
             <table class="demo-table">
-              <thead><tr><th>Proceso / Servicio</th><th>Puerto</th><th>PID</th><th>Estado</th></tr></thead>
+              <thead><tr><th>Proceso / Servicio</th><th>Ámbito</th><th>Modo</th><th>Estado</th></tr></thead>
               <tbody>
-                <tr><td><strong>Oficina ApliArte</strong></td><td>:8791</td><td><code>24810</code></td><td><span style="color:#059669;">● Escuchando</span></td></tr>
-                <tr><td><strong>Centro de Directo</strong></td><td>:8790</td><td><code>-</code></td><td><span style="color:var(--ink-muted);">○ En reposo</span></td></tr>
-                <tr><td><strong>Motor ApliArte</strong></td><td>Local</td><td><code>24812</code></td><td><span style="color:#059669;">● Activo</span></td></tr>
-                <tr><td><strong>Sincronizador Soberano</strong></td><td>Local</td><td><code>24815</code></td><td><span style="color:#059669;">● Activo</span></td></tr>
+                <tr><td><strong>Oficina ApliArte</strong></td><td>Web</td><td><code>Demo</code></td><td><span style="color:#059669;">● Activo</span></td></tr>
+                <tr><td><strong>Centro de Directo</strong></td><td>Local</td><td><code>Demo</code></td><td><span style="color:var(--ink-muted);">○ En reposo</span></td></tr>
+                <tr><td><strong>Motor ApliArte</strong></td><td>Local</td><td><code>Demo</code></td><td><span style="color:#059669;">● Activo</span></td></tr>
+                <tr><td><strong>Sincronizador</strong></td><td>Local</td><td><code>Demo</code></td><td><span style="color:#059669;">● Activo</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -772,7 +772,7 @@ s("bd ~ sd ~").fast(2)
               <thead><tr><th>Título de la crónica</th><th>Fecha</th><th>Imágenes CDN</th><th>Estado</th></tr></thead>
               <tbody>
                 <tr><td>Arquitectura modular desacoplada en ApliArte</td><td>2026-11-21</td><td><span style="color:#059669;">✓ Optimizadas</span></td><td>Publicado</td></tr>
-                <tr><td>Talent Land 2026: Crónica y resultados del reto en directo</td><td>2026-11-20</td><td><span style="color:#059669;">✓ Permanentes</span></td><td>Publicado</td></tr>
+                <tr><td>Talent Land 2026: Crónica y resultados del reto en directo</td><td>Noviembre 2026</td><td><span style="color:#059669;">✓ Permanentes</span></td><td>Publicado</td></tr>
                 <tr><td>Cómo funciona la confirmación humana en un clic</td><td>2026-11-18</td><td><span style="color:#059669;">✓ Verificadas</span></td><td>Borrador</td></tr>
               </tbody>
             </table>

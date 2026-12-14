@@ -4,8 +4,8 @@
     "nombre": "CalcaApp",
     "subtitulo": "Trazar y Dibujar con Cámara y Papel Transparente",
     "descripcion": "Proyecta cualquier dibujo o boceto sobre papel o lienzo para calcar y aprender a dibujar con precisión asistida por cámara en Android e iOS.",
-    "categoria": "Creatividad y Diseno",
-    "estado": "Disponible en Produccion",
+    "categoria": "Creatividad y Diseño",
+    "estado": "Disponible en Producción",
     "icono": "palette",
     "enlace_principal": {
       "texto": "Sitio Web Oficial",
@@ -42,13 +42,13 @@
   {
     "id": "inem-sellar",
     "nombre": "Inem Sellar",
-    "subtitulo": "Renovación de Demanda de Empleo DARDE y Citas",
-    "descripcion": "Utilidad práctica para gestionar de forma rápida el sellado autonómico de la demanda de empleo y la solicitud de cita previa en toda España.",
+    "subtitulo": "Guía Independiente para Renovar el DARDE y Citas",
+    "descripcion": "Guía privada e independiente (no oficial, sin afiliación con el SEPE ni con organismos públicos) con acceso a los portales autonómicos para consultar cómo sellar la demanda de empleo (DARDE) y solicitar cita previa en España.",
     "categoria": "Productividad y Gestiones",
-    "estado": "Disponible en Produccion",
+    "estado": "Disponible en Producción",
     "icono": "clipboard-check",
     "enlace_principal": {
-      "texto": "Portal Oficial ApliArte",
+      "texto": "Web de ApliArte",
       "url": "https://apliarte.com"
     },
     "tiendas": [
@@ -81,14 +81,14 @@
   },
   {
     "id": "me-llaman",
-    "nombre": "Me llaman",
-    "subtitulo": "Alarmas Como Llamadas y Avisos Inteligentes",
+    "nombre": "Alarmas Como Llamadas",
+    "subtitulo": "Avisos Inteligentes (antes Me llaman)",
     "descripcion": "Programa alarmas y recordatorios cotidianos con la apariencia y el sonido de una llamada telefónica entrante personalizada.",
     "categoria": "Productividad y Gestiones",
-    "estado": "Disponible en Produccion",
+    "estado": "Disponible en Producción",
     "icono": "phone-ring",
     "enlace_principal": {
-      "texto": "Portal Oficial ApliArte",
+      "texto": "Web de ApliArte",
       "url": "https://apliarte.com"
     },
     "tiendas": [
@@ -124,11 +124,11 @@
     "nombre": "Afinar de Oído",
     "subtitulo": "Entrenamiento Auditivo y Referencia Musical",
     "descripcion": "Herramienta musical ligera para entrenar el oído y afinar guitarra e instrumentos de cuerda mediante tonos reales de referencia.",
-    "categoria": "Creatividad y Diseno",
-    "estado": "Disponible en Produccion",
+    "categoria": "Música y Audio",
+    "estado": "Disponible en Producción",
     "icono": "music-tuning",
     "enlace_principal": {
-      "texto": "Portal Oficial ApliArte",
+      "texto": "Web de ApliArte",
       "url": "https://apliarte.com"
     },
     "tiendas": [
@@ -163,11 +163,11 @@
     "nombre": "Mira quién llama",
     "subtitulo": "Identificación Visual y Sonora de Llamadas y Avisos",
     "descripcion": "Asistente accesible de identificación sonora y visual para reconocer al instante avisos y llamadas importantes sin mirar la pantalla.",
-    "categoria": "Accesibilidad y Comunicacion",
-    "estado": "Disponible en Produccion",
+    "categoria": "Accesibilidad y Comunicación",
+    "estado": "Disponible en Producción",
     "icono": "caller-voice",
     "enlace_principal": {
-      "texto": "Portal Oficial ApliArte",
+      "texto": "Web de ApliArte",
       "url": "https://apliarte.com"
     },
     "tiendas": [
@@ -201,13 +201,13 @@
   {
     "id": "aplichat",
     "nombre": "ApliChat",
-    "subtitulo": "Mensajería Accesible con Grandes Tipografías y Lectura por Voz",
-    "descripcion": "Comunicación adaptada con interfaz limpia, tipografía extragrande, botones de alto contraste y lectura por voz integrada.",
-    "categoria": "Accesibilidad y Comunicacion",
+    "subtitulo": "Herramienta Personal de Comunicación Accesible",
+    "descripcion": "Herramienta personal y escaparate técnico de comunicación accesible: interfaz limpia con tipografía ajustable, lectura por voz integrada, cita rápida de mensajes y privacidad local.",
+    "categoria": "Accesibilidad y Comunicación",
     "estado": "En Desarrollo Activo",
     "icono": "chat-accessible",
     "enlace_principal": {
-      "texto": "Portal Oficial ApliArte",
+      "texto": "Web de ApliArte",
       "url": "https://apliarte.com"
     },
     "tiendas": [
@@ -270,7 +270,7 @@
     "subtitulo": "Ecosistema de Aplicaciones, Música y Recursos",
     "descripcion": "Ecosistema de Aplicaciones, Música y Recursos",
     "categoria": "Educación y Comunidad",
-    "estado": "Disponible en Produccion",
+    "estado": "Disponible en Producción",
     "icono": "smartphone",
     "icono_url": "https://play-lh.googleusercontent.com/biILlOkmLj2E0jGw0bZOGRgap8W3QQEAnMx67txPXEYxqdW0x5HUCn2axS8bxAujlyvIwlUVR_AyJOo2aTNG=s180",
     "capturas": [
@@ -279,10 +279,6 @@
       "https://play-lh.googleusercontent.com/V3zTOoNdisNZhtxP8M916t19ByNZZNuwDvV8NxumDra61HaQnilQSPCbxFATESJKF6r09wyVhrkpC4ADGdPoy-4=w526-h296-rw",
       "https://play-lh.googleusercontent.com/SYwr0WKHhmE2l92f7mxOJ8DUGAAVnCkLeLc9V4RoEgI0xjSA0Aw4ti0KaUbFYrjCJMiO_ymxoFD1PocX_RyXRi8=w526-h296-rw"
     ],
-    "enlace_principal": {
-      "texto": "Google Play",
-      "url": "https://play.google.com/store/apps/details?id=com.mobincube.android.sc_ST8Y4"
-    },
     "tiendas": [
       {
         "tienda": "Google Play",
@@ -301,10 +297,10 @@
   {
     "id": "musica-apliarte",
     "nombre": "Música ApliArte",
-    "subtitulo": "Teoría Musical, Solfeo y Ejercicios",
-    "descripcion": "Teoría Musical, Solfeo y Ejercicios",
+    "subtitulo": "Archivo de Carnaval y Libreto de Chirigotas",
+    "descripcion": "Archivo y libreto digital de Carnaval para consultar letras, repertorios y pasodobles de chirigotas y agrupaciones.",
     "categoria": "Música y Audio",
-    "estado": "Disponible en Produccion",
+    "estado": "Disponible en Producción",
     "icono": "smartphone",
     "icono_url": "https://play-lh.googleusercontent.com/aakRaiPRZRNF-qATtQzMvOXncZ3omYZcxzq0Sxzdt0uBh_u7OzBJ5fbGC6Mbw98IyOaw0_ht3RcbpuCIfvmYmg=s180",
     "capturas": [
@@ -313,10 +309,6 @@
       "https://play-lh.googleusercontent.com/FXluVi_AP2F4Ix3N07wLEPei6dW8BLTonzjMYJfSos5M-xXXkBH6_4b1rTE6AKcaXutqum9ZP3hViz4PIVI0dw=w526-h296-rw",
       "https://play-lh.googleusercontent.com/NRR7vyQGlMhHJmkUCaUrucn2FaEB4bQuxQ_Zm3FPwyAk3S4XzRDalma9OH9OWR0e0MG7n31A-Xi_ngbg8-r-eKQ=w526-h296-rw"
     ],
-    "enlace_principal": {
-      "texto": "Google Play",
-      "url": "https://play.google.com/store/apps/details?id=com.mobincube.android.sc_9V9E9"
-    },
     "tiendas": [
       {
         "tienda": "Google Play",
@@ -338,7 +330,7 @@
     "subtitulo": "Aprende a Interpretar Gestos y Expresiones",
     "descripcion": "Aprende a Interpretar Gestos y Expresiones",
     "categoria": "Educación y Psicología",
-    "estado": "Disponible en Produccion",
+    "estado": "Disponible en Producción",
     "icono": "smartphone",
     "icono_url": "https://play-lh.googleusercontent.com/tZUk-A8e6MtGa72DAjFZVuoXizDMfnphJSmGgoM5Oxm5GJU7JyCFeOdoUuuYf2S6VFMa4PgxGRh1qj8EjoHx=s180",
     "capturas": [
@@ -347,10 +339,6 @@
       "https://play-lh.googleusercontent.com/1p7LbczRor827_CSZGTEGvPynn_OVZ5wRZG817MT4NQzKQxtPMSGX8vD6JPjqwt6eWbVNZYrmXfz_VrDPSLRuMA=w526-h296-rw",
       "https://play-lh.googleusercontent.com/Qgt1e4Sesch81ieql8vdEO_ZF4AS1njgZqbL8mTKLmoRqVPYB-3dyIkzMxh5ZOhEUlduH9G0h4sQk4oAbHO8QA=w526-h296-rw"
     ],
-    "enlace_principal": {
-      "texto": "Google Play",
-      "url": "https://play.google.com/store/apps/details?id=com.mobincube.android.sc_JDQKL"
-    },
     "tiendas": [
       {
         "tienda": "Google Play",
@@ -372,7 +360,7 @@
     "subtitulo": "Reto de Reflexión y Bienestar Personal",
     "descripcion": "Reto de Reflexión y Bienestar Personal",
     "categoria": "Entretenimiento y Reflexión",
-    "estado": "Disponible en Produccion",
+    "estado": "Disponible en Producción",
     "icono": "smartphone",
     "icono_url": "https://play-lh.googleusercontent.com/gDDv0bFi-KtQt6aZgPUM-MCDkQdJD1IlI8xyikufZZifHvazgWrkgIT9Ww2P_JZxr-oGV3EGZSnn6k-rnhm7=s180",
     "capturas": [
@@ -381,10 +369,6 @@
       "https://play-lh.googleusercontent.com/FSAufneKaeRNdcJnxjvZyJ9xNKsKribOmyv54Z_8-XXWOLdL3HTmN4gd8kREDFFCAGKnGsdi27j6OtB5qIrS-w=w526-h296-rw",
       "https://play-lh.googleusercontent.com/e-2WntFUK3IIAX0DipeUrE0VIBdPH_k8tMvj1LU7SFUV3FzAg9xEhATNj2rgJCo7pRuXQfmyMznDIEl3rLAW0A0=w526-h296-rw"
     ],
-    "enlace_principal": {
-      "texto": "Google Play",
-      "url": "https://play.google.com/store/apps/details?id=com.mobincube.android.sc_T2IM5"
-    },
     "tiendas": [
       {
         "tienda": "Google Play",
@@ -406,7 +390,7 @@
     "subtitulo": "Asistencia Rápida, Emergencias y Utilidades",
     "descripcion": "Asistencia Rápida, Emergencias y Utilidades",
     "categoria": "Utilidades",
-    "estado": "Disponible en Produccion",
+    "estado": "Disponible en Producción",
     "icono": "smartphone",
     "icono_url": "https://play-lh.googleusercontent.com/qVbxvhxx37xGLWiRo10pXUGJG2PndobAb93FO_AolIZfsHJr0aKeye-n66EB0LRZbhmPj7O004VDy7yia-0f=s180",
     "capturas": [
@@ -415,10 +399,6 @@
       "https://play-lh.googleusercontent.com/j00SweDWeOwP8B-34Ut1jGHiFqi0qA2t7tb6fCc94V6Oxx6JMCtQGxGMKRyNTJU2DHvgRWE-e7_U3gxddROK=w526-h296-rw",
       "https://play-lh.googleusercontent.com/f1v8JNd5RpKg-YBIBdn9F7SeK9pc8l5fNrzvShfKlz6UMimLdcWtdqFPBCEyqnFYFBLXC4Y2bfkPrMVg4w8-Gfg=w526-h296-rw"
     ],
-    "enlace_principal": {
-      "texto": "Google Play",
-      "url": "https://play.google.com/store/apps/details?id=com.mobincube.android.sc_W4GWE.app_79498"
-    },
     "tiendas": [
       {
         "tienda": "Google Play",
