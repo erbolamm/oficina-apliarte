@@ -2,6 +2,23 @@
 
 Repositorio independiente y soberano de la **Oficina ApliArte**, desacoplada de `erbolamm-trabajo` conforme a los principios de arquitectura modular del ecosistema (ADR-0014 y ADR-0013).
 
+[![Web en Vivo](https://img.shields.io/badge/🌐_Web_en_Vivo-erbolamm.github.io-0284c7.svg)](https://erbolamm.github.io/oficina-apliarte/)
+[![Dictado ApliArte](https://img.shields.io/badge/🎙️_Dictado_ApliArte-erbolamm.github.io-005fa9.svg)](https://erbolamm.github.io/dictado-apliarte/)
+[![ia.apliarte.com](https://img.shields.io/badge/🎓_ia.apliarte.com-Cursos_&_Noticias_Gratis-emerald.svg)](https://ia.apliarte.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![GitHub Stars](https://img.shields.io/github/stars/erbolamm/oficina-apliarte?style=social)](https://github.com/erbolamm/oficina-apliarte)
+
+---
+
+## 🌐 Enlaces Oficiales del Ecosistema
+
+- 🚀 **Web en Vivo (Oficina ApliArte)**: [https://erbolamm.github.io/oficina-apliarte/](https://erbolamm.github.io/oficina-apliarte/)
+- 🎙️ **Dictado ApliArte (Whisper 100 % Local)**: [https://erbolamm.github.io/dictado-apliarte/](https://erbolamm.github.io/dictado-apliarte/)
+- 🤖 **Fábrica de Agentes & Prompts ApliArte**: [https://erbolamm.github.io/FabricaDeAgentesApliarte/](https://erbolamm.github.io/FabricaDeAgentesApliarte/)
+- 🎓 **Noticias & Formación en IA Gratuita**: [https://ia.apliarte.com](https://ia.apliarte.com)
+- 🌌 **Portal Central ApliArte**: [https://apliarte.com](https://apliarte.com)
+- 🐙 **Repositorio GitHub**: [https://github.com/erbolamm/oficina-apliarte](https://github.com/erbolamm/oficina-apliarte)
+
 ---
 
 ## 🌐 Puerta de Entrada Viva (Producción en GitHub Pages)
@@ -74,4 +91,62 @@ Oficina ApliArte y el ecosistema modular se construyen sobre los hombros de gran
 - **OpenCode y Pi**: Por los entornos ágiles y accesibles de ejecución en terminal.
 - **HyperFrames**: Por la generación y renderizado programático declarativo de vídeo.
 - **rea-agents**: Por la ingeniería inversa y el análisis riguroso de artefactos y binarios.
+
+---
+
+## 🤝 Cómo Contribuir y Compartir
+
+1. **Deja una estrella (Star)** en el repositorio si el proyecto te resulta útil o inspirador.
+2. **Comparte** el escaparate en vivo ([https://erbolamm.github.io/oficina-apliarte/](https://erbolamm.github.io/oficina-apliarte/)) con tu comunidad o equipo.
+3. **Haz un Fork** del repositorio para adaptar los módulos visuales a tu propio flujo local.
+4. **Abre un Issue o Pull Request** con mejoras, correcciones o nuevas propuestas en [GitHub Issues](https://github.com/erbolamm/oficina-apliarte/issues).
+
+---
+
+## 👤 Autor
+
+**F. Javier Mateo Márquez**
+- 🐙 GitHub: [@erbolamm](https://github.com/erbolamm)
+- 🐦 X / Twitter: [@erbolamm](https://x.com/erbolamm)
+- 🌐 Web: [apliarte.com](https://apliarte.com) · [ia.apliarte.com](https://ia.apliarte.com)
+- 🟣 Twitch (En Vivo): [@apliarte](https://www.twitch.tv/apliarte) *(Directos de programación e IA)*
+- 🟢 Kick: [@apliarte](https://kick.com/apliarte)
+- ▶️ YouTube: [@erbolammapliarte](https://www.youtube.com/@erbolammapliarte)
+- ✉️ Contacto / Sugerencias: `erbolamm@gmail.com`
+
+---
+
+## ☕ Formas de Apoyo y Mecenazgo
+
+El proyecto es libre y abierto. Si quieres apoyar el mantenimiento de la infraestructura, las herramientas locales y la formación abierta:
+
+- ☕ **Ko-fi (Café o Donación rápida)**: [ko-fi.com/C0C11TWR1K](https://ko-fi.com/C0C11TWR1K)
+- 💳 **PayPal**: [paypal.me/erbolamm](https://paypal.me/erbolamm)
+- 🐙 **GitHub Sponsors**: [github.com/sponsors/erbolamm](https://github.com/sponsors/erbolamm)
+- 🟣 **Twitch Tips**: [streamelements.com/apliarte/tip](https://streamelements.com/apliarte/tip)
+
+---
+
+<details>
+<summary>🌐 <strong>Multilingual Note / Nota Multilingüe / Note Multilingue</strong></summary>
+
+### English
+This repository is the sovereign modular web interface and public showcase of **Oficina ApliArte**, decoupled from the core engine under open-source principles. Live showcase at https://erbolamm.github.io/oficina-apliarte/
+
+### Español
+Este repositorio es la interfaz web modular soberana y escaparate público de **Oficina ApliArte**, desacoplada del motor central bajo principios de código abierto. Escaparate en vivo en https://erbolamm.github.io/oficina-apliarte/
+
+### Français
+Ce dépôt est l'interface web modulaire souveraine et la vitrine publique d'**Oficina ApliArte**, découplée du moteur central selon des principes open-source. Vitrine en direct sur https://erbolamm.github.io/oficina-apliarte/
+
+### Deutsch
+Dieses Repository ist die souveräne modulare Weboberfläche und das öffentliche Schaufenster von **Oficina ApliArte**, entkoppelt von der Kern-Engine nach Open-Source-Prinzipien. Live-Schaufenster unter https://erbolamm.github.io/oficina-apliarte/
+
+</details>
+
+---
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia [MIT](LICENSE) © 2026 F. Javier Mateo Márquez (ApliArte).
 
