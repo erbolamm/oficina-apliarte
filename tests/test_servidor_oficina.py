@@ -328,7 +328,7 @@ class TestServidorOficina(unittest.TestCase):
             ids = [a["id"] for a in datos]
             expected_ids = {
                 "calca-app", "inem-sellar", "me-llaman", "afinar-de-oido",
-                "mira-quien-llama", "aplichat", "dictado-oficina",
+                "mira-quien-llama", "aplichat", "dictado-apliarte",
             }
             self.assertTrue(expected_ids.issubset(ids))
 

@@ -232,36 +232,36 @@
     ]
   },
   {
-    "id": "dictado-oficina",
-    "nombre": "Dictado Oficina",
-    "subtitulo": "Dictado Flotante y Captura por Voz de Escritorio",
-    "descripcion": "Utilidad ligera de escritorio para captura por voz, transcripción local inmediata e integración con el flujo de tareas de Oficina ApliArte.",
+    "id": "dictado-apliarte",
+    "nombre": "Dictado ApliArte",
+    "subtitulo": "Dictado Whisper 100 % Local y Lector en Español para Escritorio",
+    "descripcion": "Aplicación de escritorio para macOS con transcripción 100 % local mediante Whisper sin robar el foco, lector del portapapeles en español, atajo global de teclado, cero telemetría y código abierto (v1.0.0).",
     "categoria": "Herramientas de Oficina",
-    "estado": "En Desarrollo Activo",
+    "estado": "Disponible en Producción",
     "icono": "mic-desk",
     "enlace_principal": {
-      "texto": "Escaparate Oficina ApliArte",
-      "url": "https://erbolamm.github.io/oficina-apliarte/"
+      "texto": "Web Oficial Dictado ApliArte",
+      "url": "https://erbolamm.github.io/dictado-apliarte/"
     },
     "tiendas": [
       {
         "tienda": "macOS Escritorio",
         "plataforma": "macOS",
         "disponible": true,
-        "url": "https://github.com/erbolamm/oficina-apliarte"
+        "url": "https://github.com/erbolamm/dictado-apliarte/releases/latest"
       },
       {
-        "tienda": "Linux Escritorio",
-        "plataforma": "Linux",
-        "disponible": false,
-        "url": null
+        "tienda": "GitHub Código Abierto",
+        "plataforma": "Código Abierto",
+        "disponible": true,
+        "url": "https://github.com/erbolamm/dictado-apliarte"
       }
     ],
     "caracteristicas": [
-      "Ventana flotante ligera siempre disponible",
+      "Dictado 100 % local con Whisper sin robar el foco de la ventana activa",
+      "Lector del portapapeles en español integrado",
       "Activación inmediata mediante atajo global de teclado",
-      "Integración directa con el buzón de notas y tareas",
-      "Detección de pausa y transcripción automática"
+      "Cero telemetría, privacidad total y código abierto (v1.0.0)"
     ]
   },
   {
