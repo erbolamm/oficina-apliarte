@@ -560,6 +560,48 @@ class TestServidorOficina(unittest.TestCase):
             self.assertIn("image/jpeg", resp.headers.get("Content-Type", ""))
             self.assertTrue(len(resp.read()) > 1000)
 
+    def test_entrada_lateral_marbellup_2026(self):
+        with urllib.request.urlopen(f"{self.base_url}/index.html") as resp:
+            html = resp.read().decode("utf-8")
+        self.assertIn('id="nav-marbellup-2026"', html)
+        self.assertIn("Marbellup 2026", html)
+        self.assertIn("nav-card-marbellup", html)
+        self.assertIn('id="marbellup-2026"', html)
+        self.assertIn("marbellup-panel", html)
+        self.assertIn("https://ia.apliarte.com/2026/12/skills-servidores-mcp-y-una-web-creada.html", html)
+        self.assertIn("https://www.erbolamm.com/2026/12/mi-tarde-en-marbellup-con-alfredo.html", html)
+        self.assertIn("./demos/aurelia-events-luxury/index.html", html)
+        self.assertNotIn("saiyan", html.lower())
+        self.assertIn("@gdgmarbella", html)
+        self.assertIn("@alfredobs97", html)
+        self.assertIn("assets/marbellup-2026/01-anatomia-skill.jpg", html)
+        self.assertIn("assets/marbellup-2026/tarjeta-demo-pixelada.jpg", html)
+
+    def test_entrada_lateral_marbellup_en_js(self):
+        with urllib.request.urlopen(f"{self.base_url}/panel-shell.js") as resp:
+            js_code = resp.read().decode("utf-8")
+        self.assertIn("Marbellup 2026", js_code)
+        self.assertIn("marbellup: true", js_code)
+        self.assertIn('"#marbellup-2026"', js_code)
+
+    def test_assets_marbellup_2026_y_demo(self):
+        fotos = sorted((DIR_REPOSITORIO / "assets" / "marbellup-2026").glob("*.jpg"))
+        self.assertEqual(len(fotos), 11)
+        for foto in fotos:
+            with urllib.request.urlopen(f"{self.base_url}/assets/marbellup-2026/{foto.name}") as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertIn("image/jpeg", resp.headers.get("Content-Type", ""))
+                self.assertTrue(len(resp.read()) > 1000)
+
+        demo = DIR_REPOSITORIO / "demos" / "aurelia-events-luxury" / "index.html"
+        self.assertTrue(demo.exists())
+        with urllib.request.urlopen(f"{self.base_url}/demos/aurelia-events-luxury/index.html") as resp:
+            self.assertEqual(resp.status, 200)
+            contenido = resp.read().decode("utf-8")
+            self.assertIn("AURELIA EVENTS LUXURY", contenido)
+            self.assertNotIn("saiyan", contenido.lower())
+            self.assertNotIn("gmail", contenido.lower())
+
     def test_vistas_secundarias_retiradas(self):
         for ruta in (
             "/vistas/skills.html",

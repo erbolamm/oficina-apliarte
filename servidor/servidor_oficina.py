@@ -318,6 +318,21 @@ class ManejadorOficina(BaseHTTPRequestHandler):
                 self.responder_binario(archivo_asset.read_bytes(), tipo_asset)
                 return
 
+        if ruta.startswith("/demos/"):
+            raiz_demos = (RAIZ_PROYECTO / "demos").resolve()
+            rel_demo = ruta.lstrip("/")
+            if rel_demo.endswith("/"):
+                rel_demo += "index.html"
+            archivo_demo = (RAIZ_PROYECTO / rel_demo).resolve()
+            if (
+                archivo_demo.suffix.lower() == ".html"
+                and archivo_demo.is_relative_to(raiz_demos)
+                and archivo_demo.exists()
+                and archivo_demo.is_file()
+            ):
+                self.responder_html(archivo_demo.read_text(encoding="utf-8"))
+                return
+
         if ruta in ("", "/", "/index.html"):
             archivo_index = RAIZ_PROYECTO / "index.html"
             if archivo_index.exists():
