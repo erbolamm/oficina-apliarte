@@ -5476,6 +5476,35 @@ html[data-theme="dark"] .mb-btn-primary {
 html[data-theme="dark"] .mb-lang-btn.is-active {
   color: #0b1116;
 }
+.mb-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--mb-border);
+  background: var(--mb-surface);
+}
+.mb-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+.mb-demo-output {
+  margin: 0 0 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--mb-border);
+  background: var(--mb-surface-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--mb-ink);
+}
+.mb-demo-vo {
+  display: grid;
+  gap: 0.45rem;
+}
 .mb-pricing-head {
   display: flex;
   flex-wrap: wrap;

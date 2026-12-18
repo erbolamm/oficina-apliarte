@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/brand/favicon-512.png">
   <link rel="apple-touch-icon" href="assets/brand/favicon-512.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="panel-shell.css?v=20261218_fm3">
+  <link rel="stylesheet" href="panel-shell.css?v=20261218_fm4">
   <style>
     /* Distribución de cuatro columnas para el tablero auténtico */
     @media (min-width: 960px) {
@@ -721,7 +721,14 @@
             </div>
           </header>
 
-          <div class="mb-highlights" aria-label="Recursos y demostración destacada">
+          <nav class="mb-quick-nav" aria-label="Acceso rápido a charlas y paquetes">
+            <a class="mb-btn" href="#fm-charla-rive">Charla 1 · Rive (María José Chaves)</a>
+            <a class="mb-btn" href="#fm-charla-cruisentry">Charla 2 · Cruisentry</a>
+            <a class="mb-btn" href="#fm-charla-mrmilu">Charla 3 · Flutter Jungle Core (MrMilu)</a>
+            <a class="mb-btn mb-btn-primary" href="/vista/paquetes" data-paquetes-link="true">Paquetes Flutter ApliArte</a>
+          </nav>
+
+          <div class="mb-highlights" id="fm-charla-rive" aria-label="Recursos y demostración destacada">
             <a class="mb-highlight-card" href="https://meetu.ps/e/QkmGR/LKPn0/i" target="_blank" rel="noopener noreferrer">
               <span class="mb-kicker">Meetup oficial · Málaga</span>
               <strong>Flutter Málaga DevParty — Christmas Edition</strong>
@@ -900,7 +907,7 @@
             </div>
           </section>
 
-          <section class="mb-card" id="flutter-malaga-cruisentry" aria-labelledby="cruisentry-title">
+          <section class="mb-card" id="fm-charla-cruisentry" aria-labelledby="cruisentry-title">
             <div class="mb-pricing-head">
               <div>
                 <p class="mb-kicker" data-i18n-fm="cruisentry-kicker">Charla 2 · Invitado en Flutter Málaga DevParty</p>
@@ -969,7 +976,7 @@
             </div>
           </section>
 
-          <section class="mb-card" id="flutter-malaga-jungle-core" aria-labelledby="jungle-core-title">
+          <section class="mb-card" id="fm-charla-mrmilu" aria-labelledby="jungle-core-title">
             <div class="mb-pricing-head">
               <div>
                 <p class="mb-kicker" data-i18n-fm="jungle-kicker">Charla 3 · Invitado en Flutter Málaga DevParty</p>
@@ -994,6 +1001,41 @@
                   <li data-i18n-fm="jungle-c2-li1"><strong>Validadores listos:</strong> <code>ValueObject</code> y validadores para CIF, NIE, NIF, IBAN, correo electrónico, teléfono, nombre completo y contraseñas.</li>
                   <li data-i18n-fm="jungle-c2-li2"><strong>Utilidades y widgets:</strong> registro con niveles, extensión <code>firstWhereOrNull</code> y widgets reutilizables (<code>ButtonScaleWidget</code>, <code>CustomExpandableWidget</code>, <code>SimpleBlockWidget</code>).</li>
                 </ul>
+              </section>
+            </div>
+            <div class="mb-grid" style="margin-bottom: 1rem;">
+              <section class="mb-card">
+                <p class="mb-kicker">Ejemplo real · Dart</p>
+                <h3>Uso de <code>EmailVos</code> y <code>Resource</code></h3>
+                <pre class="catalog-code">flutter pub add flutter_jungle_core
+
+import 'package:flutter_jungle_core/flutter_jungle_core.dart';
+
+final email = EmailVos('dev@mrmilu.com');
+if (email.value.isRight()) { /* válido */ }
+if (email.value.isLeft()) { /* fallo tipado */ }
+
+final Resource&lt;String, List&lt;String&gt;&gt; state =
+    Resource.success(['Either', 'Resource', 'ValueObject']);</pre>
+              </section>
+              <section class="mb-card" id="mrmilu-live-demo">
+                <p class="mb-kicker">Simulador interactivo en vivo</p>
+                <h3>Prueba <code>Resource</code> y <code>ValueObject</code></h3>
+                <div class="mb-demo-controls" role="group" aria-label="Estados de Resource">
+                  <button type="button" class="mb-lang-btn is-active" data-res-state="none">none</button>
+                  <button type="button" class="mb-lang-btn" data-res-state="loading">loading</button>
+                  <button type="button" class="mb-lang-btn" data-res-state="success">success</button>
+                  <button type="button" class="mb-lang-btn" data-res-state="failure">failure</button>
+                </div>
+                <p class="mb-demo-output" id="mrmilu-res-output">Resource.none() · Sin petición lanzada todavía.</p>
+                <div class="mb-demo-vo">
+                  <input id="mrmilu-vo-input" class="catalog-search" type="text" value="dev@mrmilu.com" aria-label="Valor para validar">
+                  <div class="mb-demo-controls">
+                    <button type="button" class="mb-btn" id="mrmilu-test-email">Validar EmailVos</button>
+                    <button type="button" class="mb-btn" id="mrmilu-test-nif">Validar NifVos</button>
+                  </div>
+                  <p class="mb-demo-output" id="mrmilu-vo-output">isRight() · EmailVos válido: dev@mrmilu.com</p>
+                </div>
               </section>
             </div>
             <div class="mb-gallery">
@@ -1691,6 +1733,6 @@
       cargarAplicacionesEscaparate();
     });
   </script>
-  <script src="panel-shell.js?v=20261218_fm3"></script>
+  <script src="panel-shell.js?v=20261218_fm4"></script>
 </body>
 </html>

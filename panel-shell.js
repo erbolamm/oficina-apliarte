@@ -4283,9 +4283,10 @@
   function initPanelTabs() {
     const tabsNav = $("#panel-tabs");
     const tabButtons = tabsNav ? tabsNav.querySelectorAll("button[data-tab]") : [];
-    const pkgBtn = document.getElementById("btn-flutter-malaga-paquetes");
-    if (pkgBtn && isStaticMode) {
-      pkgBtn.href = OFICINA_BASE + "/vistas/paquetes.html";
+    if (isStaticMode) {
+      document.querySelectorAll('#flutter-malaga-2026 a[href="/vista/paquetes"]').forEach((a) => {
+        a.href = OFICINA_BASE + "/vistas/paquetes.html";
+      });
     }
 
     const sections = {
@@ -4575,6 +4576,44 @@
         if (qLang === "de" || (!qLang && sLang === "de")) initialFmLang = "de";
       } catch (_) {}
       if (initialFmLang === "de") applyFmLang("de");
+
+      const resOut = document.getElementById("mrmilu-res-output");
+      const resMsgs = {
+        none: "Resource.none() · Sin petición lanzada todavía.",
+        loading: "Resource.loading() · Cargando datos desde Dio...",
+        success: "Resource.success(['Either', 'Resource', 'ValueObject']) · 3 elementos.",
+        failure: "Resource.failure('NetworkFailure(404)') · Error tipado en UI.",
+      };
+      fmPanel.querySelectorAll("[data-res-state]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const st = btn.dataset.resState || "none";
+          fmPanel.querySelectorAll("[data-res-state]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          if (resOut) resOut.textContent = resMsgs[st] || resMsgs.none;
+        });
+      });
+
+      const voInput = document.getElementById("mrmilu-vo-input");
+      const voOut = document.getElementById("mrmilu-vo-output");
+      const testEmailBtn = document.getElementById("mrmilu-test-email");
+      const testNifBtn = document.getElementById("mrmilu-test-nif");
+      if (voInput && voOut && testEmailBtn && testNifBtn) {
+        testEmailBtn.addEventListener("click", () => {
+          const val = voInput.value.trim();
+          const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          voOut.textContent = ok
+            ? "isRight() · EmailVos válido: " + val
+            : "isLeft() · InvalidEmailFailure";
+        });
+        testNifBtn.addEventListener("click", () => {
+          const val = voInput.value.trim().toUpperCase();
+          const m = /^(\d{8})([A-Z])$/.exec(val);
+          const letters = "TRWAGMYFPDXBNJZSQVHLCKE";
+          const ok = Boolean(m && letters[Number(m[1]) % 23] === m[2]);
+          voOut.textContent = ok
+            ? "isRight() · NifVos válido: " + val
+            : "isLeft() · InvalidNifFailure (ej. 12345678Z)";
+        });
+      }
     }
   }
 
