@@ -4452,6 +4452,48 @@
     }
 
     window.activatePanelTab = activateTab;
+
+    if (!document.getElementById("mb-lightbox")) {
+      const lb = document.createElement("div");
+      lb.id = "mb-lightbox";
+      lb.className = "mb-lightbox";
+      lb.hidden = true;
+      lb.setAttribute("role", "dialog");
+      lb.setAttribute("aria-modal", "true");
+      lb.setAttribute("aria-label", "Vista previa de diapositiva");
+      lb.innerHTML =
+        '<div class="mb-lightbox-dialog">' +
+          '<div class="mb-lightbox-head">' +
+            '<strong id="mb-lightbox-title">Diapositiva</strong>' +
+            '<button type="button" class="mb-lightbox-close" id="mb-lightbox-close">Cerrar</button>' +
+          '</div>' +
+          '<img class="mb-lightbox-img" id="mb-lightbox-img" src="" alt="">' +
+          '<p class="mb-lightbox-caption" id="mb-lightbox-caption"></p>' +
+        '</div>';
+      document.body.appendChild(lb);
+
+      const closeLb = () => { lb.hidden = true; };
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.getElementById("mb-lightbox-close").addEventListener("click", closeLb);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lb.hidden) closeLb();
+      });
+      document.addEventListener("click", (e) => {
+        const shot = e.target.closest && e.target.closest(".mb-shot");
+        if (!shot) return;
+        const img = shot.querySelector("img");
+        if (!img) return;
+        const titleEl = shot.querySelector("figcaption strong");
+        const capEl = shot.querySelector("figcaption small");
+        document.getElementById("mb-lightbox-img").src = img.currentSrc || img.src;
+        document.getElementById("mb-lightbox-img").alt = img.alt || "";
+        document.getElementById("mb-lightbox-title").textContent = titleEl ? titleEl.textContent : "Diapositiva";
+        document.getElementById("mb-lightbox-caption").textContent = capEl ? capEl.textContent : (img.alt || "");
+        lb.hidden = false;
+      });
+    }
   }
 
   async function updateSystemTelemetry() {

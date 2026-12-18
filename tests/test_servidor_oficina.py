@@ -650,6 +650,14 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("Flutter Málaga 2026", js_code)
         self.assertIn("flutterMalaga: true", js_code)
         self.assertIn('"#flutter-malaga-2026"', js_code)
+        self.assertIn("mb-lightbox", js_code)
+
+        with urllib.request.urlopen(f"{self.base_url}/panel-shell.css") as resp_css:
+            css_code = resp_css.read().decode("utf-8")
+        self.assertIn("minmax(150px, 180px)", css_code)
+        self.assertIn("repeat(3, minmax(0, 1fr))", css_code)
+        self.assertIn("max-height: 120px", css_code)
+        self.assertIn(".mb-lightbox", css_code)
 
     def test_assets_flutter_malaga_2026_y_demo(self):
         dir_assets = DIR_REPOSITORIO / "assets" / "flutter-malaga-2026"
