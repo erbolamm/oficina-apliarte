@@ -697,11 +697,14 @@
             <div class="mb-hero-copy">
               <span class="mb-badge">Flutter Málaga DevParty · Christmas Edition · 18 de diciembre de 2026</span>
               <h2 id="flutter-malaga-title">Rive + Flutter en El Rayo Verde (The Green Ray)</h2>
-              <p class="mb-sub">Viernes 18 de diciembre de 2026 · 17:00–20:30 · El Rayo Verde / The Green Ray, Málaga · Gráficos interactivos, máquinas de estados y runtime en Flutter</p>
+              <p class="mb-sub">Viernes 18 de diciembre de 2026 · 17:00–20:30 · El Rayo Verde / The Green Ray, Málaga · Ponente: <strong>María José Chaves</strong> · Gráficos interactivos, máquinas de estados y runtime en Flutter</p>
             </div>
             <div class="mb-hero-actions">
               <a class="mb-btn mb-btn-primary" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">
                 Abrir demo SVG ApliArte (prototipo Rive)
+              </a>
+              <a class="mb-btn" href="https://github.com/majochaves/rive_in_action" target="_blank" rel="noopener noreferrer">
+                Código rive_in_action
               </a>
               <a class="mb-btn" href="https://meetu.ps/e/QkmGR/LKPn0/i" target="_blank" rel="noopener noreferrer">
                 Evento en Meetup
@@ -724,11 +727,43 @@
             </a>
             <a class="mb-highlight-card" href="#flutter-malaga-galeria">
               <span class="mb-kicker">Galería de la charla</span>
-              <strong>13 diapositivas de Rive + Flutter</strong>
-              <p>Del editor y el binario <code>.riv</code> a <code>FileLoader</code>, <code>RiveWidgetBuilder</code> y <code>Clip.none</code> en Flutter.</p>
-              <span class="mb-highlight-cta">Ver las 13 diapositivas ↓</span>
+              <strong>22 diapositivas de Rive + Flutter</strong>
+              <p>Del editor y el binario <code>.riv</code> a <code>FileLoader</code>, <code>RiveWidgetBuilder</code>, <code>didUpdateWidget</code> y tests de contrato.</p>
+              <span class="mb-highlight-cta">Ver las 22 diapositivas ↓</span>
             </a>
           </div>
+
+          <section class="mb-card" id="flutter-malaga-precios" aria-labelledby="rive-pricing-title">
+            <div class="mb-pricing-head">
+              <div>
+                <p class="mb-kicker">Planes oficiales · rive.app/pricing</p>
+                <h3 id="rive-pricing-title">Cuánto cuesta Rive (precios por usuario)</h3>
+              </div>
+              <a class="mb-btn" href="https://rive.app/pricing" target="_blank" rel="noopener noreferrer">Ver en rive.app/pricing</a>
+            </div>
+            <div class="mb-pricing-grid">
+              <article class="mb-pricing-card">
+                <span class="mb-pricing-tier">Free</span>
+                <strong class="mb-pricing-price">$0 <small>/usuario/mes</small></strong>
+                <p>Editor completo, máquinas de estados, data binding, 3 archivos colaborativos y 1 proyecto (exportaciones con pantalla de marca Rive).</p>
+              </article>
+              <article class="mb-pricing-card mb-pricing-featured">
+                <span class="mb-pricing-tier">Cadet</span>
+                <strong class="mb-pricing-price">$9 <small>/usuario/mes anual ($17 mensual)</small></strong>
+                <p>Hasta 3 usuarios, archivos y proyectos ilimitados, sin pantalla de marca Rive en producción.</p>
+              </article>
+              <article class="mb-pricing-card">
+                <span class="mb-pricing-tier">Voyager</span>
+                <strong class="mb-pricing-price">$32 <small>/usuario/mes anual ($49 mensual)</small></strong>
+                <p>Hasta 25 usuarios, librerías de equipo, alojamiento de recursos y $20/mes en créditos de agente.</p>
+              </article>
+              <article class="mb-pricing-card">
+                <span class="mb-pricing-tier">Enterprise</span>
+                <strong class="mb-pricing-price">$120 <small>/usuario/mes anual ($1.440/año)</small></strong>
+                <p>Soporte dedicado, SSO, SOC 2 Type II y $40/mes en créditos de agente.</p>
+              </article>
+            </div>
+          </section>
 
           <div class="mb-grid">
             <section class="mb-card">
@@ -753,8 +788,11 @@
               </ul>
               <div class="mb-demo-actions">
                 <a class="mb-btn mb-btn-primary" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">Abrir prototipo SVG ApliArte</a>
+                <a class="mb-btn" href="https://pixelmojosoftware.com/#talks" target="_blank" rel="noopener noreferrer">María José Chaves · Talks</a>
+                <a class="mb-btn" href="https://github.com/majochaves/rive_in_action" target="_blank" rel="noopener noreferrer">GitHub rive_in_action</a>
                 <a class="mb-btn" href="https://meetu.ps/e/QkmGR/LKPn0/i" target="_blank" rel="noopener noreferrer">Meetup Flutter Málaga</a>
               </div>
+              <p class="mb-sub" style="margin-top:0.75rem;">Rive Desktop MCP local: <code>http://127.0.0.1:9791/mcp</code></p>
             </section>
           </div>
 
@@ -814,11 +852,47 @@
                 <img src="assets/flutter-malaga-2026/13-artboard-tamano-clip-none.jpg" alt="Diapositiva Tamaño y Clip.none con SizedBox y Positioned en Flutter" loading="lazy" width="640" height="480">
                 <figcaption><strong>13 · Tamaño y Clip.none</strong><small>SizedBox para el frame y Positioned fuera del límite</small></figcaption>
               </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/14-onloaded-view-model.jpg" alt="Diapositiva onLoaded: los valores del View Model antes del primer frame" loading="lazy" width="640" height="480">
+                <figcaption><strong>14 · onLoaded y View Model</strong><small>Fijar valores y triggers antes del primer frame</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/15-didupdatewidget-flutter.jpg" alt="Diapositiva Flutter decide, Rive dibuja usando didUpdateWidget" loading="lazy" width="640" height="480">
+                <figcaption><strong>15 · didUpdateWidget</strong><small>Flutter decide el estado y actualiza el controlador</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/16-triggers-contador-flutter.jpg" alt="Diapositiva Triggers desde Flutter con un contador en didUpdateWidget" loading="lazy" width="640" height="480">
+                <figcaption><strong>16 · Triggers desde Flutter</strong><small>Disparo mediante contador incremental de estado</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/17-revealdone-listener.jpg" alt="Diapositiva Y Rive avisa a Flutter con listener revealDone y limpieza en dispose" loading="lazy" width="640" height="480">
+                <figcaption><strong>17 · Listener revealDone</strong><small>Suscripción a triggers de salida y removeListener</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/18-debugstill-produccion.jpg" alt="Diapositiva El dibujo quieto en todas partes con debugStill y disableAnimationsOf" loading="lazy" width="640" height="480">
+                <figcaption><strong>18 · Dibujo quieto en producción</strong><small>Fallback con debugStill y reducir movimiento</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/19-tests-contrato-riv.jpg" alt="Diapositiva Tests: el still y el contrato del .riv en flutter_test_config.dart" loading="lazy" width="640" height="480">
+                <figcaption><strong>19 · Tests y contrato .riv</strong><small>flutter_test_config.dart y validación del View Model</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/20-plan-gratuito-y-mcp.jpg" alt="Diapositiva Todo lo de hoy con el plan gratuito, Rive 101, MCP local y rive_in_action" loading="lazy" width="640" height="480">
+                <figcaption><strong>20 · Plan gratuito y Rive MCP</strong><small>Editor completo y servidor MCP en 127.0.0.1:9791/mcp</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/21-cinco-ideas-cierre.jpg" alt="Diapositiva Cinco ideas para llevar a casa sobre Rive y Flutter" loading="lazy" width="640" height="480">
+                <figcaption><strong>21 · Cinco ideas clave</strong><small>API del archivo, didUpdateWidget y tests reales</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/22-maria-jose-chaves-cierre.jpg" alt="Diapositiva de cierre de María José Chaves con enlaces a pixelmojosoftware.com y rive_in_action" loading="lazy" width="640" height="480">
+                <figcaption><strong>22 · María José Chaves</strong><small>pixelmojosoftware.com/#talks · rive_in_action</small></figcaption>
+              </figure>
             </div>
           </section>
 
           <footer class="mb-footer">
-            <span>Flutter Málaga DevParty · The Green Ray, Málaga · <strong>oficina.apliarte.com</strong></span>
+            <span>Flutter Málaga DevParty · María José Chaves · The Green Ray, Málaga · <strong>oficina.apliarte.com</strong></span>
             <a class="mb-btn mb-btn-primary" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">
               Probar prototipo SVG ApliArte
             </a>

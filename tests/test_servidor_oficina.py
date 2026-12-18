@@ -613,8 +613,18 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("https://meetu.ps/e/QkmGR/LKPn0/i", html)
         self.assertIn("./demos/flutter-malaga-rive/index.html", html)
         self.assertIn("El Rayo Verde / The Green Ray", html)
+        self.assertIn("María José Chaves", html)
+        self.assertIn("https://pixelmojosoftware.com/#talks", html)
+        self.assertIn("https://github.com/majochaves/rive_in_action", html)
+        self.assertIn("http://127.0.0.1:9791/mcp", html)
+        self.assertIn("https://rive.app/pricing", html)
+        self.assertIn("Cadet", html)
+        self.assertIn("Voyager", html)
+        self.assertIn("Enterprise", html)
+        self.assertIn("$1.440/año", html)
         self.assertIn("assets/flutter-malaga-2026/01-rive-que-es.jpg", html)
         self.assertIn("assets/flutter-malaga-2026/13-artboard-tamano-clip-none.jpg", html)
+        self.assertIn("assets/flutter-malaga-2026/22-maria-jose-chaves-cierre.jpg", html)
 
     def test_entrada_lateral_flutter_malaga_en_js(self):
         with urllib.request.urlopen(f"{self.base_url}/panel-shell.js") as resp:
@@ -626,7 +636,7 @@ class TestServidorOficina(unittest.TestCase):
     def test_assets_flutter_malaga_2026_y_demo(self):
         dir_assets = DIR_REPOSITORIO / "assets" / "flutter-malaga-2026"
         fotos = sorted(dir_assets.glob("*.jpg"))
-        self.assertEqual(len(fotos), 13)
+        self.assertEqual(len(fotos), 22)
         self.assertEqual(list(dir_assets.glob("*.png")), [])
         for foto in fotos:
             with urllib.request.urlopen(f"{self.base_url}/assets/flutter-malaga-2026/{foto.name}") as resp:
