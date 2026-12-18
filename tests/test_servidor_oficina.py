@@ -645,12 +645,16 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("assets/flutter-malaga-2026/30-cruisentry-cierre.jpg", html)
         self.assertIn('data-fm-lang="es"', html)
         self.assertIn('data-fm-lang="de"', html)
-        self.assertIn("panel-shell.css?v=20261218_fm4", html)
-        self.assertIn("panel-shell.js?v=20261218_fm4", html)
+        self.assertIn("panel-shell.css?v=20261218_fm5", html)
+        self.assertIn("panel-shell.js?v=20261218_fm5", html)
         self.assertNotIn("20261127_tl4", html)
         self.assertIn("#fm-charla-rive", html)
         self.assertIn("#fm-charla-cruisentry", html)
         self.assertIn("#fm-charla-mrmilu", html)
+        self.assertIn("#fm-charla-cierre", html)
+        self.assertIn("https://flutterconf.es", html)
+        self.assertIn("assets/flutter-malaga-2026/32-flutterconf-2027-google-malaga.jpg", html)
+        self.assertIn("assets/flutter-malaga-2026/36-foto-premiados-flutter-malaga.jpg", html)
         self.assertIn("EmailVos", html)
         self.assertIn("isRight()", html)
         self.assertIn("isLeft()", html)
@@ -672,6 +676,7 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("Flutter Jungle Core (MrMilu)", js_code)
         self.assertIn("mrmilu-res-output", js_code)
         self.assertIn("InvalidEmailFailure", js_code)
+        self.assertIn("FlutterConf España 2027", js_code)
 
         with urllib.request.urlopen(f"{self.base_url}/panel-shell.css") as resp_css:
             css_code = resp_css.read().decode("utf-8")
@@ -683,7 +688,7 @@ class TestServidorOficina(unittest.TestCase):
     def test_assets_flutter_malaga_2026_y_demo(self):
         dir_assets = DIR_REPOSITORIO / "assets" / "flutter-malaga-2026"
         fotos = sorted(dir_assets.glob("*.jpg"))
-        self.assertEqual(len(fotos), 31)
+        self.assertEqual(len(fotos), 36)
         self.assertEqual(list(dir_assets.glob("*.png")), [])
         for foto in fotos:
             with urllib.request.urlopen(f"{self.base_url}/assets/flutter-malaga-2026/{foto.name}") as resp:

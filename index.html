@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/brand/favicon-512.png">
   <link rel="apple-touch-icon" href="assets/brand/favicon-512.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="panel-shell.css?v=20261218_fm4">
+  <link rel="stylesheet" href="panel-shell.css?v=20261218_fm5">
   <style>
     /* Distribución de cuatro columnas para el tablero auténtico */
     @media (min-width: 960px) {
@@ -725,6 +725,7 @@
             <a class="mb-btn" href="#fm-charla-rive">Charla 1 · Rive (María José Chaves)</a>
             <a class="mb-btn" href="#fm-charla-cruisentry">Charla 2 · Cruisentry</a>
             <a class="mb-btn" href="#fm-charla-mrmilu">Charla 3 · Flutter Jungle Core (MrMilu)</a>
+            <a class="mb-btn" href="#fm-charla-cierre" data-i18n-fm="nav-cierre">Cierre y Premios</a>
             <a class="mb-btn mb-btn-primary" href="/vista/paquetes" data-paquetes-link="true">Paquetes Flutter ApliArte</a>
           </nav>
 
@@ -1042,6 +1043,47 @@ final Resource&lt;String, List&lt;String&gt;&gt; state =
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/31-flutter-jungle-core-mrmilu.jpg" alt="Código fuente de Resource en flutter_jungle_core de MrMilu en GitHub" loading="lazy" width="640" height="480">
                 <figcaption><strong data-i18n-fm="cs-31-t">31 · flutter_jungle_core</strong><small data-i18n-fm="cs-31-s">Resource, Either, ValueObject y helpers en GitHub</small></figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="mb-card" id="fm-charla-cierre" aria-labelledby="cierre-title">
+            <div class="mb-pricing-head">
+              <div>
+                <p class="mb-kicker" data-i18n-fm="cierre-kicker">Cierre del evento · Flutter Málaga DevParty</p>
+                <h3 id="cierre-title" data-i18n-fm="cierre-title">Cierre, premios y FlutterConf España 2027</h3>
+                <p class="mb-sub" data-i18n-fm="cierre-sub">Entrega de premios de la comunidad (Dash para Javier Mateo de ApliArte, María José Chaves y Cruisentry) y anuncio oficial de FlutterConf España 2027 en Google Málaga.</p>
+              </div>
+              <a class="mb-btn mb-btn-primary" href="https://flutterconf.es" target="_blank" rel="noopener noreferrer" data-i18n-fm="cierre-fc-cta">Ver flutterconf.es</a>
+            </div>
+            <div class="mb-highlights" style="grid-template-columns: 1fr; margin-bottom: 1rem;">
+              <a class="mb-highlight-card mb-highlight-demo" href="https://flutterconf.es" target="_blank" rel="noopener noreferrer">
+                <span class="mb-kicker" data-i18n-fm="cierre-fc-kicker">13, 14 y 15 de mayo de 2027 · Google Málaga</span>
+                <strong data-i18n-fm="cierre-fc-title">FlutterConf España 2027 — C4Papers y C4Sponsors abierto</strong>
+                <p data-i18n-fm="cierre-fc-desc">El gran encuentro de la comunidad Flutter regresa a Google Málaga en mayo de 2027 con convocatoria abierta para ponentes y patrocinadores.</p>
+                <span class="mb-highlight-cta">flutterconf.es →</span>
+              </a>
+            </div>
+            <div class="mb-gallery">
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/32-flutterconf-2027-google-malaga.jpg" alt="Anuncio oficial de FlutterConf España 2027 los días 13, 14 y 15 de mayo en Google Málaga" loading="lazy" width="640" height="480">
+                <figcaption><strong data-i18n-fm="cs-32-t">32 · FlutterConf España 2027</strong><small data-i18n-fm="cs-32-s">13–15 de mayo en Google Málaga · flutterconf.es</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/33-premio-dash-javier-apliarte.jpg" alt="Javier Mateo de ApliArte recogiendo el peluche oficial de Dash en Flutter Málaga" loading="lazy" width="640" height="480">
+                <figcaption><strong data-i18n-fm="cs-33-t">33 · Javier Mateo (ApliArte)</strong><small data-i18n-fm="cs-33-s">Recogiendo el peluche oficial de Dash</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/34-premio-maria-jose-chaves.jpg" alt="María José Chaves recogiendo su premio en Flutter Málaga DevParty" loading="lazy" width="640" height="480">
+                <figcaption><strong data-i18n-fm="cs-34-t">34 · María José Chaves</strong><small data-i18n-fm="cs-34-s">Premio comunidad Flutter Málaga</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/35-premio-cruisentry.jpg" alt="Creador de Cruisentry recogiendo su premio en Flutter Málaga DevParty" loading="lazy" width="640" height="480">
+                <figcaption><strong data-i18n-fm="cs-35-t">35 · Cruisentry</strong><small data-i18n-fm="cs-35-s">Premio comunidad Flutter Málaga</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/36-foto-premiados-flutter-malaga.jpg" alt="Foto final de los tres premiados: Javier Mateo con Dash, María José Chaves y Cruisentry" loading="lazy" width="640" height="480">
+                <figcaption><strong data-i18n-fm="cs-36-t">36 · Los tres premiados</strong><small data-i18n-fm="cs-36-s">ApliArte con Dash, María José Chaves y Cruisentry</small></figcaption>
               </figure>
             </div>
           </section>
@@ -1733,6 +1775,6 @@ final Resource&lt;String, List&lt;String&gt;&gt; state =
       cargarAplicacionesEscaparate();
     });
   </script>
-  <script src="panel-shell.js?v=20261218_fm4"></script>
+  <script src="panel-shell.js?v=20261218_fm5"></script>
 </body>
 </html>
