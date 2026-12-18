@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototipo Rive + SVG ApliArte · Flutter Málaga DevParty 2026</title>
+  <style>
+    :root {
+      --bg: #fdfdfd;
+      --surface: #ffffff;
+      --surface-2: #f4f7fa;
+      --ink: #303030;
+      --muted: #52606d;
+      --border: #d6dce3;
+      --blue: #0061aa;
+      --cyan: #59d4fd;
+      --accent: #0061aa;
+      --accent-soft: rgba(0, 97, 170, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0e161d;
+      --surface: #121b22;
+      --surface-2: #18232c;
+      --ink: #eef4f8;
+      --muted: #94a9bc;
+      --border: rgba(89, 212, 253, 0.22);
+      --accent: #59d4fd;
+      --accent-soft: rgba(89, 212, 253, 0.12);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(1rem, 2.5vw, 2rem);
+      display: grid;
+      gap: 1.25rem;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0.45rem 0 0.2rem;
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      letter-spacing: -0.015em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.58rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fdfdfd;
+    }
+    html[data-theme="dark"] .btn-primary {
+      color: #0b1116;
+    }
+    .notice {
+      padding: 0.85rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .notice strong { color: var(--ink); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 0.9rem;
+    }
+    .kicker {
+      margin: 0;
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+    .stage-box {
+      position: relative;
+      min-height: 360px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+      background:
+        radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 65%),
+        var(--surface-2);
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      overflow: hidden;
+    }
+    .stage-box.clip-none {
+      overflow: visible;
+    }
+    .stage-compare {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      width: 100%;
+      align-items: center;
+      justify-items: center;
+    }
+    .stage-compare.is-comparing {
+      grid-template-columns: 1fr 1fr;
+    }
+    .svg-frame {
+      width: min(100%, 300px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1px solid transparent;
+      transition: transform 240ms ease, border-color 240ms ease;
+    }
+    .stage-box.show-bounds .svg-frame {
+      border-color: var(--accent);
+      background: rgba(89, 212, 253, 0.06);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .ref-frame {
+      display: none;
+      width: min(100%, 260px);
+      text-align: center;
+      gap: 0.4rem;
+    }
+    .stage-compare.is-comparing .ref-frame {
+      display: grid;
+      justify-items: center;
+    }
+    .ref-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ref-frame small {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .apliarte-piece {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition:
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 380ms ease,
+        filter 220ms ease;
+    }
+    .apliarte-piece:hover {
+      filter: drop-shadow(0 0 12px rgba(89, 212, 253, 0.55));
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .piece-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.5rem;
+    }
+    .piece-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .piece-btn.is-mounted {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .piece-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .piece-btn.is-mounted .piece-dot {
+      background: var(--accent);
+    }
+    .sm-graph {
+      display: grid;
+      gap: 0.65rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .sm-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    .sm-node {
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .sm-node.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fdfdfd;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    html[data-theme="dark"] .sm-node.is-active {
+      color: #0b1116;
+    }
+    .sm-node.is-any {
+      border-style: dashed;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .sm-arrow {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .slider-group {
+      display: grid;
+      gap: 0.55rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .event-log {
+      margin: 0;
+      padding: 0.75rem;
+      list-style: none;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      max-height: 170px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .event-log li {
+      color: var(--muted);
+    }
+    .event-log li strong {
+      color: var(--accent);
+    }
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-compare.is-comparing {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div>
+        <span class="badge">Prototipo vectorial interactivo listo para importar en Rive</span>
+        <h1>Logo ApliArte · Montaje por piezas y State Machine</h1>
+        <p class="sub">Demo inspirada en la charla de <strong>Rive + Flutter</strong> · Flutter Málaga DevParty — Christmas Edition (18 de diciembre de 2026)</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="theme-toggle">Cambiar tema</button>
+        <a class="btn" href="../../index.html#flutter-malaga-2026">Volver a Oficina ApliArte</a>
+        <a class="btn btn-primary" href="https://meetu.ps/e/QkmGR/LKPn0/i" target="_blank" rel="noopener noreferrer">Ver evento en Meetup</a>
+      </div>
+    </header>
+
+    <div class="notice">
+      <strong>Nota técnica:</strong> este simulador carga directamente el vector canónico <code>assets/brand/logo-apliarte-original.svg</code> y separa sus 5 capas para ensayar transiciones, <em>Any State</em>, <em>Data Binding</em> y eventos antes de exportar el binario definitivo a formato <code>.riv</code> para Flutter (<code>FileLoader</code> + <code>RiveWidgetBuilder</code>).
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-label="Escenario interactivo del logotipo">
+        <div>
+          <p class="kicker">Artboard · 1024 × 1024 · Clip.none</p>
+          <h2>Ensamblado interactivo de capas SVG</h2>
+        </div>
+
+        <div class="stage-box" id="stage-box">
+          <div class="stage-compare" id="stage-compare">
+            <div class="svg-frame" id="svg-frame" aria-live="polite">
+              <span>Cargando vector ApliArte...</span>
+            </div>
+            <div class="ref-frame">
+              <img src="../../assets/brand/logo-apliarte-original.svg" alt="Referencia original SVG de ApliArte">
+              <small>Original: <code>logo-apliarte-original.svg</code> (comparación)</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button type="button" class="btn btn-primary" id="btn-mount">Montar paso a paso</button>
+          <button type="button" class="btn" id="btn-unmount">Desmontar paso a paso</button>
+          <button type="button" class="btn" id="btn-pulse">Pulso</button>
+          <button type="button" class="btn" id="btn-compare">Comparar con original</button>
+          <button type="button" class="btn" id="btn-bounds">Mostrar Artboard / Clip.none</button>
+        </div>
+
+        <div>
+          <p class="kicker">Capas del vector (clic para montar o desmontar)</p>
+          <div class="piece-list" id="piece-list"></div>
+        </div>
+      </section>
+
+      <aside class="card" aria-label="Simulador de máquina de estados y data binding">
+        <div>
+          <p class="kicker">State Machine · Wizard / ApliArte</p>
+          <h2>Máquina de estados y Any State</h2>
+        </div>
+
+        <div class="sm-graph" role="group" aria-label="Estados de la máquina">
+          <div class="sm-row">
+            <span class="sm-node" data-state="entry">Entry</span>
+            <span class="sm-arrow">→</span>
+            <button type="button" class="sm-node" data-state="desmontado">Desmontado</button>
+            <span class="sm-arrow">→</span>
+            <button type="button" class="sm-node" data-state="montando">Montando</button>
+          </div>
+          <div class="sm-row">
+            <button type="button" class="sm-node is-any" data-state="any">Any State (transición directa)</button>
+          </div>
+          <div class="sm-row">
+            <button type="button" class="sm-node is-active" data-state="ensamblado">Ensamblado</button>
+            <span class="sm-arrow">⇄</span>
+            <button type="button" class="sm-node" data-state="pulso">Pulso</button>
+            <span class="sm-arrow">→</span>
+            <span class="sm-node" data-state="exit">Exit</span>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <label class="slider-label" for="explode-range">
+            <span>Data Binding · <code>explodeProgress</code></span>
+            <span id="explode-val">0%</span>
+          </label>
+          <input id="explode-range" type="range" min="0" max="100" value="0">
+
+          <label class="slider-label" for="scale-range">
+            <span>Conversor numérico · <code>scale</code></span>
+            <span id="scale-val">1.00x</span>
+          </label>
+          <input id="scale-range" type="range" min="60" max="125" value="100">
+        </div>
+
+        <div>
+          <p class="kicker">Eventos y Listeners (triggers de salida hacia Flutter)</p>
+          <ul class="event-log" id="event-log" aria-live="polite"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const PIECES = [
+        { id: "base", label: "01 · Base y sombra", dx: 0, dy: 90, rot: 0 },
+        { id: "shadow-left", label: "02 · Sombra izquierda", dx: -110, dy: 40, rot: -12 },
+        { id: "wing-blue", label: "03 · Ala azul (#0061aa)", dx: -140, dy: -90, rot: -18 },
+        { id: "shadow-right", label: "04 · Sombra derecha", dx: 110, dy: 40, rot: 12 },
+        { id: "wing-cyan", label: "05 · Ala cyan (#59d4fd)", dx: 140, dy: -90, rot: 18 }
+      ];
+
+      const mounted = new Set(PIECES.map((p) => p.id));
+      let pieceEls = {};
+      let explodePct = 0;
+      let scalePct = 100;
+      let currentState = "ensamblado";
+      let stepTimers = [];
+
+      const svgFrame = document.getElementById("svg-frame");
+      const pieceList = document.getElementById("piece-list");
+      const eventLog = document.getElementById("event-log");
+      const stageBox = document.getElementById("stage-box");
+      const stageCompare = document.getElementById("stage-compare");
+      const explodeRange = document.getElementById("explode-range");
+      const explodeVal = document.getElementById("explode-val");
+      const scaleRange = document.getElementById("scale-range");
+      const scaleVal = document.getElementById("scale-val");
+
+      function logEvent(name, detail) {
+        const li = document.createElement("li");
+        const now = new Date().toLocaleTimeString("es-ES", { hour12: false });
+        li.innerHTML = "[" + now + "] <strong>" + name + "</strong> · " + detail;
+        eventLog.prepend(li);
+        while (eventLog.children.length > 18) {
+          eventLog.removeChild(eventLog.lastChild);
+        }
+      }
+
+      function setState(next) {
+        currentState = next;
+        document.querySelectorAll(".sm-node[data-state]").forEach((node) => {
+          node.classList.toggle("is-active", node.dataset.state === next);
+        });
+      }
+
+      function applyTransforms() {
+        const factor = explodePct / 100;
+        for (const p of PIECES) {
+          const el = pieceEls[p.id];
+          if (!el) continue;
+          const isMounted = mounted.has(p.id);
+          const mult = isMounted ? factor : 1.45;
+          const tx = Math.round(p.dx * mult);
+          const ty = Math.round(p.dy * mult);
+          const rot = Math.round(p.rot * mult);
+          el.style.opacity = isMounted ? "1" : "0.12";
+          el.style.transform = "translate(" + tx + "px, " + ty + "px) rotate(" + rot + "deg)";
+        }
+        svgFrame.style.transform = "scale(" + (scalePct / 100).toFixed(2) + ")";
+        renderPieceButtons();
+      }
+
+      function renderPieceButtons() {
+        pieceList.innerHTML = "";
+        for (const p of PIECES) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isOn = mounted.has(p.id);
+          btn.className = "piece-btn" + (isOn ? " is-mounted" : "");
+          btn.innerHTML = '<span>' + p.label + '</span><span class="piece-dot" aria-hidden="true"></span>';
+          btn.addEventListener("click", () => togglePiece(p.id));
+          pieceList.appendChild(btn);
+        }
+      }
+
+      function togglePiece(id) {
+        if (mounted.has(id)) mounted.delete(id);
+        else mounted.add(id);
+        setState(mounted.size === PIECES.length ? "ensamblado" : mounted.size === 0 ? "desmontado" : "any");
+        logEvent("pieceClicked", id + " -> " + (mounted.has(id) ? "montada" : "desmontada"));
+        applyTransforms();
+      }
+
+      function clearTimers() {
+        stepTimers.forEach((t) => clearTimeout(t));
+        stepTimers = [];
+      }
+
+      function mountSequence() {
+        clearTimers();
+        mounted.clear();
+        explodePct = 0;
+        explodeRange.value = "0";
+        explodeVal.textContent = "0%";
+        setState("montando");
+        logEvent("mountStarted", "Secuencia de 5 piezas iniciada");
+        applyTransforms();
+
+        PIECES.forEach((p, idx) => {
+          const t = setTimeout(() => {
+            mounted.add(p.id);
+            applyTransforms();
+            logEvent("pieceMounted", p.label);
+            if (idx === PIECES.length - 1) {
+              setState("ensamblado");
+              logEvent("mountDone", "exitDone -> Estado Ensamblado");
+            }
+          }, (idx + 1) * 260);
+          stepTimers.push(t);
+        });
+      }
+
+      function unmountSequence() {
+        clearTimers();
+        setState("any");
+        logEvent("unmountStarted", "Desmontaje inverso desde Any State");
+        const rev = [...PIECES].reverse();
+        rev.forEach((p, idx) => {
+          const t = setTimeout(() => {
+            mounted.delete(p.id);
+            applyTransforms();
+            logEvent("pieceUnmounted", p.label);
+            if (idx === rev.length - 1) {
+              setState("desmontado");
+              logEvent("unmountDone", "Todas las piezas desmontadas");
+            }
+          }, (idx + 1) * 220);
+          stepTimers.push(t);
+        });
+      }
+
+      function triggerPulse() {
+        clearTimers();
+        PIECES.forEach((p) => mounted.add(p.id));
+        setState("pulso");
+        explodePct = 35;
+        explodeRange.value = "35";
+        explodeVal.textContent = "35%";
+        applyTransforms();
+        logEvent("anyStateTransition", "Pulso de expansión (35%)");
+        const t = setTimeout(() => {
+          explodePct = 0;
+          explodeRange.value = "0";
+          explodeVal.textContent = "0%";
+          setState("ensamblado");
+          applyTransforms();
+          logEvent("pulseDone", "Retorno suave a Ensamblado");
+        }, 580);
+        stepTimers.push(t);
+      }
+
+      fetch("../../assets/brand/logo-apliarte-original.svg")
+        .then((r) => r.text())
+        .then((svgText) => {
+          const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+          const svg = doc.querySelector("svg");
+          if (!svg) throw new Error("SVG inválido");
+
+          const outerGroup = svg.querySelector("#Mesa-de-trabajo11 > g");
+          if (outerGroup && outerGroup.children.length >= 2) {
+            const baseGroup = outerGroup.children[0];
+            const wingsGroup = outerGroup.children[1];
+            const shadowLeft = wingsGroup.children[0];
+            const wingBlue = wingsGroup.children[1];
+            const rightGroup = wingsGroup.children[2];
+            const shadowRight = rightGroup && rightGroup.children[0];
+            const wingCyan = rightGroup && rightGroup.children[1];
+
+            const map = {
+              base: baseGroup,
+              "shadow-left": shadowLeft,
+              "wing-blue": wingBlue,
+              "shadow-right": shadowRight,
+              "wing-cyan": wingCyan
+            };
+            for (const [id, el] of Object.entries(map)) {
+              if (!el) continue;
+              el.classList.add("apliarte-piece");
+              el.dataset.piece = id;
+              el.addEventListener("click", () => togglePiece(id));
+              pieceEls[id] = el;
+            }
+          }
+
+          svgFrame.innerHTML = "";
+          svgFrame.appendChild(svg);
+          applyTransforms();
+          logEvent("fileLoaded", "logo-apliarte-original.svg listo en prototipo");
+        })
+        .catch(() => {
+          svgFrame.innerHTML = '<img src="../../assets/brand/logo-apliarte-original.svg" alt="Logo ApliArte" style="width:100%;height:auto;">';
+          logEvent("fallbackStatic", "Mostrando SVG estático de respaldo");
+        });
+
+      document.getElementById("btn-mount").addEventListener("click", mountSequence);
+      document.getElementById("btn-unmount").addEventListener("click", unmountSequence);
+      document.getElementById("btn-pulse").addEventListener("click", triggerPulse);
+      document.getElementById("btn-compare").addEventListener("click", () => {
+        stageCompare.classList.toggle("is-comparing");
+        logEvent("compareToggle", stageCompare.classList.contains("is-comparing") ? "Comparación SVG activada" : "Vista única");
+      });
+      document.getElementById("btn-bounds").addEventListener("click", () => {
+        stageBox.classList.toggle("show-bounds");
+        stageBox.classList.toggle("clip-none");
+        logEvent("clipToggle", stageBox.classList.contains("clip-none") ? "Clip.none + marco Artboard visible" : "Clip estándar");
+      });
+
+      document.querySelectorAll(".sm-node[data-state]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const st = btn.dataset.state;
+          if (st === "montando" || st === "ensamblado") mountSequence();
+          else if (st === "desmontado") unmountSequence();
+          else if (st === "pulso" || st === "any") triggerPulse();
+        });
+      });
+
+      explodeRange.addEventListener("input", (e) => {
+        explodePct = Number(e.target.value || 0);
+        explodeVal.textContent = explodePct + "%";
+        applyTransforms();
+      });
+
+      scaleRange.addEventListener("input", (e) => {
+        scalePct = Number(e.target.value || 100);
+        scaleVal.textContent = (scalePct / 100).toFixed(2) + "x";
+        applyTransforms();
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.documentElement;
+        html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+      });
+    })();
+  </script>
+</body>
+</html>

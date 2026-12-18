@@ -602,6 +602,51 @@ class TestServidorOficina(unittest.TestCase):
             self.assertNotIn("saiyan", contenido.lower())
             self.assertNotIn("gmail", contenido.lower())
 
+    def test_entrada_lateral_flutter_malaga_2026(self):
+        with urllib.request.urlopen(f"{self.base_url}/index.html") as resp:
+            html = resp.read().decode("utf-8")
+        self.assertIn('id="nav-flutter-malaga-2026"', html)
+        self.assertIn("Flutter Málaga 2026", html)
+        self.assertIn("nav-card-flutter-malaga", html)
+        self.assertIn('id="flutter-malaga-2026"', html)
+        self.assertIn("flutter-malaga-panel", html)
+        self.assertIn("https://meetu.ps/e/QkmGR/LKPn0/i", html)
+        self.assertIn("./demos/flutter-malaga-rive/index.html", html)
+        self.assertIn("El Rayo Verde / The Green Ray", html)
+        self.assertIn("assets/flutter-malaga-2026/01-rive-que-es.jpg", html)
+        self.assertIn("assets/flutter-malaga-2026/13-artboard-tamano-clip-none.jpg", html)
+
+    def test_entrada_lateral_flutter_malaga_en_js(self):
+        with urllib.request.urlopen(f"{self.base_url}/panel-shell.js") as resp:
+            js_code = resp.read().decode("utf-8")
+        self.assertIn("Flutter Málaga 2026", js_code)
+        self.assertIn("flutterMalaga: true", js_code)
+        self.assertIn('"#flutter-malaga-2026"', js_code)
+
+    def test_assets_flutter_malaga_2026_y_demo(self):
+        dir_assets = DIR_REPOSITORIO / "assets" / "flutter-malaga-2026"
+        fotos = sorted(dir_assets.glob("*.jpg"))
+        self.assertEqual(len(fotos), 13)
+        self.assertEqual(list(dir_assets.glob("*.png")), [])
+        for foto in fotos:
+            with urllib.request.urlopen(f"{self.base_url}/assets/flutter-malaga-2026/{foto.name}") as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertIn("image/jpeg", resp.headers.get("Content-Type", ""))
+                self.assertTrue(len(resp.read()) > 1000)
+
+        demo = DIR_REPOSITORIO / "demos" / "flutter-malaga-rive" / "index.html"
+        self.assertTrue(demo.exists())
+        with urllib.request.urlopen(f"{self.base_url}/demos/flutter-malaga-rive/index.html") as resp:
+            self.assertEqual(resp.status, 200)
+            contenido = resp.read().decode("utf-8")
+            self.assertIn("Prototipo vectorial interactivo listo para importar en Rive", contenido)
+            self.assertIn("logo-apliarte-original.svg", contenido)
+            self.assertIn("https://meetu.ps/e/QkmGR/LKPn0/i", contenido)
+
+        with urllib.request.urlopen(f"{self.base_url}/assets/brand/logo-apliarte-original.svg") as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertIn("image/svg+xml", resp.headers.get("Content-Type", ""))
+
     def test_vistas_secundarias_retiradas(self):
         for ruta in (
             "/vistas/skills.html",

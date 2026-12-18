@@ -113,6 +113,10 @@
           <span class="nav-icon" aria-hidden="true">✦</span>
           <span class="nav-copy"><strong>Marbellup 2026</strong><small>Taller Antigravity y Gemini</small></span>
         </a>
+        <a class="nav-card nav-card-flutter-malaga" href="#flutter-malaga-2026" id="nav-flutter-malaga-2026" data-native-tab="flutter-malaga-2026">
+          <span class="nav-icon" aria-hidden="true">❄</span>
+          <span class="nav-copy"><strong>Flutter Málaga 2026</strong><small>Rive + Flutter · DevParty</small></span>
+        </a>
         <a class="nav-card" href="#recurrentes" id="nav-recurrentes" data-native-tab="recurrentes">
           <span class="nav-icon" aria-hidden="true">🔁</span>
           <span class="nav-copy"><strong>Tareas recurrentes</strong><small>Programadas y periódicas</small></span>
@@ -681,6 +685,142 @@
             <span>Marbellup · @gdgmarbella · <strong>oficina.apliarte.com</strong></span>
             <a class="mb-btn mb-btn-primary" href="./demos/aurelia-events-luxury/index.html" target="_blank" rel="noopener noreferrer">
               Ver demo Aurelia Events Luxury
+            </a>
+          </footer>
+        </div>
+      </section>
+
+      <!-- Sección Flutter Málaga DevParty 2026 (Rive + Flutter) -->
+      <section class="panel marbellup-panel flutter-malaga-panel" id="flutter-malaga-2026" aria-labelledby="flutter-malaga-title" hidden>
+        <div class="mb-wrap">
+          <header class="mb-hero">
+            <div class="mb-hero-copy">
+              <span class="mb-badge">Flutter Málaga DevParty · Christmas Edition · 18 de diciembre de 2026</span>
+              <h2 id="flutter-malaga-title">Rive + Flutter en El Rayo Verde (The Green Ray)</h2>
+              <p class="mb-sub">Viernes 18 de diciembre de 2026 · 17:00–20:30 · El Rayo Verde / The Green Ray, Málaga · Gráficos interactivos, máquinas de estados y runtime en Flutter</p>
+            </div>
+            <div class="mb-hero-actions">
+              <a class="mb-btn mb-btn-primary" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">
+                Abrir demo SVG ApliArte (prototipo Rive)
+              </a>
+              <a class="mb-btn" href="https://meetu.ps/e/QkmGR/LKPn0/i" target="_blank" rel="noopener noreferrer">
+                Evento en Meetup
+              </a>
+            </div>
+          </header>
+
+          <div class="mb-highlights" aria-label="Recursos y demostración destacada">
+            <a class="mb-highlight-card" href="https://meetu.ps/e/QkmGR/LKPn0/i" target="_blank" rel="noopener noreferrer">
+              <span class="mb-kicker">Meetup oficial · Málaga</span>
+              <strong>Flutter Málaga DevParty — Christmas Edition</strong>
+              <p>Viernes 18 de diciembre de 2026, de 17:00 a 20:30 en El Rayo Verde / The Green Ray, Málaga.</p>
+              <span class="mb-highlight-cta">Ver ficha en Meetup →</span>
+            </a>
+            <a class="mb-highlight-card mb-highlight-demo" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">
+              <span class="mb-kicker">Prototipo vectorial interactivo · Listo para Rive</span>
+              <strong>Logo ApliArte · Montaje por piezas y State Machine</strong>
+              <p>Simulador interactivo sobre <code>logo-apliarte-original.svg</code> con montaje pieza a pieza, <em>Any State</em>, <em>Data Binding</em> y eventos.</p>
+              <span class="mb-highlight-cta">Probar prototipo interactivo →</span>
+            </a>
+            <a class="mb-highlight-card" href="#flutter-malaga-galeria">
+              <span class="mb-kicker">Galería de la charla</span>
+              <strong>13 diapositivas de Rive + Flutter</strong>
+              <p>Del editor y el binario <code>.riv</code> a <code>FileLoader</code>, <code>RiveWidgetBuilder</code> y <code>Clip.none</code> en Flutter.</p>
+              <span class="mb-highlight-cta">Ver las 13 diapositivas ↓</span>
+            </a>
+          </div>
+
+          <div class="mb-grid">
+            <section class="mb-card">
+              <p class="mb-kicker">Bloque 1 · Editor, .riv y State Machine</p>
+              <h3>Arquitectura visual e interactividad en Rive</h3>
+              <ul class="mb-list">
+                <li><strong>Tres piezas clave:</strong> editor para diseñar y animar, archivo binario <code>.riv</code> compacto (ejemplo de 34 KB con 11 animaciones) y runtime oficial multiplataforma.</li>
+                <li><strong>Importación SVG y línea de tiempo:</strong> comparar siempre el SVG original frente al importado y animar propiedades en <em>Animate</em>.</li>
+                <li><strong>State Machine y Any State:</strong> condiciones de transición y uso de <em>Any State</em> para simplificar 30 flechas cruzadas en 6 transiciones limpias.</li>
+                <li><strong>Data Binding, eventos y layouts:</strong> conversores donde el archivo decide qué significa un número, triggers de salida para avisar a la app y layouts adaptables.</li>
+              </ul>
+            </section>
+
+            <section class="mb-card">
+              <p class="mb-kicker">Bloque 2 · Runtime en Flutter</p>
+              <h3>Carga, renderizado y tamaño sin huecos</h3>
+              <ul class="mb-list">
+                <li><strong>Anatomía de un .riv para Flutter:</strong> <em>Artboard</em> (qué dibujar), <em>State Machine</em> (qué lo mueve), <em>View Model</em> (lo que la app escribe) y <em>Triggers</em> de salida (lo que escucha).</li>
+                <li><strong>FileLoader una sola vez:</strong> usar <code>FileLoader.fromAsset</code> con <code>Factory.rive</code> o <code>Factory.flutter</code> fuera de <code>build()</code> y liberar en <code>dispose()</code>.</li>
+                <li><strong>RiveWidgetBuilder sin huecos:</strong> mostrar el dibujo estático (SVG de respaldo) mientras carga o si falla.</li>
+                <li><strong>Tamaño y Clip.none:</strong> reservar el frame con <code>SizedBox.square</code> y dibujar el artboard desbordado mediante <code>Stack(clipBehavior: Clip.none)</code> y <code>Positioned</code>.</li>
+              </ul>
+              <div class="mb-demo-actions">
+                <a class="mb-btn mb-btn-primary" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">Abrir prototipo SVG ApliArte</a>
+                <a class="mb-btn" href="https://meetu.ps/e/QkmGR/LKPn0/i" target="_blank" rel="noopener noreferrer">Meetup Flutter Málaga</a>
+              </div>
+            </section>
+          </div>
+
+          <section class="mb-card" id="flutter-malaga-galeria">
+            <p class="mb-kicker">Galería de la charla · 18 de diciembre de 2026</p>
+            <h3>Diapositivas de Rive + Flutter en El Rayo Verde</h3>
+            <div class="mb-gallery">
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/01-rive-que-es.jpg" alt="Diapositiva Rive es un motor de gráficos interactivos para apps, webs y videojuegos" loading="lazy" width="640" height="480">
+                <figcaption><strong>01 · Qué es Rive</strong><small>Motor de gráficos interactivos y runtime</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/02-editor-archivo-runtime.jpg" alt="Diapositiva Un editor, un archivo .riv de 34 KB y un runtime" loading="lazy" width="640" height="480">
+                <figcaption><strong>02 · Editor, .riv y runtime</strong><small>Tres piezas: diseño, binario de 34 KB y reproducción</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/03-importar-svg-comparar.jpg" alt="Diapositiva Si importas un SVG, compáralo con el original" loading="lazy" width="640" height="480">
+                <figcaption><strong>03 · Importar SVG</strong><small>Comparar siempre el diseño original con Rive</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/04-animate-linea-tiempo.jpg" alt="Diapositiva Animate: la línea de tiempo en el editor de Rive" loading="lazy" width="640" height="480">
+                <figcaption><strong>04 · Línea de tiempo</strong><small>Modo Animate con keyframes de posición y color</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/05-state-machine-condiciones.jpg" alt="Diapositiva State Machine: condiciones de cuándo se cruza una flecha" loading="lazy" width="640" height="480">
+                <figcaption><strong>05 · State Machine</strong><small>Condiciones para cruzar cada transición</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/06-any-state-transiciones.jpg" alt="Diapositiva Any State: pasar de 30 flechas a 6 flechas desde cualquier estado" loading="lazy" width="640" height="480">
+                <figcaption><strong>06 · Any State</strong><small>De 30 flechas cruzadas a 6 transiciones limpias</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/07-data-binding-conversores.jpg" alt="Diapositiva Data Binding y conversores: el archivo decide qué significa un número" loading="lazy" width="640" height="480">
+                <figcaption><strong>07 · Data Binding</strong><small>Conversores: el archivo decide qué significa un número</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/08-eventos-y-listeners.jpg" alt="Diapositiva Eventos y listeners: la animación avisa al runtime" loading="lazy" width="640" height="480">
+                <figcaption><strong>08 · Eventos y listeners</strong><small>La animación avisa con triggers al runtime</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/09-layouts-adaptables.jpg" alt="Diapositiva Layouts: interfaces que se adaptan en Rive" loading="lazy" width="640" height="480">
+                <figcaption><strong>09 · Layouts adaptables</strong><small>Interfaces responsivas dentro del propio Rive</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/10-anatomia-riv-flutter.jpg" alt="Diapositiva Para Flutter, un .riv es Artboard, State Machine, View Model y Triggers de salida" loading="lazy" width="640" height="480">
+                <figcaption><strong>10 · Anatomía para Flutter</strong><small>Artboard, State Machine, View Model y Triggers</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/11-file-loader-una-vez.jpg" alt="Diapositiva FileLoader.fromAsset en Flutter con Factory.rive y Factory.flutter" loading="lazy" width="640" height="480">
+                <figcaption><strong>11 · FileLoader</strong><small>Cargar una vez fuera de build() y liberar en dispose()</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/12-rive-widget-builder.jpg" alt="Diapositiva RiveWidgetBuilder para mostrar la animación sin huecos" loading="lazy" width="640" height="480">
+                <figcaption><strong>12 · RiveWidgetBuilder</strong><small>Fallback estático mientras carga o si falla</small></figcaption>
+              </figure>
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/13-artboard-tamano-clip-none.jpg" alt="Diapositiva Tamaño y Clip.none con SizedBox y Positioned en Flutter" loading="lazy" width="640" height="480">
+                <figcaption><strong>13 · Tamaño y Clip.none</strong><small>SizedBox para el frame y Positioned fuera del límite</small></figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <footer class="mb-footer">
+            <span>Flutter Málaga DevParty · The Green Ray, Málaga · <strong>oficina.apliarte.com</strong></span>
+            <a class="mb-btn mb-btn-primary" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">
+              Probar prototipo SVG ApliArte
             </a>
           </footer>
         </div>

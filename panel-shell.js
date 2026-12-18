@@ -2063,6 +2063,7 @@
     { href: "/", label: "Oficina", desc: "Tablero de tareas", icon: "⌂", id: "casita" },
     { href: "#talent-land", label: "Talent Land 2026", desc: "Resultado del evento en directo", icon: "★", id: "nav-talent-land", talentLand: true, nativeTab: "talent-land" },
     { href: "#marbellup-2026", label: "Marbellup 2026", desc: "Taller Antigravity y Gemini", icon: "✦", id: "nav-marbellup-2026", marbellup: true, nativeTab: "marbellup-2026" },
+    { href: "#flutter-malaga-2026", label: "Flutter Málaga 2026", desc: "Rive + Flutter · DevParty", icon: "❄", id: "nav-flutter-malaga-2026", flutterMalaga: true, nativeTab: "flutter-malaga-2026" },
     { href: "#recurrentes", label: "Tareas recurrentes", desc: "Programadas y periódicas", icon: "🔁", id: "nav-recurrentes", nativeTab: "recurrentes" },
     { href: "/vista/aplicaciones", label: "Aplicaciones", desc: "Catálogo oficial", icon: "📱" },
     { href: "/vista/paquetes", label: "Paquetes", desc: "Librerías Flutter", icon: "📦" },
@@ -2103,7 +2104,7 @@
   // La Oficina y la propia vista de Plugins no se pueden ocultar, para que
   // siempre haya un camino de vuelta.
   const HIDDEN_NAV_KEY = "erbolamm-panel-hidden-nav";
-  const LOCKED_NAV = Object.freeze(["/", "/vista/seo", "/vista/plugins", "#talent-land", "#marbellup-2026", "#recurrentes", "#agradecimientos"]);
+  const LOCKED_NAV = Object.freeze(["/", "/vista/seo", "/vista/plugins", "#talent-land", "#marbellup-2026", "#flutter-malaga-2026", "#recurrentes", "#agradecimientos"]);
 
   function readHiddenNav() {
     try {
@@ -2165,7 +2166,7 @@
       if (nativeTab) {
         isCurrent = currentHash === nativeTab || (nativeTab === "agradecimientos" && (currentHash === "creditos" || currentHash === "creditos-y-agradecimientos"));
       } else if (item.href === "/" && (currentPath === "/" || currentPath === "" || currentPath === "/index.html")) {
-        isCurrent = currentHash !== "talent-land" && currentHash !== "marbellup-2026" && currentHash !== "marbellup" && currentHash !== "recurrentes" && currentHash !== "agradecimientos" && currentHash !== "creditos" && currentHash !== "creditos-y-agradecimientos";
+        isCurrent = currentHash !== "talent-land" && currentHash !== "marbellup-2026" && currentHash !== "marbellup" && currentHash !== "flutter-malaga-2026" && currentHash !== "flutter-malaga" && currentHash !== "flutter-malaga-rive" && currentHash !== "recurrentes" && currentHash !== "agradecimientos" && currentHash !== "creditos" && currentHash !== "creditos-y-agradecimientos";
       } else if (item.href !== "/" && (currentPath === item.href || currentPath.startsWith(item.href + "/") || currentPath === item.href + ".html")) {
         isCurrent = true;
       }
@@ -2175,7 +2176,7 @@
       if (!isCurrent && hiddenNav.includes(item.href)) continue;
 
       const a = document.createElement("a");
-      a.className = "nav-card" + (item.talentLand ? " nav-card-talent" : "") + (item.marbellup ? " nav-card-marbellup" : "") + (isCurrent ? " active" : "");
+      a.className = "nav-card" + (item.talentLand ? " nav-card-talent" : "") + (item.marbellup ? " nav-card-marbellup" : "") + (item.flutterMalaga ? " nav-card-flutter-malaga" : "") + (isCurrent ? " active" : "");
       a.dataset.vistaHref = item.href;
       if (item.talentLand) {
         a.dataset.talentLand = "true";
@@ -2340,6 +2341,9 @@
     }
     if (clean === "marbellup-2026" || clean === "marbellup" || clean === "marbellup-panel") {
       return { native: "marbellup-2026", hash: "#marbellup-2026" };
+    }
+    if (clean === "flutter-malaga-2026" || clean === "flutter-malaga" || clean === "flutter-malaga-panel" || clean === "flutter-malaga-rive") {
+      return { native: "flutter-malaga-2026", hash: "#flutter-malaga-2026" };
     }
     if (clean === "recurrentes" || clean === "recurrentes-panel") {
       return { native: "recurrentes", hash: "#recurrentes" };
@@ -2556,8 +2560,20 @@
         nativeTab: "marbellup-2026",
       });
     }
-    if (!items.some((it) => it.href === "#recurrentes")) {
+    if (!items.some((it) => it.href === "#flutter-malaga-2026")) {
       const idx = items.findIndex((it) => it.href === "#marbellup-2026");
+      items.splice(idx >= 0 ? idx + 1 : 2, 0, {
+        href: "#flutter-malaga-2026",
+        label: "Flutter Málaga 2026",
+        desc: "Rive + Flutter · DevParty",
+        icon: "❄",
+        id: "nav-flutter-malaga-2026",
+        flutterMalaga: true,
+        nativeTab: "flutter-malaga-2026",
+      });
+    }
+    if (!items.some((it) => it.href === "#recurrentes")) {
+      const idx = items.findIndex((it) => it.href === "#flutter-malaga-2026");
       items.splice(idx >= 0 ? idx + 1 : 1, 0, {
         href: "#recurrentes",
         label: "Tareas recurrentes",
@@ -4276,6 +4292,7 @@
       agentes: $("#agentes-panel") || $("#office-tools-agentes"),
       "talent-land": $("#talent-land"),
       "marbellup-2026": $("#marbellup-2026"),
+      "flutter-malaga-2026": $("#flutter-malaga-2026"),
       agradecimientos: $("#agradecimientos"),
     };
     if (!Object.values(sections).some(Boolean)) return;
@@ -4313,13 +4330,14 @@
       if (titleEl) {
         if (targetId === "talent-land") titleEl.textContent = "Oficina · Talent Land 2026";
         else if (targetId === "marbellup-2026") titleEl.textContent = "Oficina · Marbellup 2026";
+        else if (targetId === "flutter-malaga-2026") titleEl.textContent = "Oficina · Flutter Málaga 2026";
         else if (targetId === "agradecimientos") titleEl.textContent = "Oficina · Créditos y agradecimientos";
         else if (targetId === "recurrentes") titleEl.textContent = "Oficina · Tareas recurrentes";
         else if (targetId === "aplicaciones") titleEl.textContent = "Oficina · Aplicaciones";
         else if (targetId === "tablero") titleEl.textContent = "Oficina · Tablero de tareas";
       }
 
-      const nativeNavTabs = new Set(["talent-land", "marbellup-2026", "recurrentes", "agradecimientos"]);
+      const nativeNavTabs = new Set(["talent-land", "marbellup-2026", "flutter-malaga-2026", "recurrentes", "agradecimientos"]);
       document.querySelectorAll(".office-sidebar .nav-card").forEach((x) => {
         const itemNative = x.dataset.nativeTab || (x.id === "nav-talent-land" || x.dataset.talentLand === "true" ? "talent-land" : "");
         if (nativeNavTabs.has(targetId)) {
@@ -4379,6 +4397,8 @@
       initialTab = "talent-land";
     } else if (hash === "marbellup-2026" || hash === "marbellup" || hash === "marbellup-panel") {
       initialTab = "marbellup-2026";
+    } else if (hash === "flutter-malaga-2026" || hash === "flutter-malaga" || hash === "flutter-malaga-panel" || hash === "flutter-malaga-rive") {
+      initialTab = "flutter-malaga-2026";
     } else if (hash === "agradecimientos" || hash === "creditos" || hash === "creditos-y-agradecimientos") {
       initialTab = "agradecimientos";
     } else if (hash === "tablero") {
@@ -4386,7 +4406,7 @@
     } else {
       try {
         const saved = localStorage.getItem(TAB_STORAGE_KEY);
-        if (saved && saved !== "talent-land" && saved !== "marbellup-2026" && sections[saved]) {
+        if (saved && saved !== "talent-land" && saved !== "marbellup-2026" && saved !== "flutter-malaga-2026" && sections[saved]) {
           initialTab = saved;
         }
       } catch (_) {}
@@ -4402,6 +4422,7 @@
       else if (h === "agentes") activateTab("agentes", false);
       else if (h === "talent-land" || h === "talent-land-panel" || h === "talent") activateTab("talent-land", false);
       else if (h === "marbellup-2026" || h === "marbellup" || h === "marbellup-panel") activateTab("marbellup-2026", false);
+      else if (h === "flutter-malaga-2026" || h === "flutter-malaga" || h === "flutter-malaga-panel" || h === "flutter-malaga-rive") activateTab("flutter-malaga-2026", false);
       else if (h === "agradecimientos" || h === "creditos" || h === "creditos-y-agradecimientos") activateTab("agradecimientos", false);
       else if (h === "tablero") activateTab("tablero", false);
     });
