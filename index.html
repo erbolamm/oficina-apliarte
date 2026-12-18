@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/brand/favicon-512.png">
   <link rel="apple-touch-icon" href="assets/brand/favicon-512.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="panel-shell.css?v=20261218_fm2">
+  <link rel="stylesheet" href="panel-shell.css?v=20261218_fm3">
   <style>
     /* Distribución de cuatro columnas para el tablero auténtico */
     @media (min-width: 960px) {
@@ -969,8 +969,43 @@
             </div>
           </section>
 
+          <section class="mb-card" id="flutter-malaga-jungle-core" aria-labelledby="jungle-core-title">
+            <div class="mb-pricing-head">
+              <div>
+                <p class="mb-kicker" data-i18n-fm="jungle-kicker">Charla 3 · Invitado en Flutter Málaga DevParty</p>
+                <h3 id="jungle-core-title" data-i18n-fm="jungle-title">Flutter Jungle Core (MrMilu) — Núcleo práctico para Flutter</h3>
+                <p class="mb-sub" data-i18n-fm="jungle-sub">Paquete abierto con licencia MIT en Dart/Flutter · Instalación directa con <code>flutter pub add flutter_jungle_core</code>.</p>
+              </div>
+              <a class="mb-btn mb-btn-primary" href="https://github.com/mrmilu/flutter_jungle_core" target="_blank" rel="noopener noreferrer" data-i18n-fm="jungle-cta">Ver repositorio en GitHub</a>
+            </div>
+            <div class="mb-grid" style="margin-bottom: 1rem;">
+              <section class="mb-card">
+                <p class="mb-kicker" data-i18n-fm="jungle-c1-kicker">Estado asíncrono y peticiones</p>
+                <h3 data-i18n-fm="jungle-c1-title">Tipos de resultado y control de errores</h3>
+                <ul class="mb-list">
+                  <li data-i18n-fm="jungle-c1-li1"><strong>Estados tipados:</strong> <code>Either</code>, <code>Resource</code> (<code>none</code>, <code>loading</code>, <code>success</code>, <code>failure</code>) y <code>ResultOr</code> para modelar respuestas asíncronas.</li>
+                  <li data-i18n-fm="jungle-c1-li2"><strong>Envoltorios de red:</strong> <code>handleRequest</code> y <code>handleRequestResultOr</code> para convertir excepciones de Dio en fallos tipados de aplicación.</li>
+                </ul>
+              </section>
+              <section class="mb-card">
+                <p class="mb-kicker" data-i18n-fm="jungle-c2-kicker">Validación, registro y widgets</p>
+                <h3 data-i18n-fm="jungle-c2-title">ValueObject, utilidades y componentes UI</h3>
+                <ul class="mb-list">
+                  <li data-i18n-fm="jungle-c2-li1"><strong>Validadores listos:</strong> <code>ValueObject</code> y validadores para CIF, NIE, NIF, IBAN, correo electrónico, teléfono, nombre completo y contraseñas.</li>
+                  <li data-i18n-fm="jungle-c2-li2"><strong>Utilidades y widgets:</strong> registro con niveles, extensión <code>firstWhereOrNull</code> y widgets reutilizables (<code>ButtonScaleWidget</code>, <code>CustomExpandableWidget</code>, <code>SimpleBlockWidget</code>).</li>
+                </ul>
+              </section>
+            </div>
+            <div class="mb-gallery">
+              <figure class="mb-shot">
+                <img src="assets/flutter-malaga-2026/31-flutter-jungle-core-mrmilu.jpg" alt="Código fuente de Resource en flutter_jungle_core de MrMilu en GitHub" loading="lazy" width="640" height="480">
+                <figcaption><strong data-i18n-fm="cs-31-t">31 · flutter_jungle_core</strong><small data-i18n-fm="cs-31-s">Resource, Either, ValueObject y helpers en GitHub</small></figcaption>
+              </figure>
+            </div>
+          </section>
+
           <footer class="mb-footer">
-            <span>Flutter Málaga DevParty · María José Chaves · Cruisentry · The Green Ray, Málaga · <strong>oficina.apliarte.com</strong></span>
+            <span>Flutter Málaga DevParty · María José Chaves · Cruisentry · MrMilu · The Green Ray, Málaga · <strong>oficina.apliarte.com</strong></span>
             <a class="mb-btn mb-btn-primary" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">
               Probar prototipo SVG ApliArte
             </a>
@@ -1656,6 +1691,6 @@
       cargarAplicacionesEscaparate();
     });
   </script>
-  <script src="panel-shell.js?v=20261218_fm2"></script>
+  <script src="panel-shell.js?v=20261218_fm3"></script>
 </body>
 </html>

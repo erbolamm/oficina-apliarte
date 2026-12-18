@@ -645,9 +645,12 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("assets/flutter-malaga-2026/30-cruisentry-cierre.jpg", html)
         self.assertIn('data-fm-lang="es"', html)
         self.assertIn('data-fm-lang="de"', html)
-        self.assertIn("panel-shell.css?v=20261218_fm2", html)
-        self.assertIn("panel-shell.js?v=20261218_fm2", html)
+        self.assertIn("panel-shell.css?v=20261218_fm3", html)
+        self.assertIn("panel-shell.js?v=20261218_fm3", html)
         self.assertNotIn("20261127_tl4", html)
+        self.assertIn("https://github.com/mrmilu/flutter_jungle_core", html)
+        self.assertIn("flutter pub add flutter_jungle_core", html)
+        self.assertIn("assets/flutter-malaga-2026/31-flutter-jungle-core-mrmilu.jpg", html)
 
     def test_entrada_lateral_flutter_malaga_en_js(self):
         with urllib.request.urlopen(f"{self.base_url}/panel-shell.js") as resp:
@@ -659,6 +662,7 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("97 Sensormodelle und 7 Sensorfamilien", js_code)
         self.assertIn("Sans-I/O C11-Protokollbibliothek über FFI", js_code)
         self.assertIn("Cruisentry ansehen", js_code)
+        self.assertIn("Flutter Jungle Core (MrMilu)", js_code)
 
         with urllib.request.urlopen(f"{self.base_url}/panel-shell.css") as resp_css:
             css_code = resp_css.read().decode("utf-8")
@@ -670,7 +674,7 @@ class TestServidorOficina(unittest.TestCase):
     def test_assets_flutter_malaga_2026_y_demo(self):
         dir_assets = DIR_REPOSITORIO / "assets" / "flutter-malaga-2026"
         fotos = sorted(dir_assets.glob("*.jpg"))
-        self.assertEqual(len(fotos), 30)
+        self.assertEqual(len(fotos), 31)
         self.assertEqual(list(dir_assets.glob("*.png")), [])
         for foto in fotos:
             with urllib.request.urlopen(f"{self.base_url}/assets/flutter-malaga-2026/{foto.name}") as resp:
