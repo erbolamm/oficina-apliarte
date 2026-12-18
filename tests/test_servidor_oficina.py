@@ -645,6 +645,9 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("assets/flutter-malaga-2026/30-cruisentry-cierre.jpg", html)
         self.assertIn('data-fm-lang="es"', html)
         self.assertIn('data-fm-lang="de"', html)
+        self.assertIn("panel-shell.css?v=20261218_fm2", html)
+        self.assertIn("panel-shell.js?v=20261218_fm2", html)
+        self.assertNotIn("20261127_tl4", html)
 
     def test_entrada_lateral_flutter_malaga_en_js(self):
         with urllib.request.urlopen(f"{self.base_url}/panel-shell.js") as resp:
