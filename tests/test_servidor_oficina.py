@@ -643,6 +643,8 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("El protocolo no sabe qué es Bluetooth", html)
         self.assertIn("assets/flutter-malaga-2026/23-cruisentry-problema.jpg", html)
         self.assertIn("assets/flutter-malaga-2026/30-cruisentry-cierre.jpg", html)
+        self.assertIn('data-fm-lang="es"', html)
+        self.assertIn('data-fm-lang="de"', html)
 
     def test_entrada_lateral_flutter_malaga_en_js(self):
         with urllib.request.urlopen(f"{self.base_url}/panel-shell.js") as resp:
@@ -651,6 +653,9 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("flutterMalaga: true", js_code)
         self.assertIn('"#flutter-malaga-2026"', js_code)
         self.assertIn("mb-lightbox", js_code)
+        self.assertIn("97 Sensormodelle und 7 Sensorfamilien", js_code)
+        self.assertIn("Sans-I/O C11-Protokollbibliothek über FFI", js_code)
+        self.assertIn("Cruisentry ansehen", js_code)
 
         with urllib.request.urlopen(f"{self.base_url}/panel-shell.css") as resp_css:
             css_code = resp_css.read().decode("utf-8")

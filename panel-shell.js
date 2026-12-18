@@ -4494,6 +4494,74 @@
         lb.hidden = false;
       });
     }
+
+    const fmPanel = document.getElementById("flutter-malaga-2026");
+    if (fmPanel) {
+      const FM_I18N = {
+        es: {},
+        de: {
+          "hero-badge": "Flutter Málaga DevParty · Christmas Edition · 18. Dezember 2026",
+          "hero-title": "Rive + Flutter im El Rayo Verde (The Green Ray)",
+          "hero-sub": "Freitag, 18. Dezember 2026 · 17:00–20:30 Uhr · El Rayo Verde / The Green Ray, Málaga · Speakerin: <strong>María José Chaves</strong> · Interaktive Grafiken, State Machines und Flutter-Runtime",
+          "cruisentry-kicker": "Vortrag 2 · Gast beim Flutter Málaga DevParty",
+          "cruisentry-title": "Cruisentry — Deine Sensoren. Eine einzige App.",
+          "cruisentry-sub": "Offene Android-Beta (iOS bald verfügbar) · Vereint 97 Sensormodelle und 7 Sensorfamilien über Bluetooth für Wohnmobile in einer einzigen Übersicht.",
+          "cruisentry-cta": "Cruisentry ansehen",
+          "cruisentry-stack-kicker": "Plattformübergreifender Flutter-Stack",
+          "cruisentry-stack-title": "97 Sensormodelle und 7 Sensorfamilien in einer Codebasis",
+          "cruisentry-stack-li1": "<strong>Vereinte Sensoren:</strong> Gasfüllstand, Batteriemonitor, Solarregler, LiFePO4-Lithiumbatterie, Temperatur, Neigung und Heizung.",
+          "cruisentry-stack-li2": "<strong>Flutter-Ökosystem:</strong> <code>flutter_blue_plus</code>, <code>flutter_bloc</code>, <code>drift</code>, <code>go_router</code> und <code>patrol</code>, in 4 Sprachen mit hellem und dunklem Design.",
+          "cruisentry-arch-kicker": "Protokoll-Engineering & Tests",
+          "cruisentry-arch-title": "Sans-I/O C11-Protokollbibliothek über FFI",
+          "cruisentry-arch-li1": "<strong>Das Protokoll kennt kein Bluetooth:</strong> gemeinsame C11-Bibliothek, eingebunden per <code>dart:ffi</code> und <code>build hook</code> für App, Simulator und Hub.",
+          "cruisentry-arch-li2": "<strong>Hardware-Simulatoren:</strong> fünf simulierte Bluetooth-Sensoren auf dem Tisch mit demselben C11-Code zum Testen ohne echte Hardware.",
+          "cs-23-t": "23 · Das Problem",
+          "cs-23-s": "Zwischen vielen Hersteller-Apps wechseln",
+          "cs-24-t": "24 · Eine App",
+          "cs-24-s": "97 Sensormodelle und 7 Sensorfamilien",
+          "cs-25-t": "25 · Flutter-Stack",
+          "cs-25-s": "flutter_blue_plus, bloc, drift, go_router & patrol",
+          "cs-26-t": "26 · Hardware-Simulatoren",
+          "cs-26-s": "Fünf simulierte Sensoren mit echtem Bluetooth",
+          "cs-27-t": "27 · C11 + FFI-Architektur",
+          "cs-27-s": "Gemeinsame Protokollbibliothek auf drei Plattformen",
+          "cs-28-t": "28 · Sans-I/O",
+          "cs-28-s": "Das Protokoll weiß nicht, was Bluetooth ist",
+          "cs-29-t": "29 · Live-Demo",
+          "cs-29-s": "Einheitliches Dashboard mit echten Sensordaten",
+          "cs-30-t": "30 · cruisentry.app",
+          "cs-30-s": "Offene Android-Beta · iOS bald verfügbar",
+        },
+      };
+      fmPanel.querySelectorAll("[data-i18n-fm]").forEach((el) => {
+        FM_I18N.es[el.dataset.i18nFm] = el.innerHTML;
+      });
+      const applyFmLang = (lang) => {
+        const dict = FM_I18N[lang] || FM_I18N.es;
+        fmPanel.querySelectorAll("[data-i18n-fm]").forEach((el) => {
+          const key = el.dataset.i18nFm;
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+        fmPanel.querySelectorAll(".mb-lang-btn[data-fm-lang]").forEach((btn) => {
+          const active = btn.dataset.fmLang === lang;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+        try {
+          sessionStorage.setItem("oficina-flutter-malaga-lang", lang);
+        } catch (_) {}
+      };
+      fmPanel.querySelectorAll(".mb-lang-btn[data-fm-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => applyFmLang(btn.dataset.fmLang || "es"));
+      });
+      let initialFmLang = "es";
+      try {
+        const qLang = new URLSearchParams(window.location.search).get("lang");
+        const sLang = sessionStorage.getItem("oficina-flutter-malaga-lang");
+        if (qLang === "de" || (!qLang && sLang === "de")) initialFmLang = "de";
+      } catch (_) {}
+      if (initialFmLang === "de") applyFmLang("de");
+    }
   }
 
   async function updateSystemTelemetry() {

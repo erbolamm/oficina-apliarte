@@ -695,9 +695,15 @@
         <div class="mb-wrap">
           <header class="mb-hero">
             <div class="mb-hero-copy">
-              <span class="mb-badge">Flutter Málaga DevParty · Christmas Edition · 18 de diciembre de 2026</span>
-              <h2 id="flutter-malaga-title">Rive + Flutter en El Rayo Verde (The Green Ray)</h2>
-              <p class="mb-sub">Viernes 18 de diciembre de 2026 · 17:00–20:30 · El Rayo Verde / The Green Ray, Málaga · Ponente: <strong>María José Chaves</strong> · Gráficos interactivos, máquinas de estados y runtime en Flutter</p>
+              <div class="mb-hero-top-row">
+                <span class="mb-badge" data-i18n-fm="hero-badge">Flutter Málaga DevParty · Christmas Edition · 18 de diciembre de 2026</span>
+                <div class="mb-lang-switch" role="group" aria-label="Idioma / Sprache">
+                  <button type="button" class="mb-lang-btn is-active" data-fm-lang="es" aria-pressed="true">Español</button>
+                  <button type="button" class="mb-lang-btn" data-fm-lang="de" aria-pressed="false">Deutsch</button>
+                </div>
+              </div>
+              <h2 id="flutter-malaga-title" data-i18n-fm="hero-title">Rive + Flutter en El Rayo Verde (The Green Ray)</h2>
+              <p class="mb-sub" data-i18n-fm="hero-sub">Viernes 18 de diciembre de 2026 · 17:00–20:30 · El Rayo Verde / The Green Ray, Málaga · Ponente: <strong>María José Chaves</strong> · Gráficos interactivos, máquinas de estados y runtime en Flutter</p>
             </div>
             <div class="mb-hero-actions">
               <a class="mb-btn mb-btn-primary" href="./demos/flutter-malaga-rive/index.html" target="_blank" rel="noopener noreferrer">
@@ -897,62 +903,68 @@
           <section class="mb-card" id="flutter-malaga-cruisentry" aria-labelledby="cruisentry-title">
             <div class="mb-pricing-head">
               <div>
-                <p class="mb-kicker">Charla 2 · Invitado en Flutter Málaga DevParty</p>
-                <h3 id="cruisentry-title">Cruisentry — Tus sensores. Una sola app.</h3>
-                <p class="mb-sub">Beta abierta en Android (iOS muy pronto) · Unifica 97 modelos y 7 familias de sensores Bluetooth para autocaravanas en un solo panel.</p>
+                <p class="mb-kicker" data-i18n-fm="cruisentry-kicker">Charla 2 · Invitado en Flutter Málaga DevParty</p>
+                <h3 id="cruisentry-title" data-i18n-fm="cruisentry-title">Cruisentry — Tus sensores. Una sola app.</h3>
+                <p class="mb-sub" data-i18n-fm="cruisentry-sub">Beta abierta en Android (iOS muy pronto) · Unifica 97 modelos y 7 familias de sensores Bluetooth para autocaravanas en un solo panel.</p>
               </div>
-              <a class="mb-btn mb-btn-primary" href="https://cruisentry.app" target="_blank" rel="noopener noreferrer">Visitar cruisentry.app</a>
+              <div class="mb-cruisentry-actions">
+                <div class="mb-lang-switch" role="group" aria-label="Idioma / Sprache">
+                  <button type="button" class="mb-lang-btn is-active" data-fm-lang="es" aria-pressed="true">Español</button>
+                  <button type="button" class="mb-lang-btn" data-fm-lang="de" aria-pressed="false">Deutsch</button>
+                </div>
+                <a class="mb-btn mb-btn-primary" href="https://cruisentry.app" target="_blank" rel="noopener noreferrer" data-i18n-fm="cruisentry-cta">Visitar cruisentry.app</a>
+              </div>
             </div>
             <div class="mb-grid" style="margin-bottom: 1rem;">
               <section class="mb-card">
-                <p class="mb-kicker">Stack Flutter multiplataforma</p>
-                <h3>97 modelos y 7 familias en un solo código</h3>
+                <p class="mb-kicker" data-i18n-fm="cruisentry-stack-kicker">Stack Flutter multiplataforma</p>
+                <h3 data-i18n-fm="cruisentry-stack-title">97 modelos y 7 familias en un solo código</h3>
                 <ul class="mb-list">
-                  <li><strong>Sensores unificados:</strong> nivel de gas, monitor de batería, regulador solar, batería de litio LiFePO4, temperatura, inclinación y calefacción.</li>
-                  <li><strong>Ecosistema Flutter:</strong> <code>flutter_blue_plus</code>, <code>flutter_bloc</code>, <code>drift</code>, <code>go_router</code> y <code>patrol</code>, con 4 idiomas y tema claro/oscuro.</li>
+                  <li data-i18n-fm="cruisentry-stack-li1"><strong>Sensores unificados:</strong> nivel de gas, monitor de batería, regulador solar, batería de litio LiFePO4, temperatura, inclinación y calefacción.</li>
+                  <li data-i18n-fm="cruisentry-stack-li2"><strong>Ecosistema Flutter:</strong> <code>flutter_blue_plus</code>, <code>flutter_bloc</code>, <code>drift</code>, <code>go_router</code> y <code>patrol</code>, con 4 idiomas y tema claro/oscuro.</li>
                 </ul>
               </section>
               <section class="mb-card">
-                <p class="mb-kicker">Ingeniería de protocolos y pruebas</p>
-                <h3>Arquitectura Sans-I/O en C11 conectada por FFI</h3>
+                <p class="mb-kicker" data-i18n-fm="cruisentry-arch-kicker">Ingeniería de protocolos y pruebas</p>
+                <h3 data-i18n-fm="cruisentry-arch-title">Arquitectura Sans-I/O en C11 conectada por FFI</h3>
                 <ul class="mb-list">
-                  <li><strong>El protocolo no sabe qué es Bluetooth:</strong> biblioteca compartida en C11 enlazada mediante <code>dart:ffi</code> y <code>build hook</code> entre app, simulador y hub.</li>
-                  <li><strong>Simuladores reales:</strong> cinco sensores Bluetooth simulados en mesa usando el mismo código C11 para probar la app sin hardware físico.</li>
+                  <li data-i18n-fm="cruisentry-arch-li1"><strong>El protocolo no sabe qué es Bluetooth:</strong> biblioteca compartida en C11 enlazada mediante <code>dart:ffi</code> y <code>build hook</code> entre app, simulador y hub.</li>
+                  <li data-i18n-fm="cruisentry-arch-li2"><strong>Simuladores reales:</strong> cinco sensores Bluetooth simulados en mesa usando el mismo código C11 para probar la app sin hardware físico.</li>
                 </ul>
               </section>
             </div>
             <div class="mb-gallery">
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/23-cruisentry-problema.jpg" alt="Diapositiva Cruisentry El problema: cada fabricante tiene su propia app" loading="lazy" width="640" height="480">
-                <figcaption><strong>23 · El problema</strong><small>Saltar entre múltiples apps por fabricante</small></figcaption>
+                <figcaption><strong data-i18n-fm="cs-23-t">23 · El problema</strong><small data-i18n-fm="cs-23-s">Saltar entre múltiples apps por fabricante</small></figcaption>
               </figure>
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/24-cruisentry-solucion.jpg" alt="Diapositiva Cruisentry La solución: una sola app para 97 modelos y 7 familias" loading="lazy" width="640" height="480">
-                <figcaption><strong>24 · Una sola app</strong><small>97 modelos y 7 familias de sensores Bluetooth</small></figcaption>
+                <figcaption><strong data-i18n-fm="cs-24-t">24 · Una sola app</strong><small data-i18n-fm="cs-24-s">97 modelos y 7 familias de sensores Bluetooth</small></figcaption>
               </figure>
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/25-cruisentry-flutter-app.jpg" alt="Diapositiva La app Flutter con flutter_blue_plus, flutter_bloc, drift, go_router y patrol" loading="lazy" width="640" height="480">
-                <figcaption><strong>25 · Stack Flutter</strong><small>flutter_blue_plus, bloc, drift, go_router y patrol</small></figcaption>
+                <figcaption><strong data-i18n-fm="cs-25-t">25 · Stack Flutter</strong><small data-i18n-fm="cs-25-s">flutter_blue_plus, bloc, drift, go_router y patrol</small></figcaption>
               </figure>
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/26-cruisentry-simuladores.jpg" alt="Diapositiva Simuladores de sensores con Bluetooth de verdad en mesa" loading="lazy" width="640" height="480">
-                <figcaption><strong>26 · Simuladores Bluetooth</strong><small>Cinco sensores simulados con Bluetooth real</small></figcaption>
+                <figcaption><strong data-i18n-fm="cs-26-t">26 · Simuladores Bluetooth</strong><small data-i18n-fm="cs-26-s">Cinco sensores simulados con Bluetooth real</small></figcaption>
               </figure>
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/27-cruisentry-arquitectura-ffi.jpg" alt="Diapositiva Arquitectura C11 y FFI para app Flutter, simulador y hub" loading="lazy" width="640" height="480">
-                <figcaption><strong>27 · Arquitectura C11 + FFI</strong><small>Biblioteca de protocolos compartida en tres plataformas</small></figcaption>
+                <figcaption><strong data-i18n-fm="cs-27-t">27 · Arquitectura C11 + FFI</strong><small data-i18n-fm="cs-27-s">Biblioteca de protocolos compartida en tres plataformas</small></figcaption>
               </figure>
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/28-cruisentry-sans-io.jpg" alt="Diapositiva Sin E/S Sans-I/O: El protocolo no sabe qué es Bluetooth" loading="lazy" width="640" height="480">
-                <figcaption><strong>28 · Sans-I/O</strong><small>El protocolo no sabe qué es Bluetooth</small></figcaption>
+                <figcaption><strong data-i18n-fm="cs-28-t">28 · Sans-I/O</strong><small data-i18n-fm="cs-28-s">El protocolo no sabe qué es Bluetooth</small></figcaption>
               </figure>
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/29-cruisentry-demo-vivo.jpg" alt="Demostración en directo de la app Cruisentry mostrando sensores de autocaravana" loading="lazy" width="640" height="480">
-                <figcaption><strong>29 · Demo en directo</strong><small>Panel unificado con lectura de sensores reales</small></figcaption>
+                <figcaption><strong data-i18n-fm="cs-29-t">29 · Demo en directo</strong><small data-i18n-fm="cs-29-s">Panel unificado con lectura de sensores reales</small></figcaption>
               </figure>
               <figure class="mb-shot">
                 <img src="assets/flutter-malaga-2026/30-cruisentry-cierre.jpg" alt="Diapositiva de cierre Cruisentry Tus sensores Una sola app en cruisentry.app" loading="lazy" width="640" height="480">
-                <figcaption><strong>30 · cruisentry.app</strong><small>Beta abierta en Android · iOS muy pronto</small></figcaption>
+                <figcaption><strong data-i18n-fm="cs-30-t">30 · cruisentry.app</strong><small data-i18n-fm="cs-30-s">Beta abierta en Android · iOS muy pronto</small></figcaption>
               </figure>
             </div>
           </section>
