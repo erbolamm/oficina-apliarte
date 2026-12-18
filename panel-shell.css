@@ -5403,6 +5403,26 @@ html[data-theme="dark"] .mb-btn-primary {
   font-size: 0.82rem;
   color: var(--mb-muted);
 }
+.pkg-solves {
+  margin: 0.35rem 0 0.45rem;
+  font-size: 0.85rem;
+  color: var(--ink, #303030);
+  line-height: 1.45;
+}
+.pkg-highlights {
+  margin: 0 0 0.65rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted, #52606d);
+}
+html[data-theme="dark"] .pkg-solves {
+  color: #eef4f8;
+}
+html[data-theme="dark"] .pkg-highlights {
+  color: #94a9bc;
+}
 @media (max-width: 900px) {
   .marbellup-panel {
     scroll-margin-top: 7.5rem;

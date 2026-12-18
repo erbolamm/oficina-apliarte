@@ -47,7 +47,7 @@
         const grid = document.getElementById("pkg-grid");
         const count = document.getElementById("pkg-count");
         const q = query.trim().toLowerCase();
-        const filtered = items.filter((p) => !q || [p.nombre, p.subtitulo, p.descripcion, p.tipo].some((f) => String(f || "").toLowerCase().includes(q)));
+        const filtered = items.filter((p) => !q || [p.nombre, p.subtitulo, p.descripcion, p.queResuelve, p.tipo, ...(Array.isArray(p.destacados) ? p.destacados : [])].some((f) => String(f || "").toLowerCase().includes(q)));
         if (count) count.textContent = filtered.length + " de " + items.length + " paquetes";
         if (!filtered.length) {
           grid.innerHTML = '<div class="catalog-empty">No hay paquetes que coincidan con tu búsqueda.</div>';
@@ -55,7 +55,16 @@
         }
         grid.innerHTML = filtered.map((p, idx) => {
           const plats = Array.isArray(p.plataformas) ? p.plataformas.map((pl) => '<span class="catalog-tag">' + esc(pl) + '</span>').join("") : "";
+          const highlights = Array.isArray(p.destacados) && p.destacados.length
+            ? '<ul class="pkg-highlights">' + p.destacados.map((d) => '<li>' + esc(d) + '</li>').join("") + '</ul>'
+            : '';
+          const solvesHtml = p.queResuelve
+            ? '<p class="pkg-solves"><strong>Qué resuelve:</strong> ' + esc(p.queResuelve) + '</p>'
+            : '';
           const install = p.instalacion || ("dependencies:\n  " + p.nombre + ": any");
+          const repoAction = p.privado || !p.repositorio
+            ? '<span class="catalog-tag accent">Uso interno (repositorio privado)</span>'
+            : '<a class="catalog-btn primary" href="' + esc(p.repositorio) + '" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>';
           const issueUrl = 'https://github.com/erbolamm/oficina-apliarte/issues/new?title=' +
             encodeURIComponent('[Propuesta] ' + p.nombre + ': ') +
             '&body=' + encodeURIComponent('### Contexto del apartado\n- **Paquete**: ' + p.nombre + '\n- **Tipo**: ' + (p.tipo || 'Librería Flutter') + '\n- **Estado**: Implementado\n\n### ¿Qué te gustaría comentar, proponer o mejorar?\n');
@@ -70,10 +79,12 @@
                 '</div>' +
               '</div>' +
               '<p class="catalog-desc">' + esc(p.descripcion || "") + '</p>' +
+              solvesHtml +
+              highlights +
               '<div class="catalog-meta">' + plats + (p.licencia ? '<span class="catalog-tag">' + esc(p.licencia) + '</span>' : '') + '</div>' +
               '<pre class="catalog-code">' + esc(install) + '</pre>' +
               '<div class="catalog-actions">' +
-                (p.repositorio ? '<a class="catalog-btn primary" href="' + esc(p.repositorio) + '" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>' : '') +
+                repoAction +
                 '<button type="button" class="catalog-btn copy-btn" data-idx="' + idx + '">Copiar instalación</button>' +
               '</div>' +
             '</article>'

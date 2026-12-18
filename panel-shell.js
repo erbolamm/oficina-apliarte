@@ -4283,6 +4283,10 @@
   function initPanelTabs() {
     const tabsNav = $("#panel-tabs");
     const tabButtons = tabsNav ? tabsNav.querySelectorAll("button[data-tab]") : [];
+    const pkgBtn = document.getElementById("btn-flutter-malaga-paquetes");
+    if (pkgBtn && isStaticMode) {
+      pkgBtn.href = OFICINA_BASE + "/vistas/paquetes.html";
+    }
 
     const sections = {
       tablero: $("#tablero"),

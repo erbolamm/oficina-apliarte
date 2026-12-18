@@ -350,11 +350,22 @@ class TestServidorOficina(unittest.TestCase):
             self.assertEqual(resp.status, 200)
             datos = json.loads(resp.read().decode("utf-8"))
             self.assertIsInstance(datos, list)
-            self.assertTrue(len(datos) >= 3)
+            self.assertTrue(len(datos) >= 4)
             nombres = [p["nombre"] for p in datos]
+            self.assertIn("apliarte_widget_canvas", nombres)
             self.assertIn("apliarte_flutter_connect", nombres)
             self.assertIn("apliarte_remote_control", nombres)
             self.assertIn("tts_apliarte", nombres)
+            por_nombre = {p["nombre"]: p for p in datos}
+            for pkg in datos:
+                self.assertTrue(pkg.get("queResuelve"))
+                self.assertIsInstance(pkg.get("destacados"), list)
+                self.assertEqual(len(pkg["destacados"]), 3)
+                self.assertIn("dependencies:", pkg.get("instalacion", ""))
+                self.assertIn(pkg["nombre"] + ":", pkg.get("instalacion", ""))
+            self.assertTrue(por_nombre["apliarte_remote_control"].get("privado"))
+            self.assertNotIn("repositorio", por_nombre["apliarte_remote_control"])
+            self.assertIn("Twitch", por_nombre["tts_apliarte"]["descripcion"])
 
     def test_endpoint_verticales(self):
         with urllib.request.urlopen(f"{self.base_url}/api/verticales") as resp:
@@ -612,6 +623,8 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn("flutter-malaga-panel", html)
         self.assertIn("https://meetu.ps/e/QkmGR/LKPn0/i", html)
         self.assertIn("./demos/flutter-malaga-rive/index.html", html)
+        self.assertIn('href="/vista/paquetes"', html)
+        self.assertIn("Ver paquetes Flutter de ApliArte", html)
         self.assertIn("El Rayo Verde / The Green Ray", html)
         self.assertIn("María José Chaves", html)
         self.assertIn("https://pixelmojosoftware.com/#talks", html)
