@@ -235,7 +235,7 @@
     "id": "dictado-apliarte",
     "nombre": "Dictado ApliArte",
     "subtitulo": "Dictado Whisper 100 % Local y Lector en Español para Escritorio",
-    "descripcion": "Aplicación de escritorio para macOS con transcripción 100 % local mediante Whisper sin robar el foco, lector del portapapeles en español, atajo global de teclado, cero telemetría y código abierto (v1.0.0).",
+    "descripcion": "Aplicación de escritorio para macOS, Windows y Linux con transcripción 100 % local mediante Whisper sin robar el foco, lector del portapapeles en español, atajo global de teclado, cero telemetría y código abierto.",
     "categoria": "Herramientas de Oficina",
     "estado": "Disponible en Producción",
     "icono": "mic-desk",
@@ -245,8 +245,8 @@
     },
     "tiendas": [
       {
-        "tienda": "macOS Escritorio",
-        "plataforma": "macOS",
+        "tienda": "Descargas Escritorio",
+        "plataforma": "macOS, Windows y Linux",
         "disponible": true,
         "url": "https://github.com/erbolamm/dictado-apliarte/releases/latest"
       },
@@ -260,8 +260,8 @@
     "caracteristicas": [
       "Dictado 100 % local con Whisper sin robar el foco de la ventana activa",
       "Lector del portapapeles en español integrado",
-      "Activación inmediata mediante atajo global de teclado",
-      "Cero telemetría, privacidad total y código abierto (v1.0.0)"
+      "Activación inmediata mediante atajo global de teclado en macOS, Windows y Linux",
+      "Cero telemetría, privacidad total y código abierto"
     ]
   },
   {
