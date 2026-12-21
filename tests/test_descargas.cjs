@@ -27,6 +27,39 @@ for (const [page, slug, base] of [
     assert.equal(new URL(download[1], "https://office.test" + page).pathname,
       base + "/assets/descargas/plantilla-tareas.zip");
     assert.match(html, /imprescindible para que Asistente ApliArte, Orquestador ApliArte y Motor ApliArte trabajen de forma coordinada/);
-    assert.equal((html.match(/download-btn-disabled/g) || []).length, 3);
+    assert.equal((html.match(/download-btn-disabled/g) || []).length, 0);
+    for (const url of [
+      "https://erbolamm.github.io/motor-apliarte/",
+      "https://github.com/erbolamm/motor-apliarte",
+      "https://erbolamm.github.io/tareas-apliarte/",
+      "https://github.com/erbolamm/tareas-apliarte",
+      "https://erbolamm.github.io/asistente-apliarte-libre/",
+      "https://github.com/erbolamm/asistente-apliarte-libre",
+      "https://erbolamm.github.io/orquestador-apliarte-libre/",
+      "https://github.com/erbolamm/orquestador-apliarte-libre",
+      "https://erbolamm.github.io/dictado-apliarte/",
+      "https://github.com/erbolamm/dictado-apliarte",
+      "https://github.com/sponsors/erbolamm",
+      "https://github.com/erbolamm/oficina-apliarte",
+    ]) {
+      assert.ok(html.includes(url), `missing live MIT or GitHub link: ${url}`);
+    }
+    assert.equal((html.match(/class="download-btn-star"/g) || []).length, 6);
+    assert.equal((html.match(/class="download-btn-sponsor"/g) || []).length, 6);
   });
 }
+
+test("renders unified upcoming modules card grid from /vista/proximamente", () => {
+  const container = {};
+  vm.runInNewContext(script, {
+    document: {
+      body: { dataset: { slug: "proximamente" } },
+      querySelector: (selector) => selector === "#showcase-container" ? container : null,
+    },
+    location: new URL("/vista/proximamente", "https://oficina.apliarte.com"),
+    URLSearchParams,
+  });
+  const html = container.innerHTML;
+  assert.match(html, /upcoming-grid/);
+  assert.equal((html.match(/class="upcoming-card"/g) || []).length, 19);
+});

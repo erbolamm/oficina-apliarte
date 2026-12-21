@@ -21,19 +21,27 @@ Repositorio independiente y soberano de la **Oficina ApliArte**, desacoplada de 
 
 ---
 
-## 🌐 Puerta de Entrada Viva (Producción en GitHub Pages)
+## 🌐 Puerta de Entrada Viva (Escaparate Público Estático)
 
-Acceso directo a la suite desplegada en producción sin requerir servidor local activo:
+Acceso directo y abierto para cualquier visitante en [https://oficina.apliarte.com/](https://oficina.apliarte.com/) y en GitHub Pages, sin bloqueo de inicio de sesión ni servidor local activo:
 
-- **Portada Oficial**: [https://erbolamm.github.io/oficina-apliarte/](https://erbolamm.github.io/oficina-apliarte/)
-- **Módulos Verticales Desacoplados**: [https://erbolamm.github.io/oficina-apliarte/vistas/verticales.html](https://erbolamm.github.io/oficina-apliarte/vistas/verticales.html)
-- **Escaparate de Aplicaciones**: [https://erbolamm.github.io/oficina-apliarte/vistas/aplicaciones.html](https://erbolamm.github.io/oficina-apliarte/vistas/aplicaciones.html)
-- **Catálogo de Paquetes Flutter**: [https://erbolamm.github.io/oficina-apliarte/vistas/paquetes.html](https://erbolamm.github.io/oficina-apliarte/vistas/paquetes.html)
-- **Tablero Comunitario de Tareas**: [https://erbolamm.github.io/oficina-apliarte/vistas/tareas.html](https://erbolamm.github.io/oficina-apliarte/vistas/tareas.html)
-- **Tablero Comunitario de Propuestas**: [https://erbolamm.github.io/oficina-apliarte/vistas/propuestas.html](https://erbolamm.github.io/oficina-apliarte/vistas/propuestas.html)
-- **Banco de Habilidades**: [https://erbolamm.github.io/oficina-apliarte/vistas/skills.html](https://erbolamm.github.io/oficina-apliarte/vistas/skills.html)
-- **Gestión de Reseñas**: [https://erbolamm.github.io/oficina-apliarte/vistas/resenas.html](https://erbolamm.github.io/oficina-apliarte/vistas/resenas.html)
-- **Instala tu Oficina**: [https://erbolamm.github.io/oficina-apliarte/vistas/instala-tu-oficina.html](https://erbolamm.github.io/oficina-apliarte/vistas/instala-tu-oficina.html)
+- **Portada Oficial (Dominio Raíz)**: [https://oficina.apliarte.com/](https://oficina.apliarte.com/)
+- **Espejo en GitHub Pages**: [https://erbolamm.github.io/oficina-apliarte/](https://erbolamm.github.io/oficina-apliarte/)
+- **Módulos Verticales Desacoplados**: [https://oficina.apliarte.com/vistas/verticales.html](https://oficina.apliarte.com/vistas/verticales.html)
+- **Escaparate de Aplicaciones**: [https://oficina.apliarte.com/vistas/aplicaciones.html](https://oficina.apliarte.com/vistas/aplicaciones.html)
+- **Catálogo de Paquetes Flutter**: [https://oficina.apliarte.com/vistas/paquetes.html](https://oficina.apliarte.com/vistas/paquetes.html)
+- **Tablero Comunitario de Propuestas**: [https://oficina.apliarte.com/vistas/propuestas.html](https://oficina.apliarte.com/vistas/propuestas.html)
+- **Banco de Habilidades**: [https://oficina.apliarte.com/vistas/skills.html](https://oficina.apliarte.com/vistas/skills.html)
+- **Descargas (5 Ediciones Libres MIT)**: [https://oficina.apliarte.com/vistas/construccion.html?slug=descargas](https://oficina.apliarte.com/vistas/construccion.html?slug=descargas)
+- **Próximos Módulos**: [https://oficina.apliarte.com/vistas/construccion.html?slug=proximamente](https://oficina.apliarte.com/vistas/construccion.html?slug=proximamente)
+
+### Ediciones Libres Publicadas (Licencia MIT — Software Libre y Código Abierto)
+
+- **Motor ApliArte**: [https://erbolamm.github.io/motor-apliarte/](https://erbolamm.github.io/motor-apliarte/) ([erbolamm/motor-apliarte](https://github.com/erbolamm/motor-apliarte))
+- **Tareas ApliArte**: [https://erbolamm.github.io/tareas-apliarte/](https://erbolamm.github.io/tareas-apliarte/) ([erbolamm/tareas-apliarte](https://github.com/erbolamm/tareas-apliarte))
+- **Asistente ApliArte (+ Supervisor Global opcional)**: [https://erbolamm.github.io/asistente-apliarte-libre/](https://erbolamm.github.io/asistente-apliarte-libre/) ([erbolamm/asistente-apliarte-libre](https://github.com/erbolamm/asistente-apliarte-libre))
+- **Orquestador ApliArte (+ Supervisor de Repositorio opcional)**: [https://erbolamm.github.io/orquestador-apliarte-libre/](https://erbolamm.github.io/orquestador-apliarte-libre/) ([erbolamm/orquestador-apliarte-libre](https://github.com/erbolamm/orquestador-apliarte-libre))
+- **Dictado ApliArte**: [https://erbolamm.github.io/dictado-apliarte/](https://erbolamm.github.io/dictado-apliarte/) ([erbolamm/dictado-apliarte](https://github.com/erbolamm/dictado-apliarte))
 
 ---
 
@@ -43,7 +51,7 @@ Acceso directo a la suite desplegada en producción sin requerir servidor local 
 2. **Habilidades Troncales Únicas en el Motor**: `motor-apliarte` es la fuente única de toda habilidad compartida. Queda prohibido duplicar habilidades en satélites o verticales; cada módulo comercial reutiliza las capacidades existentes del motor.
 3. **Libertad de Terminal**: Todo módulo y contrato opera de forma agnóstica con cualquier terminal cliente elegida por el usuario (incluidos planes gratuitos de Antigravity, Codex o Grok, modelos locales o suscripciones como Claude Pro), funcionando con opciones accesibles sin forzar dependencias exclusivas.
 4. **Modo Exclusivo de Solo Lectura Inicial**: Durante la fase de construcción, el servidor opera en modo de solo lectura para consulta y descarga de datos (habilidades, metadatos, catálogo), garantizando cero escrituras imprevistas o mutaciones no verificadas.
-5. **Dominio Público y Acceso Seguro**: El dominio oficial `oficina.apliarte.com` con protección Cloudflare Zero Trust (autenticación obligatoria mediante Google) se activará tras la homologación completa de la suite.
+5. **Dominio Público Estático Abierto**: El dominio oficial `https://oficina.apliarte.com/` opera como escaparate público estático de solo lectura abierto para cualquier visitante, sin bloqueo de inicio de sesión ni llamadas a puertos locales.
 
 ---
 
@@ -56,7 +64,7 @@ oficina-apliarte/
 ├── habilidades/           # Catálogo de habilidades soberanas servidas a los clientes
 ├── servidor/              # Servidor HTTP modular ligero en Python con soporte local y pruebas
 ├── tests/                 # Suite de pruebas unitarias automatizadas (48 pruebas superadas)
-├── vistas/                # Vistas web responsivas y cliente universal JavaScript (escaparate.js)
+├── vistas/                # Vistas web responsivas y módulos estáticos del escaparate
 ├── index.html             # Portada principal y cliente universal tri-modo
 ├── README.md              # Documentación y puerta de entrada viva
 └── AGENTS.md              # Protocolo canónico del orquestador local
@@ -70,7 +78,7 @@ oficina-apliarte/
 - [x] **Fase 1**: Escaparate público con catálogos declarativos en JSON (`datos/aplicaciones.json`, `datos/paquetes.json`), vistas web dedicadas y navegación relativa de seis pestañas sin sondeo a red local.
 - [x] **Fase 2**: Oficina Comunitaria con modelo unificado de siete campos (`datos/tareas.json`, `datos/propuestas.json`), vistas con formulario integrado y tope de 800 caracteres con contador en vivo, bifurcación limpia (puerto 8795 local vs visitante público con guardado en navegador y redirección a GitHub Issues), plantillas en `.github/ISSUE_TEMPLATE/` y 40 pruebas unitarias superadas.
 - [ ] **Fase 3**: Migración progresiva de las siguientes herramientas del ecosistema a modo conectado y escaparate interactivo.
-- [ ] **Fase 4**: Despliegue en el Servidor Privado Virtual (Hostinger) y activación de Cloudflare Zero Trust en `oficina.apliarte.com`.
+- [x] **Fase 4**: Despliegue público estático en dominio raíz `oficina.apliarte.com` abierto a visitantes, sin bloqueo de inicio de sesión ni sondeo a puertos locales.
 
 ---
 

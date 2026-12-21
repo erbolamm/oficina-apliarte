@@ -886,9 +886,14 @@ class TestServidorOficina(unittest.TestCase):
             self.assertNotIn('href: "/vista/pnl"', js)
             self.assertNotIn('href: "/vista/facturas"', js)
             self.assertNotIn('"/vista/correos"', js.split("LOCKED_NAV")[1].split(";")[0])
-            # Debe estar Descargas como único bloque con dev: true
+            # Descargas y Próximos módulos consolidados en la barra lateral
             self.assertIn('href: "/vista/descargas"', js)
-            self.assertIn('id: "nav-descargas", dev: true', js)
+            self.assertIn('id: "nav-descargas"', js)
+            self.assertIn('href: "/vista/proximamente"', js)
+            self.assertIn('id: "nav-proximamente"', js)
+            nav_block = js.split("const CANONICAL_SIDE_NAV = [", 1)[1].split("];", 1)[0]
+            for slug_oculto in ("seo", "inicio-dia", "aplichat", "conectores", "plugins", "reflect", "diseno", "tiendas", "mercado", "musica", "locucion", "voicestudio", "terminales", "blogger", "bitacora", "diapositivas", "shorts", "resenas", "settings"):
+                self.assertNotIn(f'href: "/vista/{slug_oculto}"', nav_block)
 
         # 2. Verificar datos/oficina-modulos.json sin correos personales
         with urllib.request.urlopen(f"{self.base_url}/datos/oficina-modulos.json") as resp:
@@ -964,7 +969,7 @@ class TestServidorOficina(unittest.TestCase):
             "seo", "inicio-dia", "aplichat", "conectores", "plugins", "reflect",
             "diseno", "tiendas", "mercado", "musica", "locucion", "voicestudio",
             "terminales", "blogger", "bitacora", "diapositivas", "shorts", "resenas", "settings",
-            "descargas"
+            "descargas", "proximamente"
         ]
         for s in slugs:
             with urllib.request.urlopen(f"{self.base_url}/vista/{s}") as resp:
@@ -982,15 +987,22 @@ class TestServidorOficina(unittest.TestCase):
             self.assertIn("badge-demo", js)
             self.assertIn("Demostración visual · Datos simulados de ejemplo", js)
             self.assertIn("badge-preparacion", js)
-            self.assertIn("En preparación · Lista blanca de salida", js)
+            self.assertIn("Licencia MIT · Software Libre y Código Abierto", js)
             self.assertIn("heart-svg-pulse-simple", js)
             self.assertIn("heart-svg-pulse-complex", js)
             self.assertIn("corazon-modelo-basico.jpg", js)
             self.assertIn("corazon-modelo-avanzado.jpg", js)
             self.assertIn("Modelo Ligero / Local", js)
             self.assertIn("Modelo Avanzado", js)
-            # Descargas conserva su versión en preparación
-            self.assertIn("En preparación (v0.1)", js)
+            # Descargas enlaza a las 5 ediciones libres MIT publicadas
+            for url_mit in (
+                "https://erbolamm.github.io/motor-apliarte/",
+                "https://erbolamm.github.io/tareas-apliarte/",
+                "https://erbolamm.github.io/asistente-apliarte-libre/",
+                "https://erbolamm.github.io/orquestador-apliarte-libre/",
+                "https://erbolamm.github.io/dictado-apliarte/",
+            ):
+                self.assertIn(url_mit, js)
 
         # Aplicaciones y paquetes no muestran versiones fijas ni claves heterogéneas
         with urllib.request.urlopen(f"{self.base_url}/index.html") as resp:
@@ -1091,6 +1103,47 @@ class TestServidorOficina(unittest.TestCase):
         self.assertIn('"#agradecimientos"', js_code)
         self.assertIn('nativeTab: "agradecimientos"', js_code)
         self.assertIn('clean === "agradecimientos"', js_code)
+
+    def test_integridad_publica_oficina_dominio_raiz_y_verticales(self):
+        archivos_estaticos = [
+            DIR_REPOSITORIO / "panel-shell.js",
+            DIR_REPOSITORIO / "index.html",
+            DIR_REPOSITORIO / "vistas" / "verticales.html",
+            DIR_REPOSITORIO / "vistas" / "propuestas.html",
+            DIR_REPOSITORIO / "vistas" / "aplicaciones.html",
+            DIR_REPOSITORIO / "vistas" / "como-funciona.html",
+            DIR_REPOSITORIO / "vistas" / "paquetes.html",
+            DIR_REPOSITORIO / "vistas" / "skills.html",
+        ]
+        for archivo in archivos_estaticos:
+            texto = archivo.read_text(encoding="utf-8")
+            self.assertIn("oficina.apliarte.com", texto, f"Falta soporte de dominio raíz en {archivo.name}")
+            self.assertNotIn(":8791", texto, f"Referencia privada a :8791 encontrada en {archivo.name}")
+
+        verticales = json.loads((DIR_REPOSITORIO / "datos" / "verticales.json").read_text(encoding="utf-8"))
+        verticales_texto = json.dumps(verticales, ensure_ascii=False)
+        self.assertNotIn('"seo"', verticales_texto)
+        self.assertNotIn("modulo activar", verticales_texto)
+        charla = next((v for v in verticales if v.get("id") == "ejemplo-charla-oficina"), None)
+        self.assertIsNotNone(charla)
+        self.assertIn("Transcribir en local el audio de una charla o reunión de oficina", charla["nombre"])
+        self.assertEqual(charla["activacion"], "python3 bin/motor_modulos.py conectar transcribir-charla-oficina")
+
+        readme = (DIR_REPOSITORIO / "README.md").read_text(encoding="utf-8")
+        for roto in ("instala-tu-oficina.html", "escaparate.js", "vistas/resenas.html", "vistas/tareas.html", "Cloudflare Zero Trust"):
+            self.assertNotIn(roto, readme)
+        self.assertIn("https://oficina.apliarte.com/", readme)
+
+        funding = (DIR_REPOSITORIO / ".github" / "FUNDING.yml").read_text(encoding="utf-8")
+        self.assertIn("github: [erbolamm]", funding)
+
+        index_html = (DIR_REPOSITORIO / "index.html").read_text(encoding="utf-8")
+        self.assertIn("https://github.com/sponsors/erbolamm", index_html)
+        self.assertIn("https://github.com/erbolamm/oficina-apliarte", index_html)
+        self.assertIn("GitHub Sponsors", index_html)
+        self.assertIn("Dar estrella en GitHub", index_html)
+        self.assertIn("btn-github-sponsors", index_html)
+        self.assertIn("btn-github-star", index_html)
 
 
 if __name__ == "__main__":

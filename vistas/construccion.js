@@ -20,16 +20,29 @@
   // Catálogo completo de módulos y explicaciones canónicas
   const MODULOS_CATALOGO = {
     "descargas": {
-      titulo: "Descargas · Componentes Soberanos ApliArte",
-      subtitulo: "Asistente ApliArte, Motor ApliArte y Orquestador ApliArte en preparación para distribución local",
-      resumen: "Paquetes independientes y soberanos para ejecutar la Oficina, el Asistente y los Agentes en tu propia máquina.",
-      para_que_sirve: "El ecosistema ApliArte se divide en tres piezas soberanas e independientes que pueden ejecutarse en local sin depender de la nube. Cada componente se publicará en código abierto y empaquetado descargable una vez completada la auditoría de seguridad y limpieza desde carpeta vacía por lista blanca estricta.",
+      titulo: "Descargas · 5 Ediciones Libres ApliArte (Licencia MIT)",
+      subtitulo: "Software Libre y Código Abierto: páginas de presentación y repositorios públicos disponibles hoy",
+      resumen: "Cinco piezas independientes bajo Licencia MIT para ejecutar la Oficina, el Motor, el Asistente, el Orquestador, las Tareas y el Dictado en tu propia máquina.",
+      para_que_sirve: "El ecosistema ApliArte se distribuye en componentes soberanos e independientes bajo Licencia MIT (Software Libre y Código Abierto), sin telemetría ni suscripciones forzosas.",
       que_puedes_hacer: [
-        "Asistente ApliArte: Interfaz soberana y asistente de escritorio con soporte de dictado, voz y accesibilidad.",
-        "Motor ApliArte: Núcleo determinista de cálculo numérico al céntimo, catálogo de skills e inferencia desacoplada.",
-        "Orquestador ApliArte: Agente local de repositorio para desarrollo guiado por resultados (ODD) y control estricto de Git."
+        "Motor ApliArte: chasis modular con todos los oficios desconectados de fábrica para enchufar únicamente los módulos deseados.",
+        "Tareas ApliArte: tablero Kanban local vacío en archivos Markdown.",
+        "Asistente ApliArte (+ Supervisor Global opcional): asistente local de máquina con entrevista inicial autoadaptable, respaldo de .gitignore en Google Drive y supervisión global opcional en solo lectura.",
+        "Orquestador ApliArte (+ Supervisor de Repositorio opcional): plantilla soberana por proyecto con respaldo de control-erbolamm/ en Google Drive y supervisor dedicado opcional por repositorio.",
+        "Dictado ApliArte: dictado por voz 100 % local con Whisper, sin nube ni telemetría."
       ],
-      automatizaciones: "Los instaladores se publicarán solo después de comprobar que no contienen datos privados y que funcionan en una máquina limpia."
+      automatizaciones: "Repositorios públicos bajo Licencia MIT con páginas de presentación activas y descargas directas."
+    },
+    "proximamente": {
+      titulo: "Próximos módulos de la Oficina",
+      subtitulo: "Catálogo unificado de módulos en desarrollo y demostración visual",
+      resumen: "Todos los módulos futuros de la Oficina agrupados en un único escaparate limpio para explorar sus demostraciones sin saturar la navegación principal.",
+      para_que_sirve: "Reúne en una sola vista los módulos que se encuentran en desarrollo o demostración visual, manteniendo la barra lateral limpia y enfocada.",
+      que_puedes_hacer: [
+        "Explorar cada módulo futuro desde su tarjeta descriptiva.",
+        "Abrir la demostración visual interactiva de cualquiera de los módulos."
+      ],
+      automatizaciones: "Vistas estáticas de demostración y catálogo declarativo sin llamadas privadas."
     },
     "seo": {
       titulo: "Espacio SEO (Auditoría, posicionamiento y metadatos)",
@@ -336,14 +349,98 @@
   const container = $('#showcase-container');
   if (!container) return;
 
-  // La plantilla del tablero está disponible por separado de los instaladores.
+  // La plantilla del tablero está disponible junto con las 5 ediciones libres MIT.
   if (slug === 'descargas') {
     if (badgeEstado) {
-      badgeEstado.className = 'badge-preparacion';
-      badgeEstado.textContent = 'Plantilla disponible · Componentes en preparación';
+      badgeEstado.className = 'badge-demo';
+      badgeEstado.textContent = 'Licencia MIT · Software Libre y Código Abierto';
     }
 
+    const edicionesLibres = [
+      {
+        icono: '⚙',
+        nombre: 'Motor ApliArte',
+        etiqueta: 'Edición Libre · Licencia MIT',
+        descripcion: 'Chasis modular con todos los oficios desconectados de fábrica (habilitado: false) para enchufar únicamente los módulos deseados.',
+        web: 'https://erbolamm.github.io/motor-apliarte/',
+        repo: 'https://github.com/erbolamm/motor-apliarte'
+      },
+      {
+        icono: '📋',
+        nombre: 'Tareas ApliArte',
+        etiqueta: 'Edición Libre · Licencia MIT',
+        descripcion: 'Tablero Kanban local vacío en archivos Markdown (por-hacer, haciendo, hecho y propuestas) para coordinar tu oficina.',
+        web: 'https://erbolamm.github.io/tareas-apliarte/',
+        repo: 'https://github.com/erbolamm/tareas-apliarte'
+      },
+      {
+        icono: '🎙',
+        nombre: 'Asistente ApliArte',
+        subtitulo: '+ Supervisor Global opcional',
+        etiqueta: 'Edición Libre · Licencia MIT',
+        descripcion: 'Asistente local de máquina con entrevista inicial autoadaptable, respaldo de .gitignore en Google Drive y supervisión global opcional integrada en solo lectura.',
+        web: 'https://erbolamm.github.io/asistente-apliarte-libre/',
+        repo: 'https://github.com/erbolamm/asistente-apliarte-libre'
+      },
+      {
+        icono: '🤖',
+        nombre: 'Orquestador ApliArte',
+        subtitulo: '+ Supervisor de Repositorio opcional',
+        etiqueta: 'Edición Libre · Licencia MIT',
+        descripcion: 'Plantilla soberana por proyecto con respaldo de control-erbolamm/ en Google Drive y supervisor dedicado opcional para auditar un repositorio concreto.',
+        web: 'https://erbolamm.github.io/orquestador-apliarte-libre/',
+        repo: 'https://github.com/erbolamm/orquestador-apliarte-libre'
+      },
+      {
+        icono: '🗣',
+        nombre: 'Dictado ApliArte',
+        etiqueta: 'Edición Libre · Licencia MIT',
+        descripcion: 'Dictado por voz 100 % local con Whisper en tu propia máquina, sin subir audios a la nube ni telemetría.',
+        web: 'https://erbolamm.github.io/dictado-apliarte/',
+        repo: 'https://github.com/erbolamm/dictado-apliarte'
+      }
+    ];
+
+    const starSvg = '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>';
+    const sponsorSvg = '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="m8 14.25.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002Z"/></svg>';
+    const sponsorsUrl = 'https://github.com/sponsors/erbolamm';
+
     container.innerHTML = `
+      <div class="demo-sandbox">
+        <div class="demo-sandbox-header">
+          <h2 class="demo-sandbox-title"><span>⬇</span> 5 Ediciones Libres ApliArte (Licencia MIT)</h2>
+          <span class="demo-live-badge">Publicadas hoy · Software Libre y Código Abierto</span>
+        </div>
+        <p style="margin:0 0 12px; font-size:14px; color:var(--ink-muted); line-height:1.5;">
+          Acceso directo a las páginas públicas de presentación y a los repositorios oficiales bajo Licencia MIT, sin telemetría ni suscripciones forzosas.
+        </p>
+        <div class="download-actions" style="margin-bottom:16px;" aria-label="Apoyar Oficina ApliArte en GitHub">
+          <a href="https://github.com/erbolamm/oficina-apliarte" target="_blank" rel="noopener noreferrer" class="download-btn-star">${starSvg}<span>Dar estrella en GitHub</span></a>
+          <a href="${sponsorsUrl}" target="_blank" rel="noopener noreferrer" class="download-btn-sponsor">${sponsorSvg}<span>GitHub Sponsors</span></a>
+        </div>
+
+        <div class="downloads-grid">
+          ${edicionesLibres.map((ed) => `
+            <div class="download-card">
+              <div>
+                <div class="download-card-icon">${ed.icono}</div>
+                <h3>${ed.nombre}${ed.subtitulo ? ` <small style="display:block;font-size:12px;font-weight:600;color:var(--ink-muted);margin-top:2px;">${ed.subtitulo}</small>` : ''}</h3>
+                <p>${ed.descripcion}</p>
+              </div>
+              <div>
+                <span class="demo-status-pill" style="margin-bottom:12px; display:inline-block;">${ed.etiqueta}</span>
+                <div class="download-actions">
+                  <a href="${ed.web}" target="_blank" rel="noopener noreferrer" class="download-btn-primary">Abrir página oficial</a>
+                  <a href="${ed.repo}" target="_blank" rel="noopener noreferrer" class="download-btn-secondary">Código en GitHub</a>
+                  <a href="${ed.repo}" target="_blank" rel="noopener noreferrer" class="download-btn-star" aria-label="Dar estrella en GitHub a ${ed.nombre}">${starSvg}<span>Dar estrella</span></a>
+                  <a href="${sponsorsUrl}" target="_blank" rel="noopener noreferrer" class="download-btn-sponsor" aria-label="Patrocinar ${ed.nombre} en GitHub Sponsors">${sponsorSvg}<span>Sponsors</span></a>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
       <section class="demo-sandbox" aria-labelledby="task-template-title">
         <div class="demo-sandbox-header">
           <h2 class="demo-sandbox-title" id="task-template-title">Plantilla del repositorio compartido de tareas</h2>
@@ -355,66 +452,53 @@
 
       <div class="showcase-grid">
         <div class="showcase-info-card">
-          <h3><span>📦</span> Distribución Soberana</h3>
+          <h3><span>📦</span> Distribución Soberana (MIT)</h3>
           <p>${info.para_que_sirve}</p>
         </div>
         <div class="showcase-info-card">
-          <h3><span>🛡️</span> Garantía de Seguridad</h3>
+          <h3><span>🛡️</span> Software Libre y Código Abierto</h3>
           <p>${info.automatizaciones}</p>
         </div>
       </div>
+    `;
+    return;
+  }
 
+  if (slug === 'proximamente' || slug === 'en-construccion') {
+    if (badgeEstado) {
+      badgeEstado.className = 'badge-preparacion';
+      badgeEstado.textContent = 'Módulos en desarrollo · Demostración visual';
+    }
+    const esRutaEstatica = location.pathname.startsWith('/oficina-apliarte') || location.protocol === 'file:' || location.hostname.endsWith('.github.io') || location.hostname === 'oficina.apliarte.com' || location.hostname.endsWith('.apliarte.com') || location.pathname.includes('/vistas/');
+    const proximosSlugs = Object.keys(MODULOS_CATALOGO).filter((k) => k !== 'descargas' && k !== 'proximamente');
+    container.innerHTML = `
       <div class="demo-sandbox">
         <div class="demo-sandbox-header">
-          <h2 class="demo-sandbox-title"><span>⬇</span> Componentes Soberanos en Preparación</h2>
-          <span class="badge-preparacion">En preparación · Lista blanca de salida</span>
+          <h2 class="demo-sandbox-title"><span>◫</span> Próximos módulos de la Oficina (${proximosSlugs.length})</h2>
+          <span class="badge-preparacion">Catálogo unificado</span>
         </div>
-        <p style="margin:0 0 16px; font-size:14px; color:var(--ink-muted); line-height:1.5;">
-          Cada componente se entrega en empaquetado autónomo para macOS, Linux y Windows, con instalación limpia sin telemetría ni suscripciones forzosas.
+        <p style="margin:0 0 12px; font-size:14px; color:var(--ink-muted); line-height:1.5;">
+          Estos módulos están en desarrollo o demostración visual. Se han consolidado en esta única pestaña para mantener la navegación principal clara y directa.
         </p>
-
-        <div class="downloads-grid">
-          <div class="download-card">
-            <div>
-              <div class="download-card-icon">🎙</div>
-              <h3>Asistente ApliArte</h3>
-              <p>Interfaz de escritorio soberana con dictado por voz, accesibilidad visual (fuentes gigantes), lectura TTS y comunicación sin fatiga.</p>
-            </div>
-            <div>
-              <span class="demo-status-pill" style="margin-bottom:12px; display:inline-block;">macOS · Windows · Linux</span>
-              <a href="#" class="download-btn-disabled" onclick="event.preventDefault(); alert('Asistente ApliArte está en preparación. Se publicará tras la auditoría de empaquetado autónomo.');">
-                <span>En preparación (v0.1)</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="download-card">
-            <div>
-              <div class="download-card-icon">⚙</div>
-              <h3>Motor ApliArte</h3>
-              <p>Núcleo de cálculo numérico exacto al céntimo (gestoría, autónomos, SES.Hospedajes), catálogo unificado de skills y orquestación local.</p>
-            </div>
-            <div>
-              <span class="demo-status-pill" style="margin-bottom:12px; display:inline-block;">CLI universal · Python / Dart</span>
-              <a href="#" class="download-btn-disabled" onclick="event.preventDefault(); alert('Motor ApliArte está en preparación. Se publicará tras verificar la lista blanca estricta de salida.');">
-                <span>En preparación (v0.1)</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="download-card">
-            <div>
-              <div class="download-card-icon">🤖</div>
-              <h3>Orquestador ApliArte</h3>
-              <p>Agente soberano de repositorio con metodología ODD (Desarrollo Guiado por Opciones), staging quirúrgico y revisión humana en 1 clic.</p>
-            </div>
-            <div>
-              <span class="demo-status-pill" style="margin-bottom:12px; display:inline-block;">Plantilla Git autónoma</span>
-              <a href="#" class="download-btn-disabled" onclick="event.preventDefault(); alert('Orquestador ApliArte está en preparación. Se publicará con la plantilla homologada de repositorio.');">
-                <span>En preparación (v0.1)</span>
-              </a>
-            </div>
-          </div>
+        <div class="upcoming-grid">
+          ${proximosSlugs.map((key) => {
+            const mod = MODULOS_CATALOGO[key];
+            const href = esRutaEstatica
+              ? `${assetBase}/vistas/construccion.html?slug=${encodeURIComponent(key)}&modo=limpio`
+              : `/vista/${encodeURIComponent(key)}`;
+            return `
+              <article class="upcoming-card">
+                <div>
+                  <h3>${mod.titulo}</h3>
+                  <p>${mod.resumen}</p>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <span class="demo-status-pill">Demostración visual</span>
+                  <a href="${href}" class="download-btn-secondary">Ver ficha</a>
+                </div>
+              </article>
+            `;
+          }).join('')}
         </div>
       </div>
     `;

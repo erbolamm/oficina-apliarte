@@ -723,7 +723,7 @@
 
       async function loadCatalog() {
         try {
-          const esEstatico = location.pathname.startsWith('/oficina-apliarte') || location.hostname.endsWith('.github.io');
+          const esEstatico = location.pathname.startsWith('/oficina-apliarte') || location.protocol === 'file:' || location.hostname.endsWith('.github.io') || location.hostname === 'oficina.apliarte.com' || location.hostname.endsWith('.apliarte.com');
           const res = await fetch(esEstatico ? '../datos/oficina-modulos.json' : '/api/como-funciona');
           if (!res.ok) throw new Error('Status: ' + res.status);
           catalogData = await res.json();

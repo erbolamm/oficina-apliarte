@@ -491,7 +491,9 @@ class ManejadorOficina(BaseHTTPRequestHandler):
                     self.responder_html(contenido)
                     return
             vistas_apoyo = {
-                "descargas": ("Descargas", "Asistente ApliArte, Motor ApliArte y Orquestador ApliArte"),
+                "descargas": ("Descargas", "5 ediciones libres y código abierto (Licencia MIT)"),
+                "proximamente": ("Próximos módulos", "Catálogo de módulos en desarrollo"),
+                "en-construccion": ("Próximos módulos", "Catálogo de módulos en desarrollo"),
                 "settings": ("Ajustes", "Opciones por defecto"),
                 "manual": ("Manual", "Guía de uso y arquitectura"),
                 "buzon": ("Buzón de ideas", "Ideas y recordatorios"),

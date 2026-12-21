@@ -102,7 +102,7 @@
           if (data && Array.isArray(data.habilidades) && data.habilidades.length > 0) {
             return data;
           }
-          if (location.pathname.startsWith("/oficina-apliarte") || location.hostname.endsWith(".github.io")) {
+          if (location.pathname.startsWith("/oficina-apliarte") || location.protocol === "file:" || location.hostname.endsWith(".github.io") || location.hostname === "oficina.apliarte.com" || location.hostname.endsWith(".apliarte.com")) {
             return {};
           }
           return fetch("/api/habilidades", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {}));

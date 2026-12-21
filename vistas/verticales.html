@@ -432,7 +432,7 @@
         });
       }
 
-      const esEstatico = location.pathname.startsWith("/oficina-apliarte") || location.hostname.endsWith(".github.io");
+      const esEstatico = location.pathname.startsWith("/oficina-apliarte") || location.protocol === "file:" || location.hostname.endsWith(".github.io") || location.hostname === "oficina.apliarte.com" || location.hostname.endsWith(".apliarte.com");
       let borradores = [];
       const urlBorradores = esEstatico ? "../datos/borradores-camino-rojo.json?v=" + Date.now() : "/api/borradores-camino-rojo";
       fetch(urlBorradores, { cache: "no-store" })

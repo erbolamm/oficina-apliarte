@@ -13,7 +13,7 @@
       "cierre-fiscal-trimestral",
       "aislar-voces-demucs",
       "correo-transaccional",
-      "seo"
+      "auditoria-web"
     ],
     "terminales_compatibles": [
       "Antigravity y Gemini (Planes Gratuitos y Avanzados)",
@@ -24,7 +24,7 @@
     ],
     "terminales_libres": true,
     "requisitos": "entorno local + terminal elegida",
-    "activacion": "dart run bin/trabajo.dart modulo activar ejemplo-hosteleria"
+    "activacion": "python3 bin/motor_modulos.py conectar ejemplo-hosteleria"
   },
   {
     "id": "ejemplo-gestoria",
@@ -50,7 +50,7 @@
     ],
     "terminales_libres": true,
     "requisitos": "entorno local + terminal elegida",
-    "activacion": "dart run bin/trabajo.dart modulo activar ejemplo-gestoria"
+    "activacion": "python3 bin/motor_modulos.py conectar ejemplo-gestoria"
   },
   {
     "id": "ejemplo-autonomo",
@@ -77,7 +77,7 @@
     ],
     "terminales_libres": true,
     "requisitos": "entorno local + terminal elegida",
-    "activacion": "dart run bin/trabajo.dart modulo activar ejemplo-autonomo"
+    "activacion": "python3 bin/motor_modulos.py conectar ejemplo-autonomo"
   },
   {
     "id": "ejemplo-alojamiento",
@@ -92,7 +92,7 @@
       "ses-hospedajes",
       "autonomo-facturacion-proyectos",
       "correo-transaccional",
-      "seo"
+      "auditoria-web"
     ],
     "terminales_compatibles": [
       "Antigravity y Gemini (Planes Gratuitos y Avanzados)",
@@ -103,6 +103,32 @@
     ],
     "terminales_libres": true,
     "requisitos": "entorno local + terminal elegida",
-    "activacion": "dart run bin/trabajo.dart modulo activar ejemplo-alojamiento"
+    "activacion": "python3 bin/motor_modulos.py conectar ejemplo-alojamiento"
+  },
+  {
+    "id": "ejemplo-charla-oficina",
+    "ancla": "verticales-charla-oficina",
+    "nombre": "Ejemplo: Transcribir en local el audio de una charla o reunión de oficina",
+    "subtitulo": "Generación local de acta y acuerdos sin subir audios a la nube",
+    "descripcion": "Supuesto de uso cotidiano para transcribir en local el audio de una charla o reunión de oficina con Whisper en tu propia máquina, aislar voces si hay ruido de fondo y generar el acta y los acuerdos sin subir ningún audio a la nube.",
+    "categoria": "Productividad y Audio Local",
+    "estado": "Caso de uso ilustrativo",
+    "version": "0.1.0",
+    "icono": "◎",
+    "habilidades_motor": [
+      "transcribir-charla-oficina",
+      "aislar-voces-demucs",
+      "correo-transaccional"
+    ],
+    "terminales_compatibles": [
+      "Antigravity y Gemini (Planes Gratuitos y Avanzados)",
+      "Claude Pro (Suscripcion oficial)",
+      "Grok (Plan Gratuito y Avanzado)",
+      "Codex (Planes Gratuitos y Basicos)",
+      "Pi y OpenCode (Modelos Locales Gratuitos)"
+    ],
+    "terminales_libres": true,
+    "requisitos": "entorno local + terminal elegida",
+    "activacion": "python3 bin/motor_modulos.py conectar transcribir-charla-oficina"
   }
 ]

@@ -11,8 +11,18 @@
   const OFICINA_BASE = window.location.pathname.startsWith("/oficina-apliarte")
     ? "/oficina-apliarte"
     : "";
+  function isStaticHost(hostname) {
+    const h = String(hostname || "").toLowerCase();
+    return (
+      h.endsWith(".github.io") ||
+      h === "oficina.apliarte.com" ||
+      h.endsWith(".apliarte.com")
+    );
+  }
   let isStaticMode = Boolean(
-    OFICINA_BASE || window.location.hostname.endsWith(".github.io")
+    OFICINA_BASE ||
+      window.location.protocol === "file:" ||
+      isStaticHost(window.location.hostname)
   );
   const STATIC_VISTAS_CON_FICHA = new Set([
     "agentes",
@@ -2074,26 +2084,8 @@
     { href: "#agradecimientos", label: "Créditos y agradecimientos", desc: "Inspiración y código abierto", icon: "♥", id: "nav-agradecimientos", nativeTab: "agradecimientos" },
     { href: "/vista/agentes", label: "Agentes", desc: "Fichas de agentes", icon: "🤖" },
     { href: "/vista/herdr", label: "Herdr", desc: "Consola móvil", icon: "⚡" },
-    { href: "/vista/seo", label: "Espacio SEO", desc: "Auditoría y posicionamiento", icon: "🔍", id: "nav-seo" },
-    { href: "/vista/inicio-dia", label: "Inicio del día", desc: "Checklist matutino", icon: "☼" },
-    { href: "/vista/aplichat", label: "ApliChat", desc: "Chat accesible", icon: "💬" },
-    { href: "/vista/conectores", label: "Conectores", desc: "Servicios y credenciales", icon: "⇄" },
-    { href: "/vista/plugins", label: "Plugins", desc: "Módulos de la Oficina", icon: "⊞" },
-    { href: "/vista/reflect", label: "Reflect", desc: "Directivas y memoria", icon: "◐" },
-    { href: "/vista/diseno", label: "Estudio de Diseño", desc: "Vídeo, marcos y SFX", icon: "🎨" },
-    { href: "/vista/tiendas", label: "Tiendas y ASO", desc: "Auditoría y keywords", icon: "🎯" },
-    { href: "/vista/mercado", label: "Radar de Mercado", desc: "Tendencias y noticias", icon: "📊" },
-    { href: "/vista/musica", label: "Estudio Musical", desc: "Música procedural", icon: "🎵" },
-    { href: "/vista/locucion", label: "Locución y Guiones", desc: "TTS y guiones cortos", icon: "🎙" },
-    { href: "/vista/voicestudio", label: "Voces ApliArte", desc: "Clonación ultrarrápida", icon: "⚡" },
-    { href: "/vista/terminales", label: "Terminales", desc: "Lanzadores locales", icon: "▣" },
-    { href: "/vista/blogger", label: "Blogger", desc: "Monitor y difusión", icon: "✎" },
-    { href: "/vista/bitacora", label: "Bitácora", desc: "Proyectos y enlaces", icon: "☰" },
-    { href: "/vista/diapositivas", label: "Diapositivas", desc: "Presentaciones y difusión", icon: "⎘" },
-    { href: "/vista/shorts", label: "Shorts", desc: "Vídeo acelerado a 60 s", icon: "⏩" },
-    { href: "/vista/resenas", label: "Reseñas", desc: "Contestador inteligente", icon: "★" },
-    { href: "/vista/settings", label: "Ajustes", desc: "Opciones por defecto", icon: "⚙" },
-    { href: "/vista/descargas", label: "Descargas", desc: "Asistente, Motor y Orquestador", icon: "⬇", id: "nav-descargas", dev: true },
+    { href: "/vista/descargas", label: "Descargas", desc: "5 ediciones libres (MIT)", icon: "⬇", id: "nav-descargas" },
+    { href: "/vista/proximamente", label: "Próximos módulos", desc: "Módulos en desarrollo", icon: "◫", id: "nav-proximamente" },
   ];
   // The server registry (/api/modulos) replaces this list once loaded; the
   // built-in array above stays as the fallback when it cannot be reached.
@@ -2104,7 +2096,7 @@
   // La Oficina y la propia vista de Plugins no se pueden ocultar, para que
   // siempre haya un camino de vuelta.
   const HIDDEN_NAV_KEY = "erbolamm-panel-hidden-nav";
-  const LOCKED_NAV = Object.freeze(["/", "/vista/seo", "/vista/plugins", "#talent-land", "#marbellup-2026", "#flutter-malaga-2026", "#recurrentes", "#agradecimientos"]);
+  const LOCKED_NAV = Object.freeze(["/", "/vista/descargas", "/vista/proximamente", "#talent-land", "#marbellup-2026", "#flutter-malaga-2026", "#recurrentes", "#agradecimientos"]);
 
   function readHiddenNav() {
     try {
@@ -4636,6 +4628,7 @@
   }
 
   async function updateSystemTelemetry() {
+    if (isStaticMode) return;
     try {
       const res = await fetch("/api/sistema/metricas", {
         headers: { Accept: "application/json" },
@@ -4718,6 +4711,7 @@
   }
 
   function initSystemTelemetry() {
+    if (isStaticMode) return;
     updateSystemTelemetry();
     window.setInterval(updateSystemTelemetry, 15000);
   }

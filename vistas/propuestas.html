@@ -63,7 +63,7 @@
         render();
       });
 
-      const esEstatico = location.pathname.startsWith("/oficina-apliarte") || location.hostname.endsWith(".github.io");
+      const esEstatico = location.pathname.startsWith("/oficina-apliarte") || location.protocol === "file:" || location.hostname.endsWith(".github.io") || location.hostname === "oficina.apliarte.com" || location.hostname.endsWith(".apliarte.com");
       const urlPropuestas = esEstatico ? "../datos/propuestas.json?v=" + Date.now() : "/api/propuestas";
       fetch(urlPropuestas, { cache: "no-store" })
         .then((r) => (r.ok ? r : fetch("../datos/propuestas.json?v=" + Date.now(), { cache: "no-store" })))
